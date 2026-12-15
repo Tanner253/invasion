@@ -397,13 +397,16 @@ Shader "Horde/Crowd"
                     float3 reflected = reflect(-view, n);
                     half edgeLight = 1.0 - saturate(dot(n, view));
                     half band = saturate(1.0 - abs(reflected.y - 0.12) * 6.0);
-                    half3 sky = HordeAmbient(reflected) + half3(0.24, 0.32, 0.44) * smoothstep(-0.04, 0.22, reflected.y);
+                    half3 sky = half3(.024,.036,.058) + half3(0.16, 0.23, 0.34) * smoothstep(-0.04, 0.22, reflected.y);
                     half polish = (1.0 - burn) * (1.0 - blood) * saturate(1.0 + i.tint.a);
-                    c += polish * (sky * (0.45 + edgeLight * edgeLight) + 0.44 * band * band + lit * spec - 0.28 * c);
+                    // Compress bright daylight before adding the reflected horizon.
+                    half3 steel = c / (1.0 + 2.6 * c) + sky * (0.55 + edgeLight * edgeLight)
+                        + 0.32 * band * band + min(lit * spec, 0.4);
+                    c = lerp(c, steel, polish);
                 }
                 if (burn > 0.01) c += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, CrowdNoise(i.uv * 37.0 + float2(0.0, _Time.y * 0.9)));
                 c += glow * rawTex.rgb * 5.0 * saturate(1.0 - abs(i.tint.a) * 1.5);
-                c = lerp(c, half3(1.0, 0.92, 0.8), hit * 0.7);
+                c = lerp(c, half3(1.0, 0.92, 0.8), hit * lerp(0.7, 0.22, _CrowdGlow));
                 return half4(HordeFog(c, length(_WorldSpaceCameraPos - i.ws)), 1);
             }
             ENDHLSL
