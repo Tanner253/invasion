@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ui-touch-rework
+          ref: main
           sparse-checkout: Server
       - uses: actions/setup-node@v4
         with:
