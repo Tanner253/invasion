@@ -149,6 +149,23 @@ Header `Authorization: Bearer <HORDE_VERIFY_TOKEN>`.
 
 **Stuck.** A run gets three attempts (a claim counts as one, whether or not anything was posted). After the third without a verdict it is parked as `stuck`: out of the queue, off the pending list, flagged for the admin with the last reason the worker gave, listed in the export's `unsettled.stuck`. The admin sends it round again (`review` with `retry`) or removes it.
 
+### The board copy (keeping the board through restarts)
+
+The free host keeps no disk: every restart or redeploy starts with an empty database. The worker keeps the board
+for it (`keeper.mjs`, on when `HORDE_BACKUP_FILE` names a file):
+
+- `GET /api/backup` -> `{ ok, boot, at, runs, blob }`. `blob` is the last 8 days' seasons, verified runs and bans,
+  gzipped and sealed with AES-256-GCM under a key made from `HORDE_HMAC_KEY`: the worker can keep it and send it
+  back, but cannot read it or put anything into it. `boot` is new every time the server starts.
+- `POST /api/backup { blob }` -> `{ ok, boot, added: { seasons, runs, bans } }`. Puts a copy back; anything the server
+  already holds is left alone, so a copy sent twice changes nothing. `400 bad_backup` for a copy that was changed,
+  made up, or sealed under another key. Bodies up to 8 MB.
+
+The keeper fetches the copy every minute and writes it to its file; when `boot` changes it sends the last copy back
+first. The workflow keeps the file between shifts in the Actions cache. If the worker is not running when the
+server restarts, the board is back as soon as the next shift starts. Changing `HORDE_HMAC_KEY` makes every kept copy
+unreadable (the keeper then keeps the server's new one).
+
 ### The replay contract with the game
 
 The worker opens `BUILD_URL/index.html?replay=1&nopause=1` in a tab that has a browser context of its own, waits up to 180 s for `window.hordeReplayStart` to be a function, defines `window.hordeReplayResult = function (jsonString) {...}` and calls `window.hordeReplayStart(JSON.stringify({ seed, rules, log, until }))`. `until` is the claimed final tick: the game stops the replay one tick past it and answers `{ ok: false, error: 'the run went on past the claimed tick N' }`, so a claim that ends early is rejected after its own length of replay instead of the half hour of game a log can run on for (the game ends a replay by itself 54,000 ticks after the log's last order). A build older than the field ignores it; the budget still bounds it. The game replays as fast as it can and calls `window.hordeReplayResult(JSON.stringify({ ok, wave, tick, score, hash, waves: [{ wave, tick, hash, score }] }))`.
@@ -177,6 +194,7 @@ Header `Authorization: Bearer <HORDE_ADMIN_TOKEN>`; a token in the query string 
 | `GET /api/admin/flags` | Flags with the current strike count, whether the key is banned, `runStatus` of the run named, and for a flag on a device hash `networks`: how many networks its rejected runs came from (one hash from many networks may be many people, or somebody sending a rival's device string) |
 | `POST /api/admin/season { id, name, startsAt, endsAt, boardSize? }` | A season by hand (see Seasons) |
 | `POST /api/admin/build { build, state: 'active'\|'grace'\|'retired' }` | Move a build by hand |
+| `POST /api/admin/restore { season, entries }` | Puts a saved board back by hand: `entries` as `export` gives them (run, address, score, wave, submittedAt, verifiedAt, review, device, network). Each goes back as a verified run; runs the server already holds are left alone. A past daily season the server lost is made again. The fallback when the board copy above is not running |
 
 Example: `curl -H "Authorization: Bearer %HORDE_ADMIN_TOKEN%" "http://127.0.0.1:8787/api/admin/export?format=csv"`.
 
