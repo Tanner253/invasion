@@ -131,3 +131,26 @@ What it says:
   SWARMED K's spread. Post and build lose no man in wave 1, so a newcomer with the starting riflemen holds it.
 - All 88 runs ended with the post falling (no stalls). The Mooner's heavy beam (from wave 3) was left at SWARMED's stone
   numbers: with it, the skilled falls (wave 4-6) stay within the Zappers-off control's spread (4-5).
+
+## 5. Camera and minimap
+
+- **Tab** switches to street view at the current map position. Zoom in for an eye-level view. Press Tab again to return to the saved position, rotation and zoom. Touch players can use Street view in Settings.
+- **J** or the wave panel jumps to the active machine closest to the post during a wave. With no active targets, it shows the next approach. This search runs only on request, using the awake units already visible on the minimap.
+- **H** returns to the post and leaves street view. Press **F** twice to select your troops and centre the camera on a soldier near the middle of the group. Recalling a group twice works the same way.
+- The minimap marks laser units in pink and selected troops in cyan. The white outline follows camera rotation. In street view a chevron shows the heading.
+- Wheel and pinch zoom use the pointer or pinch centre as the anchor in the overhead view. Manual pan cancels camera glides.
+
+### Browser checks
+
+The [street view](img/chrome-street.png) and [laser engagement](img/chrome-lasers.png) use the local WebGL probe to place machines and hide the HUD. The [desktop](img/chrome-wave3.png) and [phone landscape](img/chrome-phone.png) screenshots use the game autopilot with the HUD on.
+
+To reproduce the glare test, use a fresh local browser profile at 1280×720 with `?probe` and post-processing enabled. Send the following steps using the web harness.
+
+```text
+Seen;Begin;wait:2;Wipe;Hud:0;SpawnAt:0 18 36 5;Look:0 12 24 0 56;wait:2;shot:Builds/contact.png;Report
+```
+
+For the laser test, use `SpawnAt:0 26 20 6 5000 6 1` and `SpawnAt:5 31 4 3 5000 5 1` after clearing the field. The optional arguments after the radius are health, machine kind and pace input. `Report` prints cumulative shots, hits and cover interceptions. These test commands mark the run as modified.
+
+In the 36-machine contact test, the original frame had 9.005% of pixels at 245 or above in every RGB channel. Three final frames measured 0.035%, 0.415% and 0.049%. These are separate live runs with different poses and shot timing. A separate 2,520-machine stress test on an RTX 3070 Ti Laptop GPU measured 84 FPS at 1280×720 and 74 FPS at 740×360 in short headless Chrome samples. Both samples used the PC GPU.
+The final 3× autopilot check reached wave 3 with 588 bolts fired and 255 hits recorded by the last sample. The test changed from 1280×720 to 740×360 during play and used J to jump to the fight and H to return. Chrome reported no errors. The phone check used a resized desktop browser, with no physical touchscreen.
