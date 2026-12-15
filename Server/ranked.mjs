@@ -4,7 +4,8 @@
 
 import { hmac, safeEqual, randomId, isInt, send, readBody, parseCookies, bearer, clientIp, netPrefix } from './util.mjs';
 import { createLimiter } from './ratelimit.mjs';
-import { randomInt, createHash } from 'node:crypto';
+import { randomInt, createHash, randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import {
   isAddress, isDevice, isBuildId, isSeasonId, isRunId, normHash, ticketToken, ticketId, signTicket,
   checkTicket, checkAlive, checkWave, checkLog, checkSubmit, pauseIn, replayBudgetMs,
@@ -13,6 +14,8 @@ import {
 
 // ---- sizes and limits ----
 export const BODY_CAP = 64 * 1024;             // every POST body
+export const BACKUP_CAP = 8 * 1024 * 1024;     // the board copy sent back after a restart
+export const BACKUP_DAYS = 8;                  // seasons that ended longer ago than this are left out of the copy
 export const SUBMIT_CAP = 3 * 1024 * 1024;     // except the submit, which carries the order log
 // Tickets per UTC day: per session, and per device hash on one network (the device string is the
 // client's to choose, so it is never the only key of a limit).
@@ -597,10 +600,11 @@ export function createRanked(cfg) {
     const b = await body(ctx, BODY_CAP);
     if (!b) return;
     const str = v => typeof v === 'string' && v.length > 0 && v.length <= 128;
+    const time = v => typeof v === 'number' && Number.isFinite(v) && v > 0;
     if (!isSeasonId(b.season) || !Array.isArray(b.entries) || b.entries.length > 500) return bad(ctx, 'bad_request');
     for (const e of b.entries)
       if (!e || !isRunId(e.run) || !isAddress(e.address) || !isInt(e.score, 0, SCORE_MAX) || !isInt(e.wave, 0, WAVE_MAX) ||
-          !isInt(e.submittedAt, 1, Number.MAX_SAFE_INTEGER) || !(e.verifiedAt == null || isInt(e.verifiedAt, 1, Number.MAX_SAFE_INTEGER)) || !str(e.device) || !str(e.network) ||
+          !time(e.submittedAt) || !(e.verifiedAt == null || time(e.verifiedAt)) || !str(e.device) || !str(e.network) ||
           !(e.build == null || isBuildId(e.build)) || !(e.review == null || typeof e.review === 'string' && e.review.length <= 64))
         return bad(ctx, 'bad_request');
     currentSeason();
@@ -620,6 +624,49 @@ export function createRanked(cfg) {
     });
     boardVersion++;
     send(ctx.res, 200, { ok: true, season: b.season, added });
+  }
+
+  // ---- the board copy ----
+  // The free host keeps no disk: every restart or redeploy starts with an empty database. The replay worker, which
+  // runs all day anyway, asks for this copy every minute and keeps the last one; when it sees a new boot id it sends
+  // the copy back. The copy is sealed with a key made from the server's own key (AES-256-GCM): the worker can keep it
+  // and send it back, but not read it or put anything into it.
+  const boot = randomBytes(8).toString('hex');
+  const sealKey = createHash('sha256').update('horde-backup:' + key).digest();
+  function seal(obj) {
+    const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', sealKey, iv);
+    const body = Buffer.concat([c.update(gzipSync(JSON.stringify(obj))), c.final()]);
+    return 'hb1.' + Buffer.concat([iv, c.getAuthTag(), body]).toString('base64');
+  }
+  function unseal(text) {
+    if (typeof text !== 'string' || !text.startsWith('hb1.')) return null;
+    try {
+      const raw = Buffer.from(text.slice(4), 'base64');
+      const d = createDecipheriv('aes-256-gcm', sealKey, raw.subarray(0, 12));
+      d.setAuthTag(raw.subarray(12, 28));
+      return JSON.parse(gunzipSync(Buffer.concat([d.update(raw.subarray(28)), d.final()])).toString('utf8'));
+    } catch { return null; }
+  }
+  function getBackup(ctx) {
+    const since = now() - BACKUP_DAYS * 86400000;
+    const copy = { v: 1, at: now(), seasons: store.seasonsSince(since), runs: store.verifiedSince(since), bans: store.bans() };
+    send(ctx.res, 200, { ok: true, boot, at: copy.at, runs: copy.runs.length, blob: seal(copy) });
+  }
+  async function putBackup(ctx) {
+    const b = await body(ctx, BACKUP_CAP);
+    if (!b) return;
+    const copy = unseal(b.blob);
+    if (!copy || copy.v !== 1 || !Array.isArray(copy.seasons) || !Array.isArray(copy.runs) || !Array.isArray(copy.bans)) return bad(ctx, 'bad_backup');
+    currentSeason();
+    const added = { seasons: 0, runs: 0, bans: 0 };
+    store.tx(() => {
+      for (const s of copy.seasons) added.seasons += store.restoreSeason(s);
+      for (const r of copy.runs) added.runs += store.restoreRun({ ...r, review: r.review || null });
+      for (const x of copy.bans) added.bans += store.restoreBan(x);
+      audit(ctx, 'backup/restore', { at: copy.at, ...added });
+    });
+    boardVersion++;
+    send(ctx.res, 200, { ok: true, boot, added });
   }
 
   // Make a season by hand (other dates than a calendar month, or another board size).
@@ -666,6 +713,8 @@ export function createRanked(cfg) {
     'GET /api/leaderboard': [null, getLeaderboard],
     'POST /api/verify/next': ['verify', verifyNext],
     'POST /api/verify/result': ['verify', verifyResult],
+    'GET /api/backup': ['verify', getBackup],
+    'POST /api/backup': ['verify', putBackup],
     'GET /api/admin/export': ['admin', adminExport],
     'GET /api/admin/flags': ['admin', adminFlags],
     'POST /api/admin/ban': ['admin', adminBan],

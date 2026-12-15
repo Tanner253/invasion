@@ -1,5 +1,6 @@
 # Replays pending ranked runs against the live server, so every run is checked without anyone's PC.
 # Each job checks for about 5 h 50 min, then starts the next one itself; the schedule restarts the chain if it ever breaks.
+# It also keeps the board: the free server loses it on every restart, and the job puts it back (Server/keeper.mjs).
 name: verify-ranked
 on:
   schedule:
@@ -23,6 +24,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # The board copy (Server/keeper.mjs): the last shift's file comes back here, the server's sealed copy is kept in it
+      # every minute, and it is sent back whenever the server restarted with an empty board.
+      - name: Get the last board copy
+        uses: actions/cache/restore@v4
+        with:
+          path: board-copy.txt
+          key: board-copy-${{ github.run_id }}
+          restore-keys: board-copy-
       - name: Check runs for 5 h 50 min
         env:
           HORDE_SERVER: https://invasion-server.onrender.com
@@ -30,9 +39,16 @@ jobs:
           # The repository variable HORDE_BUILD_URLS overrides it without a commit.
           HORDE_BUILD_URLS: ${{ vars.HORDE_BUILD_URLS || 'inv3=https://invasion-game-blue.vercel.app/' }}
           HORDE_VERIFY_TOKEN: ${{ secrets.HORDE_VERIFY_TOKEN }}
+          HORDE_BACKUP_FILE: board-copy.txt
         run: |
           export HORDE_CHROME="$(command -v google-chrome || command -v chromium)"
           timeout 21000 node Server/verify.mjs || true
+      - name: Keep the board copy for the next shift
+        if: always() && hashFiles('board-copy.txt') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: board-copy.txt
+          key: board-copy-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Start the next shift
         if: always()
         env:

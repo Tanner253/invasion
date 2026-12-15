@@ -96,6 +96,18 @@ export function openStore(file = ':memory:') {
     seasonAt: t => get('SELECT * FROM seasons WHERE starts_at <= ? AND ends_at > ? ORDER BY manual DESC, starts_at DESC, id LIMIT 1', t, t),
     addSeason: s => run(`INSERT OR IGNORE INTO seasons (id, name, starts_at, ends_at, rules_version, board_size, state, manual)
       VALUES (?, ?, ?, ?, ?, ?, 'open', ?)`, s.id, s.name, s.starts_at, s.ends_at, s.rules_version, s.board_size, s.manual ? 1 : 0).changes,
+    // For the board copy (GET /api/backup): the seasons that ended after t, and the verified runs and bans to keep.
+    seasonsSince: t => all('SELECT * FROM seasons WHERE ends_at > ? ORDER BY starts_at, id', t),
+    restoreSeason(s) {
+      const added = run(`INSERT OR IGNORE INTO seasons (id, name, starts_at, ends_at, rules_version, board_size, state, manual)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, s.id, s.name, s.starts_at, s.ends_at, s.rules_version, s.board_size, s.state, s.manual ? 1 : 0).changes;
+      if (s.state !== 'open') run("UPDATE seasons SET state = ? WHERE id = ? AND state = 'open'", s.state, s.id);
+      return added;
+    },
+    verifiedSince: t => all(`SELECT r.id, r.season, r.address, r.device, r.network, r.build, r.wave, r.score, r.submitted_at, r.verified_at, r.review
+      FROM runs r JOIN seasons s ON s.id = r.season WHERE r.status = 'verified' AND s.ends_at > ? ORDER BY r.submitted_at, r.id`, t),
+    bans: () => all('SELECT kind, value, reason, at FROM bans ORDER BY kind, value'),
+    restoreBan: b => run('INSERT OR IGNORE INTO bans (kind, value, reason, at) VALUES (?, ?, ?, ?)', b.kind, b.value, b.reason, b.at).changes,
     freezeSeason: id => run("UPDATE seasons SET state = 'frozen' WHERE id = ? AND state = 'open'", id).changes,
 
     // ---- builds ----

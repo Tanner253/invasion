@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normHash, INT_MAX, WAVE_MAX, SCORE_MAX } from './checks.mjs';
+import { createKeeper } from './keeper.mjs';
 
 export const LOAD_TIMEOUT_MS = 180000;        // the real build is about 70 MB
 export const BUDGET_MS = 20 * 60 * 1000;      // wall clock for one replay when the server names none (it does: by the run's ticks)
@@ -415,7 +416,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     gl: env.HORDE_GL,
     budgetMs: env.HORDE_VERIFY_BUDGET_MS ? Number(env.HORDE_VERIFY_BUDGET_MS) : undefined,
   });
-  const stop = () => v.close().then(() => process.exit(0));
+  // HORDE_BACKUP_FILE: keep the server's board copy in this file and put it back after a restart (keeper.mjs).
+  const keeper = env.HORDE_BACKUP_FILE ? createKeeper({ server: env.HORDE_SERVER || 'http://127.0.0.1:8787', token: env.HORDE_VERIFY_TOKEN, file: env.HORDE_BACKUP_FILE }) : null;
+  keeper?.start();
+  const stop = () => { keeper?.stop(); return v.close().then(() => process.exit(0)); };
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);
   console.log('[verify] working the queue at ' + (env.HORDE_SERVER || 'http://127.0.0.1:8787'));
