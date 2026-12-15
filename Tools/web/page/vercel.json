@@ -43,7 +43,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://horde-exe-server.onrender.com/api/:path*"
+      "destination": "https://invasion-server.onrender.com/api/:path*"
     }
   ]
 }

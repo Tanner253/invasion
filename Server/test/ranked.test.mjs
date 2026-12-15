@@ -18,7 +18,7 @@ test('season: this UTC month, made on demand, with the rules and the active buil
   const r = await call(srv, 'GET', '/api/season');
   assert.equal(r.status, 200);
   assert.deepEqual(r.json.season, { id: '2026-12', name: 'Season 2026-12', startsAt: Date.UTC(2026, 11, 1), endsAt: Date.UTC(2027, 0, 1), frozen: false, ended: false, finalAt: Date.UTC(2027, 0, 1), daily: false });
-  assert.deepEqual(r.json.rules, { version: 1, boardSize: 100, rewards: [0.8, 0.5, 0.35, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1, 0.1] });
+  assert.deepEqual(r.json.rules, { version: 1, boardSize: 100, rewards: [] });
   assert.deepEqual(r.json.builds, [BUILD]);
 });
 
@@ -503,7 +503,7 @@ test('daily boards: one per UTC day, a run started before the cut counts for its
   const s = (await call(srv, 'GET', '/api/season')).json;
   assert.deepEqual(s.season, { id: '2026-12-09', name: 'Day 2026-12-09', startsAt: Date.UTC(2026, 11, 9), endsAt: Date.UTC(2026, 11, 10),
     frozen: false, ended: false, finalAt: Date.UTC(2026, 11, 10) + H3, daily: true });
-  assert.equal(s.rules.rewards.reduce((a, b) => a + b, 0).toFixed(2), '2.50');
+  assert.deepEqual(s.rules.rewards, []);                              // INVASION: no prizes unless HORDE_REWARDS
   assert.equal(s.previous, null);
 
   // Four seconds before the cut: the ticket lives its full three hours and the run lands on the 9th.
@@ -524,6 +524,6 @@ test('daily boards: one per UTC day, a run started before the cut counts for its
   assert.equal(s2.previous.ended, true);
   const b = (await call(srv, 'GET', '/api/leaderboard')).json;
   assert.equal(b.season.id, '2026-12-10');
-  assert.equal(b.rewards.length, 10);
+  assert.equal(b.rewards.length, 0);
   assert.equal(b.entries.length, 0);
 });

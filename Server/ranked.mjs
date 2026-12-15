@@ -38,7 +38,8 @@ export const STUCK_ATTEMPTS = 3;               // tries without a verdict before
 export const BUILD_GRACE_MS = 24 * 60 * 60 * 1000;
 export const DAY_MS = 86400000;
 // The daily prize, in SOL, by place: shown with every season answer. Paid by hand by the owner.
-export const REWARDS = [0.8, 0.5, 0.35, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1, 0.1];
+// HORDE_REWARDS is a comma list (0.8,0.5,...); unset or empty means no prizes, and the page then shows none.
+export const REWARDS = String(process.env.HORDE_REWARDS ?? '').split(',').map(v => v.trim()).filter(Boolean).map(Number).filter(v => v > 0);
 const COOKIE = 'horde_sid';
 
 // cfg: { store, key, adminToken, verifyToken, now, origins (array or null), trustProxy (true or a count), builds (array), boardSize, rate, limits, log,

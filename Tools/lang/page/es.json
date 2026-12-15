@@ -245,5 +245,7 @@
  "day over": "día terminado",
  "Not taken": "Sin ocupar",
  "Waiting for a player": "Esperando a un jugador",
- "No verified runs that day.": "No hubo partidas verificadas ese día."
+ "No verified runs that day.": "No hubo partidas verificadas ese día.",
+ "Each day starts a fresh board. Your address is your name on it.": "Cada día empieza una tabla nueva. Tu dirección es tu nombre en ella.",
+ "Kept on this device.": "Guardada en este dispositivo."
 }

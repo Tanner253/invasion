@@ -242,5 +242,7 @@
  "day over": "하루 종료",
  "Not taken": "비어 있음",
  "Waiting for a player": "플레이어 대기 중",
- "No verified runs that day.": "그날 검증된 판이 없어요."
+ "No verified runs that day.": "그날 검증된 판이 없어요.",
+ "Each day starts a fresh board. Your address is your name on it.": "매일 새 순위표가 시작됩니다. 주소가 순위표에서 당신의 이름입니다.",
+ "Kept on this device.": "이 기기에 저장됩니다."
 }

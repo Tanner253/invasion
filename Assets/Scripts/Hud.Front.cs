@@ -24,6 +24,10 @@ namespace Horde
         bool crowdDown, prizeHover, prizeHeld;
         readonly System.Random fDice = new System.Random(4407);
 
+        // INVASION pays no prizes yet: RANKED shows the daily board and its reset only. True brings back SWARMED's split
+        // (and the server needs HORDE_REWARDS to match).
+        static readonly bool Prizes = false;
+
         // The day's split, first to tenth (SOL).
         static readonly string[] PrizeRows = { "0.8", "0.5", "0.35", "0.2", "0.15" };
 
@@ -56,21 +60,24 @@ namespace Horde
                 r.AddToClassList("t-ranked");
                 var badge = prizeBadge = Ui.Box(r, "t-prize");
                 badge.pickingMode = PickingMode.Ignore;
-                var tagL = Ui.Text(badge, L.T("TOP 10 DAILY") + "  ·  2.5 SOL", "t-prize-tag name");
+                var tagL = Ui.Text(badge, Prizes ? L.T("TOP 10 DAILY") + "  ·  2.5 SOL" : L.T("TOP 10 DAILY"), "t-prize-tag name");
                 Ui.Fit(tagL, 9f);
                 prizeTime = Ui.Text(badge, "", "t-prize-time num");
                 // How it is split: shown while RANKED is pointed at or held.
-                prizeTable = Ui.Plate(badge, "t-prize-table");
-                prizeTable.pickingMode = PickingMode.Ignore;
-                Ui.Text(prizeTable, L.T("DAILY PRIZES"), "t-prize-head name amber");
-                for (int i = 0; i < PrizeRows.Length; i++) PrizeRow(prizeTable, "#" + (i + 1), PrizeRows[i] + " SOL");
-                PrizeRow(prizeTable, "#6–10", L.F("{0} SOL each", "0.1"));
-                Ui.Text(prizeTable, L.T("The board resets at 00:00 UTC."), "t-prize-foot dim");
-                Ui.Show(prizeTable, false);
-                var was = r.hover;
-                r.hover = on => { was?.Invoke(on); prizeHover = on && !Ui.Touch; };
-                // A finger held on RANKED shows the split instead of opening it.
-                r.hold = on => { prizeHeld = on; };
+                if (Prizes)
+                {
+                    prizeTable = Ui.Plate(badge, "t-prize-table");
+                    prizeTable.pickingMode = PickingMode.Ignore;
+                    Ui.Text(prizeTable, L.T("DAILY PRIZES"), "t-prize-head name amber");
+                    for (int i = 0; i < PrizeRows.Length; i++) PrizeRow(prizeTable, "#" + (i + 1), PrizeRows[i] + " SOL");
+                    PrizeRow(prizeTable, "#6–10", L.F("{0} SOL each", "0.1"));
+                    Ui.Text(prizeTable, L.T("The board resets at 00:00 UTC."), "t-prize-foot dim");
+                    Ui.Show(prizeTable, false);
+                    var was = r.hover;
+                    r.hover = on => { was?.Invoke(on); prizeHover = on && !Ui.Touch; };
+                    // A finger held on RANKED shows the split instead of opening it.
+                    r.hold = on => { prizeHeld = on; };
+                }
             }
             if (boardItem >= 0 && boardItem < titleMenu.items.Count)
             {
@@ -227,7 +234,7 @@ namespace Horde
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat };
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
-                    t.SetPixel(x, y, ((x + y) / 6) % 2 == 0 ? new Color(0.94f, 0.675f, 0.26f, 0.95f) : new Color(0.05f, 0.05f, 0.04f, 0.9f));
+                    t.SetPixel(x, y, ((x + y) / 6) % 2 == 0 ? new Color(0.9f, 0f, 0.086f, 0.95f) : new Color(0.03f, 0.01f, 0.01f, 0.9f));
             t.Apply();
             return stripeTex = t;
         }

@@ -63,7 +63,8 @@
     try { return new Date(at).toLocaleDateString(doc.documentElement.lang || undefined); } catch (e) { return ''; }
   }
   // The daily prize in SOL by place, as the server sends it (rules.rewards); this copy until it answers.
-  var REWARDS = [0.8, 0.5, 0.35, 0.2, 0.15, 0.1, 0.1, 0.1, 0.1, 0.1];
+  // INVASION has no prizes yet: an empty list hides the prize box, the Prize column and every line that promises one.
+  var REWARDS = [];
   function sol(v) { return HX_L.F('{0} SOL', String(Math.round(v * 1000) / 1000)); }
   function totalSol(r) { var t = 0; for (var i = 0; i < r.length; i++) t += r[i]; return Math.round(t * 1000) / 1000; }
   function seasonName(s) { return s && s.daily ? HX_L.F('Day {0}', s.id) : s ? s.name : ''; }
@@ -74,7 +75,8 @@
     var box = el('div', 'hx-prize hx-cut'), head = el('div', 'hx-label'), list = el('ol', 'hx-prize-list'), cut = el('div', 'hx-prize-cut');
     var rewards = REWARDS;
     function set(r) {
-      if (r && r.length) rewards = r;
+      if (r) rewards = r;
+      box.hidden = !rewards.length;
       head.textContent = HX_L.F('Daily prize: the top {0} share {1}', rewards.length, sol(totalSol(rewards)));
       clear(list);
       var i = 0;
@@ -402,8 +404,12 @@
       scr.stops.push(N.ranked.lostSeen);
     }
 
-    left.appendChild(el('p', 'hx-lead hx-nokb', HX_L.T('Each day the top 10 share the prize, paid by hand in SOL to the address you enter.')));
+    var lead = el('p', 'hx-lead hx-nokb', HX_L.T('Each day starts a fresh board. Your address is your name on it.'));
+    left.appendChild(lead);
     var prize = prizeBox();
+    function paid() { return prize.rewards().length > 0; }
+    function leadText() { lead.textContent = paid() ? HX_L.T('Each day the top 10 share the prize, paid by hand in SOL to the address you enter.') : HX_L.T('Each day starts a fresh board. Your address is your name on it.'); }
+    leadText();
     var group = el('div', 'hx-group');
     group.appendChild(el('div', 'hx-label', HX_L.T('Your Solana address')));
     var row = el('div', 'hx-row'), hint = el('div', 'hx-note');
@@ -448,7 +454,7 @@
       f.wrap.hidden = paste.hidden = !on;
       saved.hidden = change.hidden = on;
       if (on) check();
-      else { saved.textContent = N.shortAddress(N.address()); hint.textContent = HX_L.T('Kept on this device. The prize would go to this address.'); hint.className = 'hx-note'; }
+      else { saved.textContent = N.shortAddress(N.address()); hint.textContent = paid() ? HX_L.T('Kept on this device. The prize would go to this address.') : HX_L.T('Kept on this device.'); hint.className = 'hx-note'; }
     }
     function check() {
       var v = f.input.value.replace(/\s+/g, '');
@@ -476,7 +482,7 @@
     N.ranked.season().then(function (r) {
       if (scr.dead) return;
       if (r.ok) {
-        season = r.data.season; prize.set(r.data.rules && r.data.rules.rewards); tick();
+        season = r.data.season; prize.set(r.data.rules && r.data.rules.rewards); leadText(); tick();
         if (season.frozen) scr.say(ticketSentence({ reason: 'season_frozen' }), 'warn');
         else if (r.data.builds && r.data.builds.indexOf(N.build) < 0) { scr.say(ticketSentence({ reason: 'build_not_active' }), 'warn'); reload.hidden = false; }
       } else if (!scr.msg.textContent) scr.say(ticketSentence(r), 'warn');
@@ -639,7 +645,7 @@
     var left = el('div', 'hx-col'), right = el('div', 'hx-col');
     var box = el('div', 'hx-scroll hx-cut'), inner = el('div'); inner.tabIndex = 0; inner.setAttribute('aria-label', HX_L.T('The board'));
     var table = el('table', 'hx-table'), thead = el('thead'), tbody = el('tbody'), hr = el('tr');
-    [[HX_L.T('#'), 'n'], [HX_L.T('Address'), ''], [HX_L.T('Score'), 'n'], [HX_L.T('Wave'), 'n'], [HX_L.T('Prize'), 'n'], [HX_L.T('When'), 'n']].forEach(function (h) { var th = el('th', h[1], h[0]); th.scope = 'col'; hr.appendChild(th); });
+    [[HX_L.T('#'), 'n'], [HX_L.T('Address'), ''], [HX_L.T('Score'), 'n'], [HX_L.T('Wave'), 'n'], [HX_L.T('Prize'), 'n prize'], [HX_L.T('When'), 'n']].forEach(function (h) { var th = el('th', h[1], h[0]); th.scope = 'col'; hr.appendChild(th); });
     thead.appendChild(hr); add(table, thead, tbody);
     var empty = el('div', 'hx-empty');
     add(inner, table, empty); box.appendChild(inner); left.appendChild(box);
@@ -679,6 +685,7 @@
       season = d.season || null;
       if (d.rewards) prize.set(d.rewards);
       var rw = prize.rewards();
+      table.classList.toggle('noprize', !rw.length);
       var me = N.address(), meShort = me ? N.shortAddress(me) : '', entries = d.entries || [], pending = d.pending || [], own = null, i;
       clear(tbody);
       for (i = 0; i < entries.length && i < 100; i++) {

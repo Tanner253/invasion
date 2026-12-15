@@ -242,5 +242,7 @@
  "day over": "当日已结束",
  "Not taken": "无人占据",
  "Waiting for a player": "等待玩家",
- "No verified runs that day.": "当天没有已校验的对局。"
+ "No verified runs that day.": "当天没有已校验的对局。",
+ "Each day starts a fresh board. Your address is your name on it.": "每天都会开启新的排行榜。你的地址就是你在榜上的名字。",
+ "Kept on this device.": "保存在此设备上。"
 }
