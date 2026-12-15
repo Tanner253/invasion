@@ -148,6 +148,13 @@ export function openStore(file = ':memory:') {
         r.id, r.ticket, r.season, r.address, r.session, r.device, r.network, r.build, r.seed, r.rules, r.wave, r.tick, r.score, r.hash, r.submitted_at, r.issued_at, sha);
       run('INSERT INTO run_logs (run, log) VALUES (?, ?)', r.id, log);
     },
+    // A run from a saved board (POST /api/admin/restore): already verified, so it goes straight onto the board. A run
+    // this server already holds is left as it is. Returns 1 when the run was added.
+    restoreRun: r => run(`INSERT OR IGNORE INTO runs (id, ticket, season, address, session, device, network, build, seed, rules,
+        wave, tick, score, hash, status, submitted_at, issued_at, verified_at, review)
+      VALUES (?, ?, ?, ?, 'restored', ?, ?, ?, 0, 0, ?, 0, ?, '', 'verified', ?, ?, ?, ?)`,
+      r.id, 'restored-' + r.id, r.season, r.address, r.device, r.network, r.build, r.wave, r.score, r.submitted_at, r.submitted_at,
+      r.verified_at, r.review).changes,
     // Runs not judged yet (waiting or parked) from one session, from one network.
     waitingOf: (session, network) => ({
       session: get("SELECT COUNT(*) AS n FROM runs WHERE session = ? AND status IN ('pending', 'stuck')", session).n,

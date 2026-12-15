@@ -590,6 +590,38 @@ export function createRanked(cfg) {
     send(ctx.res, 200, { ok: true, season: seasonOut(store.season(b.season)) });
   }
 
+  // Put a saved board back after a restart: the free host keeps no disk, so a restart or redeploy starts empty. The body
+  // is the season id and the entries of GET /api/admin/export; each goes back as a verified run. Runs this server
+  // already holds are left alone, so sending the same board twice is harmless.
+  async function adminRestore(ctx) {
+    const b = await body(ctx, BODY_CAP);
+    if (!b) return;
+    const str = v => typeof v === 'string' && v.length > 0 && v.length <= 128;
+    if (!isSeasonId(b.season) || !Array.isArray(b.entries) || b.entries.length > 500) return bad(ctx, 'bad_request');
+    for (const e of b.entries)
+      if (!e || !isRunId(e.run) || !isAddress(e.address) || !isInt(e.score, 0, SCORE_MAX) || !isInt(e.wave, 0, WAVE_MAX) ||
+          !isInt(e.submittedAt, 1, Number.MAX_SAFE_INTEGER) || !(e.verifiedAt == null || isInt(e.verifiedAt, 1, Number.MAX_SAFE_INTEGER)) || !str(e.device) || !str(e.network) ||
+          !(e.build == null || isBuildId(e.build)) || !(e.review == null || typeof e.review === 'string' && e.review.length <= 64))
+        return bad(ctx, 'bad_request');
+    currentSeason();
+    if (!store.season(b.season)) {
+      // A past automatic season that this server lost: made again from the first run's time.
+      const a = b.entries.length ? autoSeason(b.entries[0].submittedAt) : null;
+      if (!a || a.id !== b.season) return bad(ctx, 'no_season', 404);
+      store.addSeason({ ...a, rules_version: RULES_VERSION, board_size: boardSize });
+    }
+    let added = 0;
+    store.tx(() => {
+      for (const e of b.entries)
+        added += store.restoreRun({ id: e.run, season: b.season, address: e.address, device: e.device, network: e.network,
+          build: e.build || 'restored', wave: e.wave, score: e.score, submitted_at: e.submittedAt, verified_at: e.verifiedAt || e.submittedAt,
+          review: e.review || null });
+      audit(ctx, 'restore', { season: b.season, entries: b.entries.length, added });
+    });
+    boardVersion++;
+    send(ctx.res, 200, { ok: true, season: b.season, added });
+  }
+
   // Make a season by hand (other dates than a calendar month, or another board size).
   async function adminSeason(ctx) {
     const b = await body(ctx, BODY_CAP);
@@ -641,6 +673,7 @@ export function createRanked(cfg) {
     'POST /api/admin/season/freeze': ['admin', adminFreeze],
     'POST /api/admin/season': ['admin', adminSeason],
     'POST /api/admin/build': ['admin', adminBuild],
+    'POST /api/admin/restore': ['admin', adminRestore],
   };
   const PATHS = new Set(Object.keys(ROUTES).map(k => k.split(' ')[1]));
 

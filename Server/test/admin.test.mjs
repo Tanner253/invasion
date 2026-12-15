@@ -14,7 +14,7 @@ async function server(t, opts) {
 
 const ADMIN = [
   ['GET', '/api/admin/export'], ['GET', '/api/admin/flags'], ['POST', '/api/admin/ban'], ['POST', '/api/admin/review'],
-  ['POST', '/api/admin/season/freeze'], ['POST', '/api/admin/season'], ['POST', '/api/admin/build'],
+  ['POST', '/api/admin/season/freeze'], ['POST', '/api/admin/season'], ['POST', '/api/admin/build'], ['POST', '/api/admin/restore'],
 ];
 
 test('admin without the token: 401 on every admin route, and a token in the query string is not read', async t => {
@@ -183,4 +183,29 @@ test('a ban is written to the admin log with what was banned', async t => {
   assert.equal(log.length, 1);
   assert.equal(log[0].action, 'ban');
   assert.deepEqual(JSON.parse(log[0].detail), { run: id, device: devHash(p.device), network: netHash('198.51.100.0/24'), reason: 'reason text' });
+});
+
+test('restore: an exported board goes back onto a fresh server, once, and bad entries are refused', async t => {
+  const a = await server(t);
+  const p = newPlayer(a);
+  const run = await p.playRun(2);
+  await p.submit(run.claim);
+  await verifyOnce(a, simulate);
+  const out = (await call(a, 'GET', '/api/admin/export', undefined, a.admin)).json;
+  assert.equal(out.entries.length, 1);
+  const board = (await call(a, 'GET', '/api/leaderboard')).json;
+
+  const b = await server(t);
+  assert.equal((await call(b, 'GET', '/api/leaderboard')).json.entries.length, 0);
+  const body = { season: out.season.id, entries: out.entries };
+  const r = await call(b, 'POST', '/api/admin/restore', body, b.admin);
+  assert.equal(r.status, 200);
+  assert.equal(r.json.added, 1);
+  const again = await call(b, 'POST', '/api/admin/restore', body, b.admin);
+  assert.equal(again.json.added, 0);
+  const back = (await call(b, 'GET', '/api/leaderboard')).json;
+  assert.deepEqual(back.entries.map(x => [x.address, x.score, x.wave]), board.entries.map(x => [x.address, x.score, x.wave]));
+
+  const bad = await call(b, 'POST', '/api/admin/restore', { season: out.season.id, entries: [{ ...out.entries[0], score: -5 }] }, b.admin);
+  assert.equal(bad.status, 400);
 });
