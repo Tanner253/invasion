@@ -112,8 +112,8 @@ namespace Horde
         public static float SpitShare(int w) { return w >= 3 ? Mathf.Min(0.05f, spitBase + spitStep * w) : 0f; }
         // The spitters' share after the wave's weight is on: at most this (BALANCE_HARD P1 says 5%; it was not).
         public static float spitCap = 0.05f;
-        // INVASION: Rifle Endos (laser infantry) in every wave: gunBase at wave 1, gunStep more a wave, at most gunCap.
-        public static float gunBase = 0.13f, gunStep = 0.01f, gunCap = 0.18f;
+        // INVASION: Zappers (laser infantry) in every wave: gunBase at wave 1, gunStep more a wave, at most gunCap.
+        public static float gunBase = 0.05f, gunStep = 0.025f, gunCap = 0.18f;
         public static float GunShare(int w) { return w >= 1 ? Mathf.Min(gunCap, gunBase + gunStep * (w - 1)) : 0f; }
         public static float gunHealth = 1.3f;
         public static float RunnerShare(int w) { return w >= 3 ? Mathf.Min(0.42f, 0.06f + w * 0.018f) : 0f; }

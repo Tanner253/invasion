@@ -45,11 +45,12 @@ sleepers in the streets are **dormant** machines that **power up** when they hea
 
 | Kind | From wave | Share of a wave | Reach | Rate | Hit in the open | Damage |
 |---|---|---|---|---|---|---|
-| Rifle Endo | 1 | 13% at wave 1, +1% a wave, at most 18% | 18 m | one bolt every 2.4-3.4 s | 45% | 5 to a man, 6 to a wall or the post, 10 to a nest |
-| HODL-Killer | 3 | SWARMED's spitter share: 0.5% + 0.2% a wave, at most 5% | 26 m (38 m at aircraft) | one beam every 4-6.5 s after a 0.9 s wind-up | 75% | 14 to a man (24 to a helicopter), 40 to a nest, 30 to a wall or the post |
+| Zapper | 1 | 5% at wave 1, +2.5% a wave, at most 18% (from wave 6) | 18 m | one bolt every 2.4-3.4 s | 45% | 3 to a man, 6 to a wall or the post, 10 to a nest |
+| Mooner | 3 | SWARMED's spitter share: 0.5% + 0.2% a wave, at most 5% | 26 m (38 m at aircraft) | one beam every 4-6.5 s after a 0.9 s wind-up | 75% | 16 to a man (24 to a helicopter), 40 to a nest, 30 to a wall or the post |
 
-So a wave is 13% laser kinds at wave 1, about 16% at wave 3 and 20-23% from wave 6 on: inside the 15-25%
-the brief asks for once the shooters' wave weight is on. Both scale with `Endless(wave)` like every other robot
+So a wave is 5% laser kinds at wave 1, about 11% at wave 3 and 19-23% from wave 6 on: a light first wave
+that teaches cover, then inside the 15-25% the brief asks for once the shooters' wave weight is on. (The first
+draft had 13% and 5 damage from wave 1; section 4 says why it came down.) Both scale with `Endless(wave)` like every other robot
 hit. Reach is inside a rifleman's 25 m and a gunner's 29 m, so a shooter can always be answered.
 
 A shooter stands still to fire (it is a target while it does), keeps facing its mark, and walks on when it has
@@ -99,4 +100,32 @@ matter more; troops behind sandbags or on roofs barely notice it in waves 1-3.
 
 ## 4. Bench results
 
-See section 4 at the end of this note (filled in after the rebalance).
+Measured with the bench player (`Assets/Editor/BenchBuild.cs` builds `Builds/Bench/HORDE.exe`):
+`HORDE.exe -batchmode -nographics -auto out.txt 1 -seed S -policy P -towave 10 -twists seeded`, seeds 1-8, web
+limits, perks off; `-tune file` for the trials. "Fell" is the wave the post fell in; "first loss" the first wave
+in which a man died.
+
+| Run | post fell | build fell | skilled fell | skilled first loss | lost in wave 1 (post / build / skilled) |
+|---|---|---|---|---|---|
+| SWARMED K (baseline) | 4 4 4 4 4 4 4 5 | 3 4 4 5 5 5 7 7 | 4 4 4 4 4 5 5 5 | - | 0 / 0 / 0 |
+| Zappers off (control) | - | - | 5 5 5 4 4 5 4 5 | 4 3 3 3 4 4 4 3 | - / - / 0 |
+| First draft: 13% +1%, 5 dmg | 4 4 5 4 4 4 4 5 | 4 4 6 4 5 7 4 4 | 4 4 5 4 4 4 4 5 | 1 1 1 1 1 1 1 2 | 0 / 0 / 12 men on 7 seeds |
+| t1: 8% +1.5%, 5 dmg | | | 4 5 6 4 4 5 4 5 | 1 2 1 1 1 1 1 2 | - / - / 8 |
+| t2: 10% +1%, 4 dmg | | | 4 4 5 4 4 4 4 5 | 2 2 1 1 1 1 1 2 | - / - / 6 |
+| t3: 6% +2%, 4 dmg | | | 4 5 6 4 4 5 4 5 | 2 2 3 1 3 1 1 2 | - / - / 3 |
+| t4: 6% +2%, 4 dmg, 35% hit | | | 4 5 5 4 4 4 4 5 | 3 2 3 1 3 1 3 3 | - / - / 2 |
+| **Shipped (t5): 5% +2.5%, 3 dmg** | **4 4 5 4 4 5 4 5** | **7 5 6 4 5 7 4 5** | **4 5 6 4 4 5 4 5** | **2 2 3 1 3 1 3 3** | **0 / 0 / 2** |
+
+What it says:
+
+- The first draft held every wave SWARMED's troops held (the post and build curves barely moved), but the
+  skilled wall player, whose riflemen stand at the wall in reach of the Zappers, lost a man in wave 1 on 7 seeds
+  of 8. That misses "first man lost by wave 2-3".
+- Cutting the wave-1 share alone (t1, t2) does little: a handful of Zappers is enough to pick off a man. Damage
+  is what counts in wave 1: at 3 a bolt a rifleman (100 health) takes 34 hits, about 75 bolts at the 45% hit rate, so medics and the wave's
+  pause between pushes keep him alive, while the share still climbs to 18% by wave 6.
+- Shipped: the skilled player first loses a man in wave 2-3 on 6 seeds of 8 (seeds 4 and 6 lose one man in
+  wave 1 under every setting tried) and never falls before wave 4. Post falls in wave 4-5, build in 4-7: within
+  SWARMED K's spread. Post and build lose no man in wave 1, so a newcomer with the starting riflemen holds it.
+- All 88 runs ended with the post falling (no stalls). The Mooner's heavy beam (from wave 3) was left at SWARMED's stone
+  numbers: with it, the skilled falls (wave 4-6) stay within the Zappers-off control's spread (4-5).

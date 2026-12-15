@@ -10,9 +10,9 @@ namespace Horde
     {
         // Every number is static so the bench can tune it (-tune lines like Game.gunHit=0.4).
         public static float GunReach = 18f, HeavyReach = 26f, HeavyAir = 38f;
-        // Rifle Endo: chance in the open, damage to a man, to a wall in the way or the post, to a nest; seconds between bolts.
-        public static float gunHit = 0.45f, gunMan = 5f, gunWall = 6f, gunNest = 10f, gunEvery = 2.4f, gunEveryMore = 1.0f;
-        // HODL-Killer: the SWARMED stone's numbers, as a beam.
+        // Zapper: chance in the open, damage to a man, to a wall in the way or the post, to a nest; seconds between bolts.
+        public static float gunHit = 0.45f, gunMan = 3f, gunWall = 6f, gunNest = 10f, gunEvery = 2.4f, gunEveryMore = 1.0f;
+        // Mooner: the SWARMED stone's numbers, as a beam.
         public static float heavyHit = 0.75f, heavyMan = 16f, heavyAir = 24f, heavyNest = 40f, heavyWall = 30f;
         // Cover: men on a roof are behind its parapet; a wall in the last coverNear metres before the mark takes the
         // bolt coverBlock of the time; men behind that wall are hit at coverHit of the open rate.
