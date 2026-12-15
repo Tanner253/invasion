@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eeee"/><stop offset="1" stop-color="#8c7c7a"/></linearGradient>
+    <filter id="g" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#030202"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="#e60016" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M41 18 L47 7.5" stroke="#c4b8b7" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="47.5" cy="7.5" r="3.2" fill="#ff2a3a"/>
+  <path d="M13 40 C13 23.5 21.5 14.5 32 14.5 C42.5 14.5 51 23.5 51 40 L51 50.5 C51 53.5 49 55.5 46 55.5 L18 55.5 C15 55.5 13 53.5 13 50.5 Z" fill="url(#m)"/>
+  <rect x="13" y="30.5" width="38" height="13" fill="#140606"/>
+  <rect x="16.5" y="34.5" width="31" height="5" rx="2.5" fill="#ff1a2e" filter="url(#g)"/>
+  <rect x="16.5" y="34.5" width="31" height="5" rx="2.5" fill="#ff3a4a"/>
+  <path d="M25 49.5h14" stroke="#5a4c4a" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
