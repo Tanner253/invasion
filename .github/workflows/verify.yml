@@ -28,7 +28,7 @@ jobs:
           HORDE_SERVER: https://invasion-server.onrender.com
           # Every build id the server accepts (HORDE_BUILDS on Render) must be here, or its runs are never judged.
           # The repository variable HORDE_BUILD_URLS overrides it without a commit.
-          HORDE_BUILD_URLS: ${{ vars.HORDE_BUILD_URLS || 'inv1=https://invasion-game-blue.vercel.app/' }}
+          HORDE_BUILD_URLS: ${{ vars.HORDE_BUILD_URLS || 'inv2=https://invasion-game-blue.vercel.app/' }}
           HORDE_VERIFY_TOKEN: ${{ secrets.HORDE_VERIFY_TOKEN }}
         run: |
           export HORDE_CHROME="$(command -v google-chrome || command -v chromium)"

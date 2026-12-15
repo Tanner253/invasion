@@ -1233,7 +1233,15 @@ namespace Horde
                     float heading = Mathf.Atan2(mx, mz) * Mathf.Rad2Deg;
                     // A spitter winding up or standing to throw keeps facing what it aims at.
                     if (sort[i] != Thrower && sort[i] != Gunner || flinch[i] <= 0) face[i] = Mathf.MoveTowardsAngle(face[i], heading, (running ? 300f : 200f) * dt);
-                    if (dozing) want = spd[i] * 0.22f;
+                    if (dozing)
+                    {
+                        // A machine on patrol: it really walks its slow beat (SWARMED's sleepers only swayed on the spot,
+                        // which on a robot read as running in place).
+                        want = spd[i] * 0.22f;
+                        if (anim) want = Mathf.Min(want, natural);
+                        vx = mx * want;
+                        vz = mz * want;
+                    }
                     else if (!biting)
                     {
                         // Far from any defender the horde pushes harder, as far as its gait allows.
@@ -1328,7 +1336,7 @@ namespace Horde
                     SetClip(i, atkClip[i], false);
                     targetRate = 1.15f;
                 }
-                else if (dozing && float.IsNaN(heading[i]) && clipSlump >= 0)
+                else if (dozing && clipSlump >= 0 && (float.IsNaN(heading[i]) || (dt > 0 && (x - ox0) * (x - ox0) + (z - oz0) * (z - oz0) < 0.0225f * dt * dt)))
                 {
                     // Slumped where it stands: one bent frame, held, with a slow breath through it.
                     SetClip(i, clipSlump, false);
