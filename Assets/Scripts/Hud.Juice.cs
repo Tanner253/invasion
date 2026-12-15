@@ -62,7 +62,7 @@ namespace Horde
 
         // How many kills inside the window (game seconds) make each step of a streak.
         static readonly int[] StreakAt = { 25, 60, 120, 250 };
-        static readonly string[] StreakName = { L.N("KILLING SPREE"), L.N("RAMPAGE"), L.N("MASSACRE"), L.N("BLOODBATH") };
+        static readonly string[] StreakName = { L.N("KILLING SPREE"), L.N("RAMPAGE"), L.N("MASSACRE"), L.N("SCRAPYARD") };
         const float StreakWindow = 4f, StreakEvery = 0.1f;
         readonly float[] streakT = new float[64];
         readonly int[] streakK = new int[64];

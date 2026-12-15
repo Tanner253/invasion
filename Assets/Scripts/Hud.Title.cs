@@ -17,7 +17,7 @@ namespace Horde
         static readonly string[] RadioLines =
         {
             "ALL UNITS, HOLD THE CORDON",
-            "EVACUATION FLIGHTS SUSPENDED",
+            "GRIDMIND DRONES OVER THE RIVER",
             "NO RESPONSE FROM THE NORTH SIDE",
             "SUPPLY DROP INBOUND",
             "SURVIVORS SIGHTED, MOVING TO YOU",
@@ -66,7 +66,7 @@ namespace Horde
             Ui.Text(row, Tx("THREAT LEVEL"), "t-threat-l name dim");
             tThreatV = Ui.Text(row, Tx("SEVERE"), "t-threat-v name");
             var row2 = Ui.Box(threat, "t-threat-row");
-            Ui.Text(row2, Tx("INFECTED, EST."), "t-threat-l name dim");
+            Ui.Text(row2, Tx("MACHINES, EST."), "t-threat-l name dim");
             tCount = Ui.Text(row2, "", "t-count num");
             tInfected = 2400000 + tDice.Next(0, 400000);
 
@@ -74,14 +74,14 @@ namespace Horde
             tLogo = titleMenu.list.Q<Label>(className: "logo");
             if (tLogo != null)
             {
-                tKicker = new Label(Tx("QUARANTINE ZONE") + "  //  " + Tx("SECTOR") + " " + (1 + (game.seed % 9 + 9) % 9)) { pickingMode = PickingMode.Ignore };
+                tKicker = new Label(Tx("CORDON ZONE") + "  //  " + Tx("SECTOR") + " " + (1 + (game.seed % 9 + 9) % 9)) { pickingMode = PickingMode.Ignore };
                 tKicker.AddToClassList("t-kicker");
                 tKicker.AddToClassList("name");
                 titleMenu.list.Insert(titleMenu.list.IndexOf(tLogo), tKicker);
                 tLogoText = tLogo.text;
                 int dot = tLogoText.LastIndexOf('.');
                 // The program's own name, in the colour of the program: the part from the last dot (a name without
-                // one, such as SWARMED, is drawn in a single colour).
+                // one, such as INVASION, is drawn in a single colour).
                 if (dot > 0) tLogo.text = tLogoText.Substring(0, dot) + "<color=#F0AC42>" + tLogoText.Substring(dot) + "</color>";
                 tGhostA = Ghost("t-ghost-a");
                 tGhostB = Ghost("t-ghost-b");

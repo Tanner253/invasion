@@ -48,8 +48,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 
-# Where GET /api/... is sent: HORDE_API, else the live ranked server; HORDE_API= (empty) turns it off.
-API = os.environ.get("HORDE_API", "https://horde-exe-server.onrender.com").rstrip("/")
+# Where GET /api/... is sent: HORDE_API if set. INVASION has no ranked server yet, so by default it is off (the
+# page then serves the game alone; RANKED and the board say they are offline).
+API = os.environ.get("HORDE_API", "").rstrip("/")
 
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8123

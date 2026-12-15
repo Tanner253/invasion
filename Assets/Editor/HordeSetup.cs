@@ -184,7 +184,7 @@ namespace Horde.EditorTools
 <head>
 <meta charset=""utf-8"">
 <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, user-scalable=no"">
-<title>SWARMED</title>
+<title>INVASION</title>
 <style>
 html,body{margin:0;height:100%;background:#0B0F15;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
 #unity-canvas{width:100vw;height:100vh;display:block;background:#0B0F15;outline:none}
@@ -195,7 +195,7 @@ html,body{margin:0;height:100%;background:#0B0F15;overflow:hidden;font-family:Ar
 </head>
 <body>
 <canvas id=""unity-canvas"" tabindex=""-1""></canvas>
-<div id=""load""><div>SWARMED</div><div id=""bar""><div id=""fill""></div></div></div>
+<div id=""load""><div>INVASION</div><div id=""bar""><div id=""fill""></div></div></div>
 <script src=""Build/Web.loader.js""></script>
 <script>
 createUnityInstance(document.querySelector('#unity-canvas'), {

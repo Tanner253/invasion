@@ -91,7 +91,7 @@ namespace Horde
             new Offer { name = L.N("Elite Training"), text = L.N("All damage +15%."), icon = 0, rare = 2, max = 2, take = u => u.DmgAll(1.15f), when = u => !u.research },
             // bargains
             new Offer { name = L.N("Glass Cannons"), text = L.N("All damage +40%. Troop health -40%."), icon = 3, rare = 3, take = u => { u.DmgAll(1.4f); u.health *= 0.6f; } },
-            new Offer { name = L.N("Blood Money"), text = L.N("Supply from kills x1.5. Waves +25% larger, for good."), icon = 15, rare = 3, take = u => { u.killPay *= 1.5f; u.horde *= 1.25f; } },
+            new Offer { name = L.N("Scrap Money"), text = L.N("Supply from kills x1.5. Waves +25% larger, for good."), icon = 15, rare = 3, take = u => { u.killPay *= 1.5f; u.horde *= 1.25f; } },
             new Offer { name = L.N("Air War"), text = L.N("Air support cooldowns -35%. Air support costs +40%."), icon = 19, rare = 3, take = u => { u.strikeCd = Mathf.Max(MinStrikeCd, u.strikeCd * 0.65f); u.strikeCost *= 1.4f; } },
             new Offer { name = L.N("Skeleton Crew"), text = L.N("Recruit cost -30%. Force limit -15."), icon = 16, rare = 3, take = u => { u.cost *= 0.7f; u.pop -= 15; } }
         };

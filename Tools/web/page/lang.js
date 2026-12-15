@@ -1,4 +1,4 @@
-// lang.js - SWARMED: the page's words in the player's language. Load before net.js and overlay.js.
+// lang.js - INVASION: the page's words in the player's language. Load before net.js and overlay.js.
 //
 //   HX_L.T('LEADERBOARD')                         a fixed string (English is the key)
 //   HX_L.F('{0} min ago', n)                      a format string

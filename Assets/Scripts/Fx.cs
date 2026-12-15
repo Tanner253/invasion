@@ -225,8 +225,8 @@ namespace Horde
         }
 
         // INVASION: a machine's laser bolt, start to end at once: a hot core and a wide soft glow along the whole line,
-        // a flash at the muzzle, and red sparks where it lands (scorch and a puff on a miss). Red for a Rifle Endo, a
-        // thicker orange-white for a HODL-Killer. Drawn only.
+        // a flash at the muzzle, and red sparks where it lands (scorch and a puff on a miss). Red for a Zapper, a
+        // thicker orange-white for a Mooner. Drawn only.
         public void Beam(Vector3 a, Vector3 b, bool heavy, bool hit)
         {
             if (Bench.Blind || game == null || game.cam == null) return;

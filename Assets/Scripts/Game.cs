@@ -770,10 +770,10 @@ namespace Horde
             var sb = new System.Text.StringBuilder();
             if (near == 0) sb.Append(L.T("The command post fell."));
             else if (by[a] >= near * 0.55f)
-                sb.Append(L.P(near, "Overrun from the {1}: {0} infected at the post.", "Overrun from the {1}: {0} infected at the post.", L.T(side[a])));
+                sb.Append(L.P(near, "Overrun from the {1}: {0} machine at the post.", "Overrun from the {1}: {0} machines at the post.", L.T(side[a])));
             else if (by[a] + by[b] >= near * 0.8f)
-                sb.Append(L.P(near, "Overrun from the {1} and {2}: {0} infected at the post.", "Overrun from the {1} and {2}: {0} infected at the post.", L.T(side[a]), L.T(side[b])));
-            else sb.Append(L.P(near, "Overrun from every side: {0} infected at the post.", "Overrun from every side: {0} infected at the post."));
+                sb.Append(L.P(near, "Overrun from the {1} and {2}: {0} machine at the post.", "Overrun from the {1} and {2}: {0} machines at the post.", L.T(side[a]), L.T(side[b])));
+            else sb.Append(L.P(near, "Overrun from every side: {0} machine at the post.", "Overrun from every side: {0} machines at the post."));
             if (wave > 0)
             {
                 // The post itself has just been counted with the buildings (or, a forward base standing in for it, with the works).

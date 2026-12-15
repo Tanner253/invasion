@@ -7,30 +7,30 @@ each robot kind does, how cover works against laser fire, and the balance target
 baseline: wherever this note does not give a new number, the SWARMED number stands (`Docs/BALANCE_HARD.md`,
 calibration K and the "every run ends" rules in its section 5).
 
-It is a memecoin parody of the 1980s-90s killer-robot films. Every asset is made from scratch: no film audio,
-music, quotes, logos or models. The robots are built in code (`Assets/Editor/RobotBodies.cs`), the sounds are
-made in code (`Assets/Scripts/MachineSfx.cs`), and the names below are our own.
+It is a memecoin parody with its own world: a machine AI, its robot army and the people holding out against it,
+all named here and in nobody else's words. Every asset is made from scratch. The robots are built in code
+(`Assets/Editor/RobotBodies.cs`), the sounds are made in code (`Assets/Scripts/MachineSfx.cs`), and nothing in the
+game, its text or its code names or quotes a film.
 
 ## 1. Theme and names
 
-**The machine AI: SKYNOT.** A defence network that was supposed to fix the markets, decided people were the
-volatility, and minted an army to remove them. Its radio voice is flat, polite and wrong about everything
-("Resistance is a bearish signal"). It never appears on the map; it speaks through the radio lines between waves
-and is the name on the game-over screen.
+**The machine AI: GRIDMIND.** A trading network that was built to keep the markets level, decided people were the
+volatility, and minted an army to remove them. It never appears on the map; it is the name on the title screen's
+tagline ("GRIDMIND's machines do not stop coming") and on its drones over the river in the title radio.
 
-**The humans: the Resistance.** The same troops as SWARMED (riflemen, assault, breachers, gunners, snipers,
-grenadiers, flamers, medics, trucks, helicopters), now a resistance cell holding a city block around its
-Command Post. Their guns are ordinary guns: lead against steel.
+**The humans: the Cordon.** The same troops as SWARMED (riflemen, assault, breachers, gunners, snipers,
+grenadiers, flamers, medics, trucks, helicopters), now the last cordon holding a city block around its Command
+Post: the word the game already uses ("Hold the cordon"). Their guns are ordinary guns: lead against steel.
 
 **The robots** (internal ids keep SWARMED's names, see `ZombieHorde.cs`):
 
 | Kind (id) | Name in game | Body | Role |
 |---|---|---|---|
-| Plain | **Endo** | bare chrome endoskeleton, skull head, red eyes | the mass of every wave: walks or runs in and tears at men, walls and doors |
-| Plain, fast | **Sprinter** | the Endo, run cycle | the SWARMED runner share, unchanged |
-| Gunner (new, 6) | **Rifle Endo** | Endo with a plasma rifle on its right forearm, a backpack cell | laser infantry: stops at 18 m and fires red bolts at men, the post and nests |
-| Thrower | **HODL-Killer** | hunched heavy frame with a shoulder cannon | heavy laser: stops at 26 m, slow heavy beam; reaches men on roofs and helicopters, smashes nests |
-| Armoured | **Plated Endo** | armour plates over chest, thighs and shins | shrugs off small arms (x0.35, as SWARMED's armoured) |
+| Plain | **Drone** | factory-white shell, a helmet with one amber visor slit and a stub antenna, dark chest bands | the mass of every wave: walks or runs in and tears at men, walls and doors |
+| Plain, fast | **Sprinter** | the Drone, run cycle | the SWARMED runner share, unchanged |
+| Gunner (new, 6) | **Zapper** | gunmetal Drone with a red visor, a plasma rifle on its right forearm, a backpack cell | laser infantry: stops at 18 m and fires red bolts at men, the post and nests |
+| Thrower | **Mooner** | hunched heavy frame with a shoulder cannon (it shoots "to the moon": the beam arcs up at roofs and aircraft) | heavy laser: stops at 26 m, slow heavy beam; reaches men on roofs and helicopters, smashes nests |
+| Armoured | **Ironclad** | armour plates over chest, thighs and shins | shrugs off small arms (x0.35, as SWARMED's armoured) |
 | Screamer | **Uplink** | thin frame with a dish on its back | broadcasts an overclock: every machine nearby comes on faster (SWARMED's scream) |
 | Bloater | **Rugger** | squat frame with a glowing reactor core | walks into the line and blows up when it dies (SWARMED's bloater) |
 | Brute | **Whale** | big walking mech, boxy hull, piston legs | leads the pushes from wave 4, soaks fire, breaks walls in a few blows |
@@ -59,7 +59,7 @@ nothing in reach. One that reaches a man fights hand to hand like the rest.
 ### 2.2 What they aim at
 
 In order: a man in the open within reach (nearest first; men inside a building are out of sight), then an MG
-nest, then the Command Post or a forward base. HODL-Killers look up first, as SWARMED's spitters did: helicopters,
+nest, then the Command Post or a forward base. Mooners look up first, as SWARMED's spitters did: helicopters,
 then men on roofs. Walls are not aimed at; they are hit when they are in the way (2.3).
 
 ### 2.3 Cover
@@ -77,7 +77,7 @@ The chance of a hit and the cover roll come from the simulation's dice (`Rng.Sim
 
 ### 2.4 Cost at 20,000 robots
 
-Shooters do not scan the army every tick. A Rifle Endo looks for a mark every 0.8 s, and only when the route
+Shooters do not scan the army every tick. A Zapper looks for a mark every 0.8 s, and only when the route
 map says a defender is within about 30 m (`grid.dist`, which is already there). At most **48 bolts a tick** and
 **160 shooters aiming at once**; past that a shooter just walks on and tries again later. The search walks the
 army (about a hundred units), never the horde. Beams are drawn by one pooled line set (`Fx.Beam`), at most 96

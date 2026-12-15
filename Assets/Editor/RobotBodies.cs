@@ -35,20 +35,20 @@ namespace Horde.EditorTools
             new Color(0.84f, 0.84f, 0.82f, 1), new Color(0.50f, 0.52f, 0.55f, 1),
         };
 
-        enum Design { Endo, Rifle, Plated, Uplink, Hodl, Rugger, Whale }
+        enum Design { Drone, Rifle, Plated, Uplink, Mooner, Rugger, Whale }
 
         struct Plan { public string name, src, kind; public Design design; public float limbs, torso; }
 
         static readonly Plan[] Plans =
         {
-            new Plan { name = "office", src = "office", kind = "zombie", design = Design.Endo, limbs = 1f, torso = 1f },
-            new Plan { name = "woman", src = "woman", kind = "zombie", design = Design.Endo, limbs = 0.85f, torso = 0.9f },
-            new Plan { name = "nurse", src = "nurse", kind = "zombie", design = Design.Endo, limbs = 0.9f, torso = 0.95f },
-            new Plan { name = "teen", src = "teen", kind = "zombie", design = Design.Endo, limbs = 0.85f, torso = 0.92f },
-            new Plan { name = "hoodie", src = "hoodie", kind = "zombie", design = Design.Endo, limbs = 1.1f, torso = 1.05f },
+            new Plan { name = "office", src = "office", kind = "zombie", design = Design.Drone, limbs = 1f, torso = 1f },
+            new Plan { name = "woman", src = "woman", kind = "zombie", design = Design.Drone, limbs = 0.85f, torso = 0.9f },
+            new Plan { name = "nurse", src = "nurse", kind = "zombie", design = Design.Drone, limbs = 0.9f, torso = 0.95f },
+            new Plan { name = "teen", src = "teen", kind = "zombie", design = Design.Drone, limbs = 0.85f, torso = 0.92f },
+            new Plan { name = "hoodie", src = "hoodie", kind = "zombie", design = Design.Drone, limbs = 1.1f, torso = 1.05f },
             new Plan { name = "police", src = "police", kind = "special", design = Design.Plated, limbs = 1.15f, torso = 1.1f },
             new Plan { name = "patient", src = "patient", kind = "special", design = Design.Uplink, limbs = 0.8f, torso = 0.85f },
-            new Plan { name = "worker", src = "worker", kind = "special", design = Design.Hodl, limbs = 1.35f, torso = 1.2f },
+            new Plan { name = "worker", src = "worker", kind = "special", design = Design.Mooner, limbs = 1.35f, torso = 1.2f },
             new Plan { name = "big", src = "big", kind = "special", design = Design.Whale, limbs = 1.6f, torso = 1.5f },
             new Plan { name = "rifle", src = "office", kind = "gunner", design = Design.Rifle, limbs = 1f, torso = 1f },
             new Plan { name = "rugger", src = "big", kind = "special", design = Design.Rugger, limbs = 1.1f, torso = 1.2f },
@@ -347,9 +347,11 @@ namespace Horde.EditorTools
             Vector3[] J = r.J;
             Vector3 F = r.F, S = r.S, U = Vector3.up;
             var d = plan.design;
-            bool heavy = d == Design.Whale || d == Design.Hodl;
-            int skin = d == Design.Whale ? Gun : d == Design.Rugger ? Hazard : d == Design.Plated ? Steel : Chrome;
-            int eye = d == Design.Uplink ? Blue : Red;
+            bool heavy = d == Design.Whale || d == Design.Mooner;
+            // Painted shells, not bare metal: a Drone is factory white with an amber visor, a Zapper gunmetal with a red
+            // one, an Uplink white with a blue one; the heavies are steel and plate.
+            int skin = d == Design.Whale ? Gun : d == Design.Rugger ? Hazard : d == Design.Plated ? Steel : d == Design.Rifle ? Gun : d == Design.Mooner ? Chrome : White;
+            int eye = d == Design.Uplink ? Blue : d == Design.Drone ? Orange : Red;
 
             // Pelvis.
             g.Box(Hips, J[Hips] + U * 0.01f * k, S * 0.30f * tw, U * 0.13f * k, F * 0.17f * tw, Gun);
@@ -372,7 +374,7 @@ namespace Horde.EditorTools
                 g.Prism(Spine02, J[Spine02], J[Spine01], 0.05f * tw, 6, skin);
                 g.Prism(Spine02, J[Spine02] + S * 0.07f * tw - F * 0.02f * k, J[Spine01] + S * 0.07f * tw, 0.016f * k, 6, Dark, 2);
                 g.Prism(Spine02, J[Spine02] - S * 0.07f * tw - F * 0.02f * k, J[Spine01] - S * 0.07f * tw, 0.016f * k, 6, Dark, 2);
-                // Ribcage, then the shoulder yoke.
+                // Banded chest plating, then the shoulder yoke.
                 g.Seg(Spine01, J[Spine01], J[Spine], 0.30f * tw, 0.20f * tw, skin, 0, 0.02f * k, 0.02f * k);
                 for (int i = 0; i < 3; i++)
                 {
@@ -407,20 +409,22 @@ namespace Horde.EditorTools
             Vector3 face = Vector3.Lerp(hBase, hTop, 0.55f) + F * (hd * 0.5f + 0.004f * k) + F * 0.012f * k;
             if (d == Design.Plated || d == Design.Whale)
                 g.Box(Head, face, S * hw * 0.8f, U * 0.022f * k, F * 0.02f * k, eye);
-            else if (d == Design.Hodl)
+            else if (d == Design.Mooner)
                 g.Box(Head, face, S * 0.05f * k, U * 0.05f * k, F * 0.02f * k, eye);
             else
             {
-                g.Box(Head, face + S * 0.043f * k, S * 0.045f * k, U * 0.022f * k, F * 0.02f * k, eye);
-                g.Box(Head, face - S * 0.043f * k, S * 0.045f * k, U * 0.022f * k, F * 0.02f * k, eye);
-                g.Box(Head, face + U * 0.03f * k - F * 0.004f * k, S * hw * 1.02f, U * 0.02f * k, F * 0.025f * k, Dark, 2);
+                // A helmet with one visor slit across a dark faceplate, and a stub antenna off one side.
+                g.Box(Head, face - F * 0.006f * k, S * hw * 1.0f, U * 0.075f * k, F * 0.02f * k, Dark, 1);
+                g.Box(Head, face, S * hw * 0.85f, U * 0.026f * k, F * 0.02f * k, eye);
+                Vector3 ant = Vector3.Lerp(hBase, hTop, 0.8f) + S * hw * 0.5f;
+                g.Prism(Head, ant, ant + U * 0.12f * k, 0.008f * k, 4, Dark, 2);
+                g.Box(Head, ant + U * 0.125f * k, S * 0.016f * k, U * 0.016f * k, F * 0.016f * k, eye, 2);
             }
-            // Jaw: the teeth line of a bare skull.
-            if (d == Design.Endo || d == Design.Rifle || d == Design.Uplink)
+            // Chin guard: a plain plate under the visor.
+            if (d == Design.Drone || d == Design.Rifle || d == Design.Uplink)
             {
-                Vector3 jaw = Vector3.Lerp(hBase, hTop, 0.18f) + F * (hd * 0.42f + 0.012f * k);
-                g.Box(Head, jaw, S * hw * 0.75f, U * 0.045f * k, F * 0.05f * k, Dark, 1);
-                for (int i = 0; i < 4; i++) g.Box(Head, jaw + F * 0.026f * k + S * (-0.03f + 0.02f * i) * k, S * 0.012f * k, U * 0.03f * k, F * 0.006f * k, White, 2);
+                Vector3 chin = Vector3.Lerp(hBase, hTop, 0.2f) + F * (hd * 0.42f + 0.012f * k);
+                g.Box(Head, chin, S * hw * 0.8f, U * 0.05f * k, F * 0.05f * k, Gun, 1);
             }
 
             // Arms.
@@ -465,7 +469,7 @@ namespace Horde.EditorTools
                 }
                 g.Box(Spine01, (J[Spine01] + J[Spine]) * 0.5f + F * 0.11f * k, S * 0.07f * k, U * 0.07f * k, F * 0.02f * k, Blue);
             }
-            if (d == Design.Hodl)
+            if (d == Design.Mooner)
             {
                 // A cannon on the right shoulder, pointing ahead, fed from a drum on the back.
                 Vector3 c0 = J[RShoulder] + U * 0.16f * k - F * 0.12f * k, c1 = c0 + F * 0.62f * k;
@@ -499,7 +503,7 @@ namespace Horde.EditorTools
         {
             Vector3[] J = r.J;
             float k = r.k;
-            bool heavy = d == Design.Whale || d == Design.Hodl;
+            bool heavy = d == Design.Whale || d == Design.Mooner;
             g.Seg(sh, J[sh], J[up], 0.06f * th, 0.06f * th, Gun, 1);
             g.Ball(up, J[up], 0.075f * th, Dark);
             float w = heavy ? 0.11f : 0.075f;
@@ -524,7 +528,7 @@ namespace Horde.EditorTools
         {
             Vector3[] J = r.J;
             float k = r.k;
-            bool heavy = d == Design.Whale || d == Design.Hodl || d == Design.Rugger;
+            bool heavy = d == Design.Whale || d == Design.Mooner || d == Design.Rugger;
             float w = heavy ? 0.13f : 0.09f;
             g.Ball(hip, J[hip], 0.085f * th, Dark, 1);
             g.Seg(hip, J[hip], J[knee], w * th, w * th, skin);

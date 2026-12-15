@@ -71,7 +71,7 @@ namespace Horde
                 if (!units[i].dead && !units[i].Air && Gap(foot, units[i].transform.position) <= ChargeReach) near = true;
             if (!near) return brief ? L.T("needs a soldier within 30 m") : L.T("Send a soldier within 30 m to set the charges");
             if (horde.AwakeIn(foot.xMin - ChargeClear, foot.yMin - ChargeClear, foot.xMax + ChargeClear, foot.yMax + ChargeClear) > 0)
-                return brief ? L.T("infected within 15 m") : L.T("Too many infected close by to set charges: clear 15 m round it");
+                return brief ? L.T("machines within 15 m") : L.T("Too many machines close by to set charges: clear 15 m round it");
             if (supply < DemolishPrice(b)) return brief ? L.T("not enough supply") : L.T("Not enough supply");
             return null;
         }

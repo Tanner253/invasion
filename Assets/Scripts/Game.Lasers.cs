@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Horde
 {
-    // INVASION: the machines that shoot back (Docs/INVASION.md section 2). Two kinds fire: Rifle Endos
-    // (ZombieHorde.Gunner) from GunReach, and HODL-Killers (ZombieHorde.Thrower, SWARMED's spitter) from
+    // INVASION: the machines that shoot back (Docs/INVASION.md section 2). Two kinds fire: Zappers
+    // (ZombieHorde.Gunner) from GunReach, and Mooners (ZombieHorde.Thrower, SWARMED's spitter) from
     // HeavyReach. A bolt is instant: the target is picked, the line to it is walked across the map grid for cover,
     // and the hit is rolled on the simulation's dice, so a replay sees the same bolts. The beam is drawn only.
     public partial class Game
@@ -19,7 +19,7 @@ namespace Horde
         public static float roofCover = 0.4f, coverBlock = 0.6f, coverHit = 0.4f, coverNear = 6f;
         // How many bolts a tick and how many target searches a tick at most, so 20,000 machines cost the same as 2,000.
         public static int maxBolts = 48, maxLooks = 160;
-        // Route-map distance (Game.grid.dist, about 5 a metre) inside which a Rifle Endo bothers to look for a mark.
+        // Route-map distance (Game.grid.dist, about 5 a metre) inside which a Zapper bothers to look for a mark.
         public static int gunLook = 200;
         public int boltsTick, looksTick;
         public int boltsFired, boltsHit, boltsCovered;
@@ -102,7 +102,7 @@ namespace Horde
             return true;
         }
 
-        // A Rifle Endo at (x, z), or a HODL-Killer (heavy) whose wind-up is over, fires if it has a mark in reach and a
+        // A Zapper at (x, z), or a Mooner (heavy) whose wind-up is over, fires if it has a mark in reach and a
         // line to it. Returns the bearing it fired on (degrees), or NaN if it did not fire. Uses the simulation's dice.
         public float FireLaser(float x, float z, float y, bool heavy)
         {
@@ -141,6 +141,7 @@ namespace Horde
                     u.Damage((heavy ? (u.Air ? heavyAir : heavyMan) : gunMan) * end);
                     landed = true;
                     boltsHit++;
+                    if (!heavy) hud.Tip("lasers", L.T("Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit."));
                 }
             }
             else
@@ -166,7 +167,7 @@ namespace Horde
             return Mathf.Atan2(to.x - x, to.z - z) * Mathf.Rad2Deg;
         }
 
-        // Is there a mark for a shooter here (and where)? For the HODL-Killer's wind-up, and whether a shooter that just
+        // Is there a mark for a shooter here (and where)? For the Mooner's wind-up, and whether a shooter that just
         // fired stands and fires again rather than walking on.
         public bool LaserMarkNear(float x, float z, bool heavy, out Vector3 at)
         {

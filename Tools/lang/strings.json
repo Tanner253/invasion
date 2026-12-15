@@ -44,7 +44,7 @@
    ]
   },
   {
-   "key": "Infected on the pad",
+   "key": "Machines on the pad",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Base.cs:1074"
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "key": "Infected in the way",
+   "key": "Machines in the way",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Base.cs:278"
@@ -835,7 +835,7 @@
    ]
   },
   {
-   "key": "A wall the horde must chew through. Your troops fire over it. Drag to draw a line.",
+   "key": "A wall the machines must tear through. Your troops fire over it, and it takes laser fire meant for them. Drag to draw a line.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Build.cs:17"
@@ -870,7 +870,7 @@
    ]
   },
   {
-   "key": "Concrete blocks. Nearly four times as strong as sandbags, and what holds a brute. Needs an Armory. Drag to draw a line.",
+   "key": "Concrete blocks. Nearly four times as strong as sandbags, and what holds a Whale mech. Needs an Armory. Drag to draw a line.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Build.cs:18"
@@ -1122,11 +1122,11 @@
     "Assets/Scripts/Game.Build.cs:91",
     "Assets/Scripts/Game.Build.cs:488",
     "Assets/Scripts/Game.Lots.cs:75",
-    "Assets/Scripts/Game.cs:813",
+    "Assets/Scripts/Game.cs:814",
     "Assets/Scripts/Hud.Menus.cs:490",
     "Assets/Scripts/Hud.cs:584",
     "Assets/Scripts/RtsController.Site.cs:180",
-    "Assets/Scripts/Sfx.cs:443"
+    "Assets/Scripts/Sfx.cs:444"
    ]
   },
   {
@@ -1137,21 +1137,21 @@
    ]
   },
   {
-   "key": "BRUTES",
+   "key": "WHALES",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:15"
    ]
   },
   {
-   "key": "BLOATERS",
+   "key": "RUGGERS",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:15"
    ]
   },
   {
-   "key": "SCREAMERS",
+   "key": "UPLINKS",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:15"
@@ -1179,7 +1179,7 @@
    ]
   },
   {
-   "key": "THE DEAD RISE",
+   "key": "REBOOT",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:15"
@@ -1196,32 +1196,32 @@
    "key": "NORTH",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:155",
-    "Assets/Scripts/Game.cs:755"
+    "Assets/Scripts/Game.Director.cs:159",
+    "Assets/Scripts/Game.cs:756"
    ]
   },
   {
    "key": "SOUTH",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:156",
-    "Assets/Scripts/Game.cs:755"
+    "Assets/Scripts/Game.Director.cs:160",
+    "Assets/Scripts/Game.cs:756"
    ]
   },
   {
    "key": "EAST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:157",
-    "Assets/Scripts/Game.cs:755"
+    "Assets/Scripts/Game.Director.cs:161",
+    "Assets/Scripts/Game.cs:756"
    ]
   },
   {
    "key": "WEST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:157",
-    "Assets/Scripts/Game.cs:755"
+    "Assets/Scripts/Game.Director.cs:161",
+    "Assets/Scripts/Game.cs:756"
    ]
   },
   {
@@ -1232,73 +1232,59 @@
    ]
   },
   {
-   "key": "A pack of brutes leads them. Heavy weapons, or fall back.",
+   "key": "A pack of Whale mechs leads them. Heavy weapons, or fall back.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:21"
    ]
   },
   {
-   "key": "Bloaters in the crowd. Shoot them before they reach your line.",
+   "key": "Ruggers in the crowd: they blow up. Shoot them before they reach your line.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:22"
    ]
   },
   {
-   "key": "Spitters next wave: they throw over walls. Snipers pick them off.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Game.Director.cs:223"
-   ]
-  },
-  {
-   "key": "Brutes next wave: they lead the pushes and break walls.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Game.Director.cs:224"
-   ]
-  },
-  {
-   "key": "Next wave: pushes two at a time, and the south opens.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Game.Director.cs:225"
-   ]
-  },
-  {
-   "key": "Next wave: pushes come two at a time.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Game.Director.cs:226"
-   ]
-  },
-  {
-   "key": "Next wave: the south opens.",
+   "key": "Mooners next wave: heavy lasers from 26 m. Snipers pick them off.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:227"
    ]
   },
   {
-   "key": "Screamers drive the rest on. Kill them first.",
+   "key": "Whale mechs next wave: they lead the pushes and break walls.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Game.Director.cs:228"
+   ]
+  },
+  {
+   "key": "Next wave: pushes two at a time, and the south opens.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Game.Director.cs:229"
+   ]
+  },
+  {
+   "key": "Uplinks overclock the machines round them. Kill them first.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:23"
    ]
   },
   {
-   "key": "Spitters stand off and throw stones over your walls at men in the open and at MG nests. Snipers pick them out first; men on a roof take far less.",
+   "key": "Next wave: pushes come two at a time.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:238"
+    "Assets/Scripts/Game.Director.cs:230"
    ]
   },
   {
-   "key": "Brutes now lead each push and break sandbags in a few blows. Grenadiers and snipers kill them on the way in; barriers (Armory) hold them; a second wall buys time.",
+   "key": "Next wave: the south opens.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:239"
+    "Assets/Scripts/Game.Director.cs:231"
    ]
   },
   {
@@ -1309,10 +1295,24 @@
    ]
   },
   {
+   "key": "Mooners stand off at 26 m and fire heavy beams at men, MG nests and helicopters. Snipers pick them out first; walls and roofs take part of the fire.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Game.Director.cs:242"
+   ]
+  },
+  {
+   "key": "Whale mechs now lead each push and break sandbags in a few blows. Grenadiers and snipers kill them on the way in; barriers (Armory) hold them; a second wall buys time.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Game.Director.cs:243"
+   ]
+  },
+  {
    "key": "From now on pushes leave two at a time, from different sides. Split the army, or wall one side heavily and hold the other.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:240"
+    "Assets/Scripts/Game.Director.cs:244"
    ]
   },
   {
@@ -1323,14 +1323,14 @@
    ]
   },
   {
-   "key": "Night: everyone sees less, and they are hungry.",
+   "key": "Night: you see less. Their sensors do not.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:26"
    ]
   },
   {
-   "key": "Anyone who falls this wave gets back up.",
+   "key": "Anyone who falls this wave is rebuilt as a machine.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:27"
@@ -1340,43 +1340,43 @@
    "key": " and ",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:270"
+    "Assets/Scripts/Game.Director.cs:274"
    ]
   },
   {
    "key": "First from the {0}, more to follow.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:271"
+    "Assets/Scripts/Game.Director.cs:275"
    ]
   },
   {
    "key": "First from the {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:271"
+    "Assets/Scripts/Game.Director.cs:275"
    ]
   },
   {
    "key": "Coming, more to follow.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:273"
+    "Assets/Scripts/Game.Director.cs:277"
    ]
   },
   {
    "key": "Coming.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:273"
+    "Assets/Scripts/Game.Director.cs:277"
    ]
   },
   {
    "key": "WAVE {0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:274",
-    "Assets/Scripts/Hud.Menus.cs:181",
+    "Assets/Scripts/Game.Director.cs:278",
+    "Assets/Scripts/Hud.Menus.cs:182",
     "Assets/Scripts/Hud.cs:1007"
    ]
   },
@@ -1384,7 +1384,7 @@
    "key": "{0} hostiles, {1} health each.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:275"
+    "Assets/Scripts/Game.Director.cs:279"
    ]
   },
   {
@@ -1398,140 +1398,147 @@
    "key": "Next: {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:296"
+    "Assets/Scripts/Game.Director.cs:300"
    ]
   },
   {
    "key": "{0} straggler still inside the cordon.|{0} stragglers still inside the cordon.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.Director.cs:298"
+    "Assets/Scripts/Game.Director.cs:302"
    ]
   },
   {
    "key": "Choose an upgrade.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:298"
+    "Assets/Scripts/Game.Director.cs:302"
    ]
   },
   {
    "key": "WAVE {0} REPELLED",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:299"
+    "Assets/Scripts/Game.Director.cs:303"
    ]
   },
   {
    "key": "+{0} supply.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:299"
+    "Assets/Scripts/Game.Director.cs:303"
    ]
   },
   {
-   "key": "Horde from the {0} in 10 seconds, brutes leading",
+   "key": "Machines from the {0} in 10 seconds, Whales leading",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:332"
+    "Assets/Scripts/Game.Director.cs:336"
    ]
   },
   {
-   "key": "Horde from the {0} in 10 seconds",
+   "key": "Machines from the {0} in 10 seconds",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:332"
+    "Assets/Scripts/Game.Director.cs:336"
    ]
   },
   {
    "key": "Out of time: {0} more come with the next wave",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:386"
+    "Assets/Scripts/Game.Director.cs:390"
    ]
   },
   {
    "key": "Out of time: the next wave is here",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:386"
+    "Assets/Scripts/Game.Director.cs:390"
    ]
   },
   {
-   "key": "Infected inside! They are coming out",
+   "key": "Machines inside! They are coming out",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:555"
+    "Assets/Scripts/Game.Director.cs:560"
    ]
   },
   {
-   "key": "INFECTED",
+   "key": "MACHINES",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:557"
+    "Assets/Scripts/Game.Director.cs:562"
    ]
   },
   {
    "key": "Searched: +{0} supply and a weapons cache. Pick an upgrade",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:574"
+    "Assets/Scripts/Game.Director.cs:579"
    ]
   },
   {
    "key": "Searched: +{0} supply",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:577"
+    "Assets/Scripts/Game.Director.cs:582"
    ]
   },
   {
    "key": "Survivors signalling from a building. Send men in to bring them back",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:607"
+    "Assets/Scripts/Game.Director.cs:612"
    ]
   },
   {
    "key": "{0} survivor joins your force, the rest bring +{1} supply|{0} survivors join your force, the rest bring +{1} supply",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.Director.cs:640"
+    "Assets/Scripts/Game.Director.cs:645"
    ]
   },
   {
    "key": "{0} survivor joins your force|{0} survivors join your force",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.Director.cs:640"
+    "Assets/Scripts/Game.Director.cs:645"
    ]
   },
   {
    "key": "Survivors rescued: +{0} supply",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:640"
+    "Assets/Scripts/Game.Director.cs:645"
    ]
   },
   {
    "key": "The survivors were overrun",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:647"
+    "Assets/Scripts/Game.Director.cs:652"
    ]
   },
   {
-   "key": "A fallen soldier has risen",
+   "key": "A fallen soldier was rebuilt as a machine",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:674"
+    "Assets/Scripts/Game.Director.cs:679"
    ]
   },
   {
-   "key": "RISEN",
+   "key": "REBUILT",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Director.cs:676"
+    "Assets/Scripts/Game.Director.cs:680"
+   ]
+  },
+  {
+   "key": "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Game.Lasers.cs:144"
    ]
   },
   {
@@ -1626,14 +1633,14 @@
    ]
   },
   {
-   "key": "infected within 15 m",
+   "key": "machines within 15 m",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Lots.cs:74"
    ]
   },
   {
-   "key": "Too many infected close by to set charges: clear 15 m round it",
+   "key": "Too many machines close by to set charges: clear 15 m round it",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Lots.cs:74"
@@ -2062,11 +2069,11 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Research.cs:299",
-    "Assets/Scripts/Game.cs:789"
+    "Assets/Scripts/Game.cs:790"
    ]
   },
   {
-   "key": "Rifle and machine-gun hits set the infected burning for a second.",
+   "key": "Rifle and machine-gun hits set machines burning for a second.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Research.cs:30"
@@ -2094,7 +2101,7 @@
    ]
   },
   {
-   "key": "Rifle, machine-gun and sniper rounds go through armour: full damage to the armoured infected, and 25% more to brutes.",
+   "key": "Rifle, machine-gun and sniper rounds go through armour: full damage to Ironclads, and 25% more to Whale mechs.",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Research.cs:32"
@@ -2209,39 +2216,39 @@
    ]
   },
   {
-   "key": "BRUTE DOWN",
+   "key": "WHALE DOWN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Score.cs:184"
+    "Assets/Scripts/Game.Score.cs:185"
    ]
   },
   {
    "key": "{0} IN ONE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Score.cs:198",
-    "Assets/Scripts/Game.Score.cs:200"
+    "Assets/Scripts/Game.Score.cs:199",
+    "Assets/Scripts/Game.Score.cs:201"
    ]
   },
   {
    "key": "CLEAN WAVE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Score.cs:264"
+    "Assets/Scripts/Game.Score.cs:265"
    ]
   },
   {
    "key": "{0} pts",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Score.cs:315"
+    "Assets/Scripts/Game.Score.cs:316"
    ]
   },
   {
    "key": "TOTAL",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.Score.cs:317"
+    "Assets/Scripts/Game.Score.cs:318"
    ]
   },
   {
@@ -2266,7 +2273,7 @@
    ]
   },
   {
-   "key": "BRUTES STOPPED",
+   "key": "WHALES STOPPED",
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Score.cs:69"
@@ -2326,112 +2333,112 @@
    "key": "AC-130 ready in {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1023"
+    "Assets/Scripts/Game.cs:1024"
    ]
   },
   {
    "key": "Gunship ready in {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1138"
+    "Assets/Scripts/Game.cs:1139"
    ]
   },
   {
    "key": "The gunship is still on station",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1141"
+    "Assets/Scripts/Game.cs:1142"
    ]
   },
   {
    "key": "Gunship inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1149"
+    "Assets/Scripts/Game.cs:1150"
    ]
   },
   {
    "key": "Force limit reached",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1181"
+    "Assets/Scripts/Game.cs:1182"
    ]
   },
   {
    "key": "They are breaking down a door",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1237"
+    "Assets/Scripts/Game.cs:1238"
    ]
   },
   {
    "key": "DOOR",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1237"
+    "Assets/Scripts/Game.cs:1238"
    ]
   },
   {
    "key": "Building overrun",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1240"
+    "Assets/Scripts/Game.cs:1241"
    ]
   },
   {
    "key": "OVERRUN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1243"
+    "Assets/Scripts/Game.cs:1244"
    ]
   },
   {
    "key": "One soldier moving in",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1275"
+    "Assets/Scripts/Game.cs:1276"
    ]
   },
   {
    "key": "{0} soldier moving in|{0} soldiers moving in",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:1275"
+    "Assets/Scripts/Game.cs:1276"
    ]
   },
   {
    "key": "Charges are set on that building",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1280"
+    "Assets/Scripts/Game.cs:1281"
    ]
   },
   {
    "key": "That building is full",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1280"
+    "Assets/Scripts/Game.cs:1281"
    ]
   },
   {
    "key": "They cannot get in there",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1280"
+    "Assets/Scripts/Game.cs:1281"
    ]
   },
   {
    "key": "Command post under attack",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1423"
+    "Assets/Scripts/Game.cs:1424"
    ]
   },
   {
    "key": "COMMAND POST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1425",
+    "Assets/Scripts/Game.cs:1426",
     "Assets/Scripts/Hud.Tech.cs:99"
    ]
   },
@@ -2439,98 +2446,98 @@
    "key": "Forward base overrun",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1449"
+    "Assets/Scripts/Game.cs:1450"
    ]
   },
   {
    "key": "COMMAND POST LOST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1464"
+    "Assets/Scripts/Game.cs:1465"
    ]
   },
   {
    "key": "Falling back to the forward base. Hold it.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1464"
+    "Assets/Scripts/Game.cs:1465"
    ]
   },
   {
    "key": "Airstrike already inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1538"
+    "Assets/Scripts/Game.cs:1539"
    ]
   },
   {
    "key": "Airstrike rearming",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1538"
+    "Assets/Scripts/Game.cs:1539"
    ]
   },
   {
    "key": "Airstrike inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1546"
+    "Assets/Scripts/Game.cs:1547"
    ]
   },
   {
    "key": "Move troops next to the building first",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1869"
+    "Assets/Scripts/Game.cs:1870"
    ]
   },
   {
    "key": "Building secured: +1.5 supply per second",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1876"
+    "Assets/Scripts/Game.cs:1877"
    ]
   },
   {
    "key": "FORWARD BASE ESTABLISHED",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1952"
+    "Assets/Scripts/Game.cs:1953"
    ]
   },
   {
    "key": "+2 supply per second. Troops heal here and reinforcements can arrive here.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1952"
+    "Assets/Scripts/Game.cs:1953"
    ]
   },
   {
    "key": "Supply drop on the streets. Reach it for +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2599"
+    "Assets/Scripts/Game.cs:2601"
    ]
   },
   {
    "key": "Supply drop recovered: +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2614"
+    "Assets/Scripts/Game.cs:2616"
    ]
   },
   {
    "key": "Supply drop lost",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2616"
+    "Assets/Scripts/Game.cs:2618"
    ]
   },
   {
    "key": "Wave {1}: {0} hostile on the map|Wave {1}: {0} hostiles on the map",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:2891"
+    "Assets/Scripts/Game.cs:2893"
    ]
   },
   {
@@ -2551,84 +2558,84 @@
    "key": "Left the run at wave {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:588"
+    "Assets/Scripts/Game.cs:589"
    ]
   },
   {
    "key": "The command post fell.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:770"
+    "Assets/Scripts/Game.cs:771"
    ]
   },
   {
-   "key": "Overrun from the {1}: {0} infected at the post.|Overrun from the {1}: {0} infected at the post.",
+   "key": "Overrun from the {1}: {0} machine at the post.|Overrun from the {1}: {0} machines at the post.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:772"
+    "Assets/Scripts/Game.cs:773"
    ]
   },
   {
-   "key": "Overrun from the {1} and {2}: {0} infected at the post.|Overrun from the {1} and {2}: {0} infected at the post.",
-   "plural": true,
-   "where": [
-    "Assets/Scripts/Game.cs:774"
-   ]
-  },
-  {
-   "key": "Overrun from every side: {0} infected at the post.|Overrun from every side: {0} infected at the post.",
+   "key": "Overrun from the {1} and {2}: {0} machine at the post.|Overrun from the {1} and {2}: {0} machines at the post.",
    "plural": true,
    "where": [
     "Assets/Scripts/Game.cs:775"
    ]
   },
   {
-   "key": "{0} soldier|{0} troops",
+   "key": "Overrun from every side: {0} machine at the post.|Overrun from every side: {0} machines at the post.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:781"
+    "Assets/Scripts/Game.cs:776"
    ]
   },
   {
-   "key": "{0} wall or gun|{0} walls and guns",
+   "key": "{0} soldier|{0} troops",
    "plural": true,
    "where": [
     "Assets/Scripts/Game.cs:782"
    ]
   },
   {
-   "key": "{0} building|{0} buildings",
+   "key": "{0} wall or gun|{0} walls and guns",
    "plural": true,
    "where": [
     "Assets/Scripts/Game.cs:783"
    ]
   },
   {
+   "key": "{0} building|{0} buildings",
+   "plural": true,
+   "where": [
+    "Assets/Scripts/Game.cs:784"
+   ]
+  },
+  {
    "key": "Nothing else was lost in wave {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:784"
+    "Assets/Scripts/Game.cs:785"
    ]
   },
   {
    "key": "Wave {0} cost you {1}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:790"
+    "Assets/Scripts/Game.cs:791"
    ]
   },
   {
    "key": "Since wave {0} began you lost {1}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:790"
+    "Assets/Scripts/Game.cs:791"
    ]
   },
   {
    "key": "{0} supply was never spent.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:793"
+    "Assets/Scripts/Game.cs:794"
    ]
   },
   {
@@ -2847,7 +2854,7 @@
    ]
   },
   {
-   "key": "BLOODBATH",
+   "key": "SCRAPYARD",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Juice.cs:65"
@@ -2965,7 +2972,7 @@
    "key": "SURE?",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:134",
+    "Assets/Scripts/Hud.Menus.cs:135",
     "Assets/Scripts/Hud.Menus.cs:577",
     "Assets/Scripts/Hud.Menus.cs:586",
     "Assets/Scripts/Hud.Menus.cs:886",
@@ -2976,7 +2983,7 @@
    "key": "THIS RUN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:173",
+    "Assets/Scripts/Hud.Menus.cs:174",
     "Assets/Scripts/Hud.Menus.cs:573"
    ]
   },
@@ -3240,35 +3247,35 @@
    "key": "Wave",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:192"
+    "Assets/Scripts/Hud.Menus.cs:193"
    ]
   },
   {
    "key": "Score",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:192"
+    "Assets/Scripts/Hud.Menus.cs:193"
    ]
   },
   {
    "key": "Hostiles down",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:193"
+    "Assets/Scripts/Hud.Menus.cs:194"
    ]
   },
   {
    "key": "Force",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:194"
+    "Assets/Scripts/Hud.Menus.cs:195"
    ]
   },
   {
    "key": "RUN STATS",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:195",
+    "Assets/Scripts/Hud.Menus.cs:196",
     "Assets/Scripts/Hud.cs:147"
    ]
   },
@@ -3276,7 +3283,7 @@
    "key": "I hides",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:195"
+    "Assets/Scripts/Hud.Menus.cs:196"
    ]
   },
   {
@@ -3388,30 +3395,23 @@
    "key": "No changes yet. Upgrades come after each wave.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:203"
+    "Assets/Scripts/Hud.Menus.cs:204"
    ]
   },
   {
    "key": "CARDS TAKEN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:206"
+    "Assets/Scripts/Hud.Menus.cs:207"
    ]
   },
   {
    "key": "HOW TO PLAY",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.Menus.cs:216",
+    "Assets/Scripts/Hud.Menus.cs:217",
     "Assets/Scripts/Hud.Menus.cs:417",
     "Assets/Scripts/Hud.Menus.cs:574"
-   ]
-  },
-  {
-   "key": "Keep the Command Post standing: the run ends when it falls. Waves come from the red marks, bigger and tougher each time. Kills pay supply for troops, walls and buildings.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.Menus.cs:221"
    ]
   },
   {
@@ -4017,7 +4017,7 @@
    ]
   },
   {
-   "key": "Hold the cordon. They do not stop coming.",
+   "key": "GRIDMIND's machines do not stop coming. Hold the cordon.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:402"
@@ -4089,7 +4089,7 @@
    ]
   },
   {
-   "key": "Send foot soldiers into a building, up to 10 a roof. Up there they reach 30% further and shoot over rooftops. If the horde beats the door in, they are thrown out.",
+   "key": "Send foot soldiers into a building, up to 10 a roof. Up there they reach 30% further, shoot over rooftops and are hard to hit. If the machines beat the door in, they are thrown out.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:42"
@@ -4117,7 +4117,7 @@
    ]
   },
   {
-   "key": "Sandbags cost 16 a piece: drag to draw a line. Your troops fire over them while the horde chews through. An MG nest (220) behind the wall fires by itself.",
+   "key": "Sandbags cost 16 a piece: drag to draw a line. Your troops fire over them while the machines tear through, and the bags stop lasers. An MG nest (220) behind the wall fires by itself.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:43"
@@ -4257,14 +4257,14 @@
    ]
   },
   {
-   "key": "Lose no men in a wave: +150 x the wave and half a multiplier step. Walls bitten but none lost: a full step.",
+   "key": "Lose no men in a wave: +150 x the wave and half a multiplier step. Walls hit but none lost: a full step.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:54"
    ]
   },
   {
-   "key": "On a roof troops reach 30% further, see over rooftops and take only 40% of a spitter's stone.",
+   "key": "On a roof troops reach 30% further, see over rooftops and are hit by lasers less than half as often.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:55"
@@ -4292,7 +4292,7 @@
    ]
   },
   {
-   "key": "Brutes come from wave 4 and break a sandbag in 4 blows. Kill one before it touches anything for +75 score.",
+   "key": "Whale mechs come from wave 4 and break a sandbag in 4 blows. Kill one before it touches anything for +75 score.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:57"
@@ -4320,7 +4320,7 @@
    ]
   },
   {
-   "key": "The red BREAKERS pin marks the nearest brute in a wave. Snipers and grenadiers there save your wall.",
+   "key": "The red BREAKERS pin marks the nearest Whale mech in a wave. Snipers and grenadiers there save your wall.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:58"
@@ -4341,7 +4341,7 @@
    ]
   },
   {
-   "key": "Armoured infected take only 35% from most guns. Sniper and Gun Truck rounds go straight through armour.",
+   "key": "Ironclads take only 35% from most guns. Sniper and Gun Truck rounds go straight through armour.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:60"
@@ -4390,7 +4390,7 @@
    ]
   },
   {
-   "key": "About 1 in 3 buildings past 60 m hide 5 to 14 infected, who burst out when a man gets near the door.",
+   "key": "About 1 in 3 buildings past 60 m hide 5 to 14 dormant machines, which burst out when a man gets near the door.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:63"
@@ -4411,17 +4411,24 @@
    ]
   },
   {
-   "key": "Sleepers in the streets pay only 1 supply per 5 kills and score nothing. Waking them is rarely worth it.",
+   "key": "Dormant machines in the streets pay only 1 supply per 5 kills and score nothing. Waking them is rarely worth it.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:65"
    ]
   },
   {
-   "key": "Ranked: a fresh map each run, no perks or film, 10 minutes of pause in all.",
+   "key": "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:66"
+   ]
+  },
+  {
+   "key": "Ranked: a fresh map each run, no perks or film, 10 minutes of pause in all.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.Menus.cs:67"
    ]
   },
   {
@@ -6766,7 +6773,7 @@
    ]
   },
   {
-   "key": "Puts back every wall and gun the horde knocked down, where it stood, and repairs every damaged one, for the price shown.",
+   "key": "Puts back every wall and gun the machines knocked down, where it stood, and repairs every damaged one, for the price shown.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.cs:296"
@@ -7890,214 +7897,179 @@
    "key": "Airstrike ready",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:421"
+    "Assets/Scripts/Sfx.cs:423"
    ]
   },
   {
    "key": "Gunship ready",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:421"
+    "Assets/Scripts/Sfx.cs:423"
    ]
   },
   {
    "key": "AC-130 ready",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:421"
+    "Assets/Scripts/Sfx.cs:423"
    ]
   },
   {
    "key": "Gunship off station",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:422"
+    "Assets/Scripts/Sfx.cs:424"
    ]
   },
   {
    "key": "Training complete",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:422"
+    "Assets/Scripts/Sfx.cs:424"
    ]
   },
   {
    "key": "Alright, listen up! Hold the cordon!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:428"
+    "Assets/Scripts/Sfx.cs:430"
    ]
   },
   {
    "key": "Contacts inbound! Weapons up!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:428"
+    "Assets/Scripts/Sfx.cs:430"
    ]
   },
   {
    "key": "Horde coming in from the north!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:429"
+    "Assets/Scripts/Sfx.cs:431"
    ]
   },
   {
    "key": "Horde coming in from the east!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:429"
+    "Assets/Scripts/Sfx.cs:431"
    ]
   },
   {
    "key": "Horde coming in from the south!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:430"
+    "Assets/Scripts/Sfx.cs:432"
    ]
   },
   {
    "key": "Horde coming in from the west!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:430"
+    "Assets/Scripts/Sfx.cs:432"
    ]
   },
   {
    "key": "Wave repelled. Good work, soldiers.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:431"
+    "Assets/Scripts/Sfx.cs:433"
    ]
   },
   {
    "key": "Upgrade ready. Make it count.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:431"
+    "Assets/Scripts/Sfx.cs:433"
    ]
   },
   {
    "key": "Survivors spotted! Get a squad over there and bring them home!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:432"
+    "Assets/Scripts/Sfx.cs:434"
    ]
   },
   {
    "key": "Survivors are with us. Nice work.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:433"
+    "Assets/Scripts/Sfx.cs:435"
    ]
   },
   {
    "key": "We lost the survivors.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:433"
+    "Assets/Scripts/Sfx.cs:435"
    ]
   },
   {
    "key": "Building's clear. Grab what you can.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:434"
+    "Assets/Scripts/Sfx.cs:436"
    ]
   },
   {
    "key": "Weapons cache! Now we're talking.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:434"
+    "Assets/Scripts/Sfx.cs:436"
    ]
   },
   {
    "key": "Contact! They're inside the building!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:435"
+    "Assets/Scripts/Sfx.cs:437"
    ]
   },
   {
    "key": "Command post is under attack!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:435"
+    "Assets/Scripts/Sfx.cs:437"
    ]
   },
   {
    "key": "We've been overrun! Fall back!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:436"
+    "Assets/Scripts/Sfx.cs:438"
    ]
   },
   {
    "key": "Night's coming. Stay sharp.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:436"
+    "Assets/Scripts/Sfx.cs:438"
    ]
   },
   {
    "key": "Fog's rolling in. Watch your sectors.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:437"
-   ]
-  },
-  {
-   "key": "Heads up! The dead are getting back up!",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Sfx.cs:437"
-   ]
-  },
-  {
-   "key": "Brutes in the horde! Bring the heavy guns!",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Sfx.cs:438"
+    "Assets/Scripts/Sfx.cs:439"
    ]
   },
   {
    "key": "That's a big one. Here comes the tide!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:438"
+    "Assets/Scripts/Sfx.cs:440"
    ]
   },
   {
    "key": "They're coming from every side!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:439"
+    "Assets/Scripts/Sfx.cs:441"
    ]
   },
   {
    "key": "Runners! Fast movers inbound!",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Sfx.cs:439"
-   ]
-  },
-  {
-   "key": "Bloaters! Drop them before they get close!",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Sfx.cs:440"
-   ]
-  },
-  {
-   "key": "Screamers! Take them out first!",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Sfx.cs:440"
-   ]
-  },
-  {
-   "key": "We lost one. He's turned.",
    "plural": false,
    "where": [
     "Assets/Scripts/Sfx.cs:441"
@@ -8107,42 +8079,42 @@
    "key": "Airstrike inbound! Keep your heads down!",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:441"
+    "Assets/Scripts/Sfx.cs:442"
    ]
   },
   {
    "key": "Gunship on station.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:442"
+    "Assets/Scripts/Sfx.cs:443"
    ]
   },
   {
    "key": "Spectre's overhead. Light them up.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:442"
+    "Assets/Scripts/Sfx.cs:443"
    ]
   },
   {
    "key": "We're at full strength. No more room.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:443"
+    "Assets/Scripts/Sfx.cs:444"
    ]
   },
   {
    "key": "The cordon has fallen.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:444"
+    "Assets/Scripts/Sfx.cs:445"
    ]
   },
   {
    "key": "Reinforcements are here.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Sfx.cs:444"
+    "Assets/Scripts/Sfx.cs:445"
    ]
   },
   {
@@ -8506,7 +8478,7 @@
    ]
   },
   {
-   "key": "Fly it anywhere like a truck: select, right-click. Two miniguns. Nothing on foot can touch it, except throwers.",
+   "key": "Fly it anywhere like a truck: select, right-click. Two miniguns. Nothing on foot can touch it, except Mooners.",
    "plural": false,
    "where": [
     "Assets/Scripts/UnitSpec.cs:30"
@@ -9292,7 +9264,7 @@
    ]
   },
   {
-   "key": "Blood Money",
+   "key": "Scrap Money",
    "plural": false,
    "where": [
     "Assets/Scripts/Upgrades.cs:94"

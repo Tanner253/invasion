@@ -12,19 +12,19 @@ namespace Horde
     {
         public enum Twist { None, Runners, Brutes, Bloaters, Screamers, Encircle, Fog, Night, Rising, Tide }
 
-        static readonly string[] TwistName = { "", L.N("RUNNERS"), L.N("BRUTES"), L.N("BLOATERS"), L.N("SCREAMERS"), L.N("ENCIRCLED"), L.N("FOG"), L.N("NIGHT"), L.N("THE DEAD RISE"), L.N("THE TIDE") };
-        static readonly string[] TwistLine = { "", "runners", "brutes", "bloaters", "screamers", "encircled", "fog", "night", "rising", "tide" };
+        static readonly string[] TwistName = { "", L.N("RUNNERS"), L.N("WHALES"), L.N("RUGGERS"), L.N("UPLINKS"), L.N("ENCIRCLED"), L.N("FOG"), L.N("NIGHT"), L.N("REBOOT"), L.N("THE TIDE") };
+        static readonly string[] TwistLine = { "", "runners", "incoming", "incoming", "incoming", "encircled", "fog", "night", "incoming", "tide" };
         static readonly string[] TwistNote =
         {
             "",
             L.N("Most of them sprint. Fewer, but they close fast."),
-            L.N("A pack of brutes leads them. Heavy weapons, or fall back."),
-            L.N("Bloaters in the crowd. Shoot them before they reach your line."),
-            L.N("Screamers drive the rest on. Kill them first."),
+            L.N("A pack of Whale mechs leads them. Heavy weapons, or fall back."),
+            L.N("Ruggers in the crowd: they blow up. Shoot them before they reach your line."),
+            L.N("Uplinks overclock the machines round them. Kill them first."),
             L.N("They come from every side at once."),
             L.N("Fog: everyone sees less. Hold close."),
-            L.N("Night: everyone sees less, and they are hungry."),
-            L.N("Anyone who falls this wave gets back up."),
+            L.N("Night: you see less. Their sensors do not."),
+            L.N("Anyone who falls this wave is rebuilt as a machine."),
             L.N("One enormous slow mass. Do not let it reach you.")
         };
 
@@ -224,8 +224,8 @@ namespace Horde
             var plan = new System.Text.StringBuilder("plan w" + next + " twist=" + nextTwist + " pushes=");
             foreach (var p in pushes) plan.Append(p.side).Append(':').Append(p.count).Append('@').Append(Mathf.RoundToInt(p.start)).Append('(').Append(MapGrid.CX(p.at.x)).Append(',').Append(MapGrid.CY(p.at.z)).Append(") ");
             planLog.Add(plan.ToString().TrimEnd());
-            nextNote = next == 3 ? L.N("Spitters next wave: they throw over walls. Snipers pick them off.")
-                : next == 4 ? L.N("Brutes next wave: they lead the pushes and break walls.")
+            nextNote = next == 3 ? L.N("Mooners next wave: heavy lasers from 26 m. Snipers pick them off.")
+                : next == 4 ? L.N("Whale mechs next wave: they lead the pushes and break walls.")
                 : next == pairFrom && next == southFrom ? L.N("Next wave: pushes two at a time, and the south opens.")
                 : next == pairFrom ? L.N("Next wave: pushes come two at a time.")
                 : next == southFrom ? L.N("Next wave: the south opens.")
@@ -239,8 +239,8 @@ namespace Horde
             if (nextNote.Length == 0) return;
             hud.Toast(L.T(nextNote));
             int next = wave + 1;
-            if (next == 3) hud.Tip("spitters", L.T("Spitters stand off and throw stones over your walls at men in the open and at MG nests. Snipers pick them out first; men on a roof take far less."));
-            else if (next == 4) hud.Tip("breakers", L.T("Brutes now lead each push and break sandbags in a few blows. Grenadiers and snipers kill them on the way in; barriers (Armory) hold them; a second wall buys time."));
+            if (next == 3) hud.Tip("spitters", L.T("Mooners stand off at 26 m and fire heavy beams at men, MG nests and helicopters. Snipers pick them out first; walls and roofs take part of the fire."));
+            else if (next == 4) hud.Tip("breakers", L.T("Whale mechs now lead each push and break sandbags in a few blows. Grenadiers and snipers kill them on the way in; barriers (Armory) hold them; a second wall buys time."));
             else if (next == pairFrom) hud.Tip("pairs", L.T("From now on pushes leave two at a time, from different sides. Split the army, or wall one side heavily and hold the other."));
         }
 
@@ -333,7 +333,7 @@ namespace Horde
                 if (!p.told && waveClock >= p.start - 10f)
                 {
                     p.told = true;
-                    hud.Toast(p.brutes > 0 ? L.F("Horde from the {0} in 10 seconds, brutes leading", L.T(p.side)) : L.F("Horde from the {0} in 10 seconds", L.T(p.side)));
+                    hud.Toast(p.brutes > 0 ? L.F("Machines from the {0} in 10 seconds, Whales leading", L.T(p.side)) : L.F("Machines from the {0} in 10 seconds", L.T(p.side)));
                     sfx.Ui(sfx.alert, 0.5f);
                     sfx.Say(p.side.ToLowerInvariant(), 4f);
                 }
@@ -557,9 +557,9 @@ namespace Horde
                         for (int i = 0; i < b.infested; i++)
                             horde.Spawn(door.x + Rng.Sim.Range(-1.5f, 1.5f), door.z + Rng.Sim.Range(-1.5f, 1.5f), 30f + wave * 5f, Rng.Sim.Range(3.2f, 4.2f));
                         b.infested = 0;
-                        hud.Toast(L.T("Infected inside! They are coming out"));
+                        hud.Toast(L.T("Machines inside! They are coming out"));
                         sfx.Say("inside", 6f);
-                        Raise(door, L.T("INFECTED"));
+                        Raise(door, L.T("MACHINES"));
                         sfx.Scream(door);
                     }
                 }
@@ -676,9 +676,8 @@ namespace Horde
                 if (r.z > 0) { risen[i] = r; continue; }
                 risen.RemoveAt(i);
                 horde.Spawn(r.x, r.y, (30f + wave * 5f) * 2f, Rng.Sim.Range(3.4f, 4.2f));
-                hud.Toast(L.T("A fallen soldier has risen"));
-                sfx.Say("turned", 10f);
-                Raise(new Vector3(r.x, 0, r.y), L.T("RISEN"));
+                hud.Toast(L.T("A fallen soldier was rebuilt as a machine"));
+                Raise(new Vector3(r.x, 0, r.y), L.T("REBUILT"));
             }
         }
 

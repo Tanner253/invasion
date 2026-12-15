@@ -1,11 +1,13 @@
-# SWARMED glossary
+# INVASION glossary
 
 The words the game uses for its own things, fixed per language so every screen says the same. Translators keep to
 these; a new term goes here first. Tone: terse, military radio, no jokes added, no exclamation marks the English does
 not have. Titles and buttons that are upper case in English are upper case in the translation (Turkish i -> İ,
 German ß -> SS, written out in the table, not left to code).
 
-The game's name, SWARMED, is never translated or transliterated: the same Latin capitals in every language.
+The game's name, INVASION, is never translated or transliterated: the same Latin capitals in every language. Nor are
+the machine AI (GRIDMIND) and the robots' names (Drone, Zapper, Ironclad, Mooner, Whale, Rugger, Uplink):
+proper names in Latin letters, with the language's own word for mech or robot beside them where the sentence needs it.
 
 How the tables work, how to add a string or a language: the header comments of Assets/Scripts/L.cs,
 Tools/lang/extract.py and Tools/lang/subset.py.
@@ -17,7 +19,9 @@ Tools/lang/extract.py and Tools/lang/subset.py.
 | wave | волна | oleada | onda | Welle | vague | dalga | fala | 波 (第{0}波) | ウェーブ | 웨이브 |
 | cordon | оцепление | cordón | cordão | Sperrgürtel | cordon | kordon | kordon | 封锁线 | 封鎖線 | 봉쇄선 |
 | horde | орда | horda | horda | Horde | horde | sürü | horda | 尸潮 | 大群 | 무리 |
-| infected | заражённые | infectados | infectados | Infizierte | infectés | enfekteler | zarażeni | 感染者 | 感染者 | 감염자 |
+| machines (the enemy) | машины | máquinas | máquinas | Maschinen | machines | makineler | maszyny | 机器 | マシン | 기계 |
+| mech (Whale mech) | мех | mech | mech | Mech | mécha | robot | mech | 机甲 | メカ | 메크 |
+| laser, bolt | лазер, выстрел | láser, disparo | laser, disparo | Laser, Schuss | laser, tir | lazer, atış | laser, strzał | 激光 | レーザー | 레이저 |
 | hostiles | противник | hostiles | hostis | Feinde | hostiles | düşman | wrogowie | 敌人 | 敵 | 적 |
 | upgrade (draft card) | улучшение | mejora | melhoria | Upgrade | amélioration | geliştirme | ulepszenie | 强化 | 強化 | 강화 |
 | card | карта | carta | carta | Karte | carte | kart | karta | 卡牌 | カード | 카드 |

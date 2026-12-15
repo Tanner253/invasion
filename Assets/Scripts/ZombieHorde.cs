@@ -241,8 +241,8 @@ namespace Horde
 
         // What sort of infected: most are plain. Brutes are huge; bloaters burst; screamers drive the rest on;
         // the armoured shrug off small arms.
-        // INVASION: Plain = Endo, Brute = Whale mech, Bloater = Rugger, Screamer = Uplink, Armoured = Plated Endo,
-        // Thrower = HODL-Killer (heavy laser), Gunner = Rifle Endo (laser infantry). See Docs/INVASION.md.
+        // INVASION: Plain = Drone, Brute = Whale mech, Bloater = Rugger, Screamer = Uplink, Armoured = Ironclad,
+        // Thrower = Mooner (heavy laser), Gunner = Zapper (laser infantry). See Docs/INVASION.md.
         public const int Plain = 0, Brute = 1, Bloater = 2, Screamer = 3, Armoured = 4, Thrower = 5, Gunner = 6;
         // The firing pose of each attack clip: the row where the right hand is furthest forward at chest height.
         float[] aimRow;
@@ -1035,7 +1035,7 @@ namespace Horde
                 {
                     // It throws at what it cannot reach (helicopters, men on roofs), and from SpitReach at men in the
                     // open and MG nests, over any wall: it stands and throws until they are gone. Above 50 it is winding up.
-                    // INVASION: a HODL-Killer. The wind-up is the same; what it lets go is a heavy beam (Game.FireLaser).
+                    // INVASION: a Mooner. The wind-up is the same; what it lets go is a heavy beam (Game.FireLaser).
                     scream[i] -= dt;
                     if (scream[i] > 50f)
                     {
@@ -1063,7 +1063,7 @@ namespace Horde
                 }
                 else if (sort[i] == Gunner)
                 {
-                    // A Rifle Endo: near the defence (the route map says so) it looks for a mark every 0.8 s, and with one
+                    // A Zapper: near the defence (the route map says so) it looks for a mark every 0.8 s, and with one
                     // in reach and in sight it stands and fires a bolt every gunEvery to gunEvery + gunEveryMore seconds.
                     scream[i] -= dt;
                     if (scream[i] <= 0)

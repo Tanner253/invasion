@@ -293,7 +293,7 @@ namespace Horde
             tipText = Ui.Text(deckTip, "", "deck-tip-text dim");
             Ui.Show(deckTip, false);
             restoreBtn = Ui.Button(deck, " ", "restore go", () => game.Do(Op.Restore));
-            restoreBtn.hold = on => { if (on) ShowInfo(restoreBtn.label.text, null, L.T("Puts back every wall and gun the horde knocked down, where it stood, and repairs every damaged one, for the price shown."), null); else HideInfo(); };
+            restoreBtn.hold = on => { if (on) ShowInfo(restoreBtn.label.text, null, L.T("Puts back every wall and gun the machines knocked down, where it stood, and repairs every damaged one, for the price shown."), null); else HideInfo(); };
             Ui.Show(restoreBtn, false);
 
             tabs = Ui.Box(deck, "tabs");

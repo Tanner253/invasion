@@ -66,7 +66,7 @@ namespace Horde
             "nest", "mortar", "post gun", "airstrike", "gunship", "ac-130", "barrel", "charge", "wire", "other" };
 
         public enum Part { Kills, Waves, Multi, Brutes, Clean, Sealed, Untouched, Fast, Arsenal, Early, Field, Count }
-        public static readonly string[] PartName = { L.N("KILLS"), L.N("WAVES CLEARED"), L.N("MULTIKILLS"), L.N("BRUTES STOPPED"), L.N("CLEAN WAVES"), L.N("SEALED WAVES"), L.N("POST UNTOUCHED"), L.N("FAST CLEARS"), L.N("ARSENAL"), L.N("EARLY CALLS"), L.N("FIELD WORK") };
+        public static readonly string[] PartName = { L.N("KILLS"), L.N("WAVES CLEARED"), L.N("MULTIKILLS"), L.N("WHALES STOPPED"), L.N("CLEAN WAVES"), L.N("SEALED WAVES"), L.N("POST UNTOUCHED"), L.N("FAST CLEARS"), L.N("ARSENAL"), L.N("EARLY CALLS"), L.N("FIELD WORK") };
         static readonly string[] PartTag = { "kills", "waves", "multi", "brutes", "clean", "sealed", "untouched", "fast", "arsenal", "early", "field" };
 
         int score;
@@ -182,7 +182,7 @@ namespace Horde
             if (sort != ZombieHorde.Brute || touched || scBruteFar > 0 && (NearestBase(new Vector3(x, 0, z)) - new Vector3(x, 0, z)).sqrMagnitude < scBruteFar * scBruteFar) return;
             Gain(Part.Brutes, scBruteStop);
             Fill(scFillBrute);
-            Pop(new Vector3(x, 2.5f, z), scBruteStop, L.T("BRUTE DOWN"));
+            Pop(new Vector3(x, 2.5f, z), scBruteStop, L.T("WHALE DOWN"));
         }
 
         // For an area blast: the wave's kills before it, then after it, Multi with the first.

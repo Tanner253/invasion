@@ -668,7 +668,7 @@ namespace Horde
             {
                 string n = offers[i].name;
                 int r = System.Array.IndexOf(SkCards, n);
-                if (r < 0) r = n == "Blood Money" ? 1000 : 100;
+                if (r < 0) r = n == "Scrap Money" ? 1000 : 100;
                 if (n == "Heavy Barrels" && nests < 2) r = 50;
                 if (r < bestRank) { bestRank = r; best = i; }
             }

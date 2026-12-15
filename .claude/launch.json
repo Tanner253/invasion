@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["Tools/web/serve.py", "8123"],
+      "port": 8123
+    }
+  ]
+}

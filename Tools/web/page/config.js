@@ -1,4 +1,4 @@
-// config.js - where this copy of SWARMED finds its server. A deploy edits this one file.
+// config.js - where this copy of INVASION finds its server. A deploy edits this one file.
 //
 //   api    Where the ranked API is: the page calls api + '/api/...'.
 //          ''    the same origin as the page
@@ -9,4 +9,4 @@
 //          'wss://relay.example.com/relay'   another host
 //   build  The id of this build. The server issues tickets only for builds it lists (HORDE_BUILDS),
 //          and co-op players must all have the same one.
-window.HORDE = { api: '', relay: '', build: 'dev' };
+window.HORDE = { api: '', relay: '', build: 'inv1' };

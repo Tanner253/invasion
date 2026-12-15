@@ -275,7 +275,7 @@ namespace Horde
                 rank = 3;
                 return L.T("A wreck is in the way: try another spot");
             }
-            if (grid.crowd[c] > 0) { rank = 2; return L.T("Infected in the way"); }
+            if (grid.crowd[c] > 0) { rank = 2; return L.T("Machines in the way"); }
             return null;
         }
 
@@ -1071,7 +1071,7 @@ namespace Horde
             {
                 foreach (int c in w.addonCells)
                 {
-                    if (grid.crowd[c] > 0) return L.T("Infected on the pad");
+                    if (grid.crowd[c] > 0) return L.T("Machines on the pad");
                     if (grid.solid[c] != MapGrid.Open) return L.T("Something is in the way on the pad");
                 }
                 if (!Reachable(PadRect(w), -1, false)) return L.T("It would wall in your post or a door");

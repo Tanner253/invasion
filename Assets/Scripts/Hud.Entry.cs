@@ -9,7 +9,7 @@ namespace Horde
     // ---- the title's entry, and its choices as rounds ---------------------------------------------
     //
     // Once a visit, when the loading screen goes: letterbox bars, the camera craning down out of the sky onto the
-    // burning city while a gunship rakes it and the men below fire back, then SWARMED slams in with a blast and a
+    // burning city while a gunship rakes it and the men below fire back, then INVASION slams in with a blast and a
     // shake, and the choices fire in one after another like rounds: each streaks in from the left trailing a tracer,
     // hits with a flash, its word stamped, and a spent case rings down. Under three seconds; any key, click or touch
     // ends it at once. Afterwards a choice kicks like a rifle under the pointer and a press fires it, the shot wiping

@@ -1,4 +1,4 @@
-// overlay.js - SWARMED: the page's own screens, drawn over the game's canvas.
+// overlay.js - INVASION: the page's own screens, drawn over the game's canvas.
 //
 //   hordeMenu('ranked')   the RANKED screen: address, rules, PLAY RANKED
 //   hordeMenu('board')    the LEADERBOARD
