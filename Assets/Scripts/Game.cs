@@ -965,11 +965,25 @@ namespace Horde
             // Flat damage and health come from the Armory's research now, not the draft (the bench keeps the old pool).
             up.research = !Classic;
             var list = up.Draw(3, Rng.For(Rng.DraftStream, k.x, k.y * 64 + reroll), Classic ? null : this);
+            // A costly clear opens a recovery option. Keep the other rolls and let a reroll pass on it.
+            if (!Classic && k.y == 0 && k.x == wave && !waveActive && reroll == 0 &&
+                lost - waveLostAt >= 4 && up.Count(Regroup.name) == 0)
+            {
+                if (list.Count == 3) list.RemoveAt(2);
+                list.Add(Regroup);
+            }
             var names = new List<string>();
             foreach (var o in list) names.Add(o.name);
             planLog.Add("draft " + KeyName(k) + (reroll > 0 ? " reroll " + reroll : "") + ": " + string.Join(" | ", names));
             return list;
         }
+
+        static readonly Upgrades.Offer Regroup = new Upgrades.Offer
+        {
+            name = L.N("Regroup"), icon = 16, rare = 1,
+            text = L.N("After heavy losses: recruits cost 15% less. Troops move 10% faster."),
+            take = u => { u.cost *= 0.85f; u.speed *= 1.1f; }
+        };
 
         // Whether the player has this kind of man, or can train one now: a draft card for it is of use.
         public bool Fields(UnitType t)

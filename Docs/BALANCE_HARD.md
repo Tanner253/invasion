@@ -843,3 +843,26 @@ pushes so the player can plan before spending the next break.
 
 This is a small pacing comparison on an existing bench binary. A human touch
 playtest is still needed to judge the difficulty jump from wave three to four.
+
+## 7. Regroup draft comparison, 2026-12-15
+
+A clear costing at least four troops offers Regroup in slot three on the
+first draw. It trades another upgrade for 15% cheaper recruits and 10%
+faster troop movement for the rest of the run. It cannot stack with itself.
+A reroll gives up the offer. Casual losses during a cache draft do not
+trigger it. The skilled policy prioritizes the card to exercise it.
+
+Windows Mono bench with refreshed gameplay assemblies, web cap, seeded
+twists, no perks or film. One fresh process per seed 1–4 per policy per
+build. The baseline includes the presentation changes. Only the draft
+and skilled bot preference changed between runs.
+
+| Policy | Before, death wave | After, death wave | Seeds taking Regroup |
+|---|---|---|---|
+| Skilled | 4, 5, 5, 4 | 4, 5, 5, 4 | 2, 3 |
+| Build | 4, 4, 8, 5 | 4, 4, 7, 5 | 1, 3 |
+
+All 16 fell, zero ledger mismatches. Build seed 3 previously picked
+Overwatch. With Regroup it cleared wave 4 with 29 troops versus 28,
+then fell on wave 7. This small sample shows an early recovery tradeoff.
+It does not establish a universal loss bound or a win rate for humans.
