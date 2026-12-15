@@ -442,7 +442,7 @@ namespace Horde
             rig.drift = false;
             rig.inputEnabled = true;
             // A phone starts closer in, so a soldier is more than a speck, with the post in the clear middle of the screen.
-            rig.Focus(hq.pos + new Vector3(0, 0, 4f), Ui.Compact ? 72f : 118f);
+            rig.Home();
             // The view as the settings page left it (a phone has no T or Tab). Drawing only, nothing the fight reads.
             cutawayAll = PlayerPrefs.GetInt("cutaway", 0) == 1;
             if (!film) StreetPref();

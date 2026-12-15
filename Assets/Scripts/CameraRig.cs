@@ -34,6 +34,9 @@ namespace Horde
         CinemachineFollow follow;
         CinemachineImpulseSource impulse;
         float targetDistance;
+        Vector3 savedCentre, wheelOffset;
+        float savedYaw;
+        float CloseUp => street ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(13f, 3f, distance)) : 0f;
         bool dragging;
         Vector3 dragAnchor;
 
@@ -50,6 +53,7 @@ namespace Horde
         // Slides the view by this much over a moment, so a card does not cover what it is about.
         public void GlideBy(Vector3 d, float time)
         {
+            wheelOffset = Vector3.zero;
             glideFrom = transform.position;
             glideTo = transform.position + new Vector3(d.x, 0, d.z);
             // Held to the map like every other move: the glide runs after the clamp and would carry the view past it.
@@ -100,38 +104,69 @@ namespace Horde
 
         Vector3 Offset()
         {
-            return Quaternion.Euler(pitch, yaw, 0) * new Vector3(0, 0, -distance);
+            // At eye level, keep the torso in frame rather than aiming down at the feet.
+            return Quaternion.Euler(pitch, yaw, 0) * new Vector3(0, 0, -distance) + Vector3.up * (1.12f * CloseUp);
         }
 
         public void Focus(Vector3 p, float dist)
         {
-            transform.position = new Vector3(p.x, 0, p.z);
+            MoveTo(p);
             targetDistance = dist;
         }
 
-        // Street view: a low, close camera for watching the fight from ground level.
+        public void Home()
+        {
+            if (street) ToggleStreet();
+            Focus(game.hq.pos + Vector3.forward*4f, Ui.Compact ? 72f : 118f);
+        }
+
+        // Keep the same point of interest when dropping to street level. Returning
+        // restores the entire tactical view, including the angle and zoom.
         public void ToggleStreet()
         {
             street = !street;
+            wheelOffset = Vector3.zero;
+            glide = 1f;
+            yawTo = float.NaN;
             if (street)
             {
+                savedCentre = transform.position;
+                savedYaw = yaw;
                 savedDistance = targetDistance;
                 pitchTarget = 17f;
-                minDistance = 7f;
-                targetDistance = 26f;
-                // Look out past the post at the street the fight comes down, not at the lawn in front of the camera.
-                GlideBy(Quaternion.Euler(0, yaw, 0) * Vector3.forward * 12f, 0.6f);
+                minDistance = 2.5f;
+                targetDistance = 19f;
             }
             else
             {
                 pitchTarget = 56f;
                 minDistance = 24f;
-                targetDistance = Mathf.Max(60f, savedDistance);
+                targetDistance = Mathf.Clamp(savedDistance, minDistance, maxDistance);
+                yaw = savedYaw;
+                MoveTo(savedCentre);
             }
         }
 
-        // What fingers ask for.
-        public void ZoomBy(float k) { targetDistance = distance = Mathf.Clamp(distance * k, minDistance, street ? 80f : maxDistance); }
+        // On the tactical plane the ray offset scales linearly with distance.
+        // Keep the cursor or pinch centre on its original patch of ground.
+        Vector3 AnchorOffset(Vector2 pixel)
+        {
+            if (street || !game.GroundPoint(pixel, out var ground) || !Game.OnMap(ground)) return Vector3.zero;
+            Vector3 centre = game.cam.transform.position - Offset();
+            Vector3 offset = ground-centre;
+            offset.y = 0;
+            return Vector3.ClampMagnitude(offset, distance);
+        }
+
+        public void ZoomBy(float k, Vector2 centre)
+        {
+            float next = Mathf.Clamp(distance * k, minDistance, street ? 80f : maxDistance);
+            transform.position += AnchorOffset(centre) * (1f-next/distance);
+            glide = 1f;
+            wheelOffset = Vector3.zero;
+            targetDistance = distance = next;
+        }
+
         public void TurnBy(float degrees) { yaw -= degrees; yawTo = float.NaN; }
         public void PanBy(Vector2 from, Vector2 to)
         {
@@ -152,6 +187,8 @@ namespace Horde
 
         public void MoveTo(Vector3 p)
         {
+            glide = 1f;
+            wheelOffset = Vector3.zero;
             transform.position = new Vector3(p.x, 0, p.z);
         }
 
@@ -198,7 +235,11 @@ namespace Horde
                     }
                     float scroll = m.scroll.ReadValue().y;
                     if (Mathf.Abs(scroll) > 0.01f && inside && !game.hud.PointerOverUi())
+                    {
+                        glide = 1f;
+                        wheelOffset = AnchorOffset(mp) / distance;
                         targetDistance = Mathf.Clamp(targetDistance * (scroll > 0 ? 0.86f : 1.16f), minDistance, street ? 80f : maxDistance);
+                    }
 
                     // Middle mouse: grab the ground and drag it.
                     if (m.middleButton.wasPressedThisFrame && game.GroundPoint(mp, out dragAnchor) && Near(dragAnchor)) dragging = true;
@@ -212,6 +253,13 @@ namespace Horde
                     Vector3 dir = q * new Vector3(move.x, 0, move.y).normalized;
                     transform.position += dir * (distance * 0.9f + 14f) * dt;
                 }
+                if (dragging || move != Vector2.zero)
+                {
+                    glide = 1f;
+                    wheelOffset = Vector3.zero;
+                }
+                float next = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-9f * dt));
+                transform.position += wheelOffset * (distance - next);
                 Vector3 p = transform.position;
                 float lim = MapGrid.Half - 6f;
                 transform.position = new Vector3(Mathf.Clamp(p.x, -lim, lim), 0, Mathf.Clamp(p.z, -lim, lim));
@@ -228,11 +276,12 @@ namespace Horde
                 if (Mathf.Abs(Mathf.DeltaAngle(yaw, yawTo)) < 0.05f) { yaw = yawTo; yawTo = float.NaN; }
             }
             distance = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-9f * dt));
-            pitch = Mathf.Lerp(pitch, pitchTarget, 1f - Mathf.Exp(-6f * dt));
-            fov = Mathf.Lerp(fov, street ? 46f : 30f, 1f - Mathf.Exp(-6f * dt));
+            pitch = Mathf.Lerp(pitch, pitchTarget - CloseUp*12f, 1f - Mathf.Exp(-6f * dt));
+            fov = Mathf.Lerp(fov, street ? 46f - CloseUp*11f : 30f, 1f - Mathf.Exp(-6f * dt));
             vcamT.rotation = Quaternion.Euler(pitch, yaw, 0);
             var lens = vcam.Lens;
             lens.FieldOfView = fov;
+            lens.NearClipPlane = Mathf.Lerp(2f, .15f, CloseUp);
             vcam.Lens = lens;
             follow.FollowOffset = Offset();
             Clear(dt);

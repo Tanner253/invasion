@@ -1355,5 +1355,8 @@
  "Sound off": "サウンドオフ",
  "Sound on": "サウンドオン",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Zapper は 18 m で止まりレーザーを撃つ。土のうの後ろや屋上の兵士はずっと当たりにくく、建物内の兵士には当たらない。",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "レーザー：壁は背後の兵士を狙った射撃の大半を受け止め、屋上は命中を半分以下にし、建物内の兵士は撃たれない。"
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "レーザー：壁は背後の兵士を狙った射撃の大半を受け止め、屋上は命中を半分以下にし、建物内の兵士は撃たれない。",
+ "show the attack": "攻撃位置を表示",
+ "Tap the wave": "ウェーブをタップ",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "ウェーブ中は指令所に最も近いマシンに、準備中は次の攻撃地点に移動します。マップのピンクの点はレーザーを撃つマシン、水色の点は選択中の部隊です。"
 }

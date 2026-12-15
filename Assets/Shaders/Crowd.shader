@@ -124,14 +124,14 @@ Shader "Horde/Crowd"
                 surfaceData.albedo = lerp(surfaceData.albedo, half3(0.035, 0.033, 0.03), blood * 0.85);
                 surfaceData.smoothness = lerp(surfaceData.smoothness, 0.6, blood);
                 // Burning: the body chars and embers crawl over it.
-                // An alpha over 2 is a body just hit (ZombieHorde HitFlash): a white flash instead of the burn.
+                // An alpha over 2 signals an impact rather than a burn.
                 float hit = saturate(tint.a - 2.0);
                 float burn = tint.a > 1.5 ? 0.0 : saturate(tint.a);
                 surfaceData.albedo = lerp(surfaceData.albedo, surfaceData.albedo * 0.16, burn);
                 float ember = CrowdNoise(input.uv * 37.0 + float2(0.0, _Time.y * 0.9));
                 surfaceData.emission += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, ember);
-                surfaceData.emission += hit * half3(1.0, 0.9, 0.78) * 0.9;
-                surfaceData.emission += glow * rawTex.rgb * 3.4 * saturate(1.0 - abs(tint.a) * 1.5);
+                surfaceData.emission += hit * half3(1.0, 0.9, 0.78) * .9 * (1.0 - _CrowdGlow);
+                surfaceData.emission += glow * MachineLight(rawTex.rgb, tint.a);
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
@@ -148,6 +148,7 @@ Shader "Horde/Crowd"
                     half3 steel = MachineFinish(inputData.viewDirectionWS, inputData.normalWS, color.rgb, rawTex.rgb*tint.rgb);
                     color.rgb = lerp(color.rgb, steel, clean);
                 }
+                color.rgb += _CrowdGlow * MachineHit(inputData.normalWS, inputData.viewDirectionWS, hit);
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
                 if (_HordeThermal > 0.5)
                 {
@@ -380,7 +381,7 @@ Shader "Horde/Crowd"
                     blood = smoothstep(edge, edge + 0.22, blotch);
                     albedo = lerp(albedo, half3(0.035, 0.033, 0.03), blood * 0.85);
                 }
-                // An alpha over 2 is a body just hit (ZombieHorde HitFlash): a white flash instead of the burn.
+                // An alpha over 2 signals an impact rather than a burn.
                 half hit = saturate(i.tint.a - 2.0);
                 half burn = i.tint.a > 1.5 ? 0.0 : saturate(i.tint.a);
                 albedo = lerp(albedo, albedo * 0.16, burn);
@@ -398,8 +399,9 @@ Shader "Horde/Crowd"
                     c = lerp(c, steel * daylight + min(lit * spec, .32), clean);
                 }
                 if (burn > 0.01) c += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, CrowdNoise(i.uv * 37.0 + float2(0.0, _Time.y * 0.9)));
-                c += glow * rawTex.rgb * 3.4 * saturate(1.0 - abs(i.tint.a) * 1.5);
-                c = lerp(c, half3(1.0, 0.92, 0.8), hit * lerp(0.7, 0.22, _CrowdGlow));
+                c += glow * MachineLight(rawTex.rgb, i.tint.a);
+                c = lerp(c, half3(1.0, 0.92, 0.8), hit * .7 * (1.0 - _CrowdGlow));
+                c += _CrowdGlow * MachineHit(n, view, hit);
                 return half4(HordeFog(c, length(_WorldSpaceCameraPos - i.ws)), 1);
             }
             ENDHLSL

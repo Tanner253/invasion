@@ -86,9 +86,10 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .callout { position: absolute; left: 0; right: 0; top: 27%; align-items: center; transform-origin: center; }
 .callout-title { font-size: 46px; letter-spacing: 7px; -unity-text-align: middle-center; white-space: nowrap; }
 .callout-sub { font-size: 18px; letter-spacing: 3px; color: rgb(222, 214, 194); -unity-text-align: middle-center; white-space: nowrap; }
-.compact .callout { top: 30%; }
-.compact .callout-title { font-size: 26px; letter-spacing: 4px; }
-.compact .callout-sub { font-size: 13px; letter-spacing: 2px; }
+/* Leave the centre free for orders and the health of a building under attack. */
+.compact .callout { top: 48px; left: 58%; right: 10px; align-items: flex-end; transform-origin: right center; }
+.compact .callout-title { font-size: 18px; letter-spacing: 2px; padding: 1px 6px; background-color: rgba(10, 19, 25, .78); }
+.compact .callout-sub { font-size: 12px; letter-spacing: 1px; padding: 1px 6px; background-color: rgba(10, 19, 25, .78); }
 /* what the supply counter just gained or spent */
 .supply-pop { position: absolute; font-size: 20px; white-space: nowrap; }
 .compact .supply-pop { font-size: 14px; }
@@ -596,7 +597,9 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .mouse .touch-only { display: none; }
 .wide .phone-only { display: none; }
 .compact .desk-only, .compact .top-gap { display: none; }
-.wave-block { align-items: center; }
+.wave-block { align-items: center; --fill: rgba(10, 19, 25, 0.66); --edge: rgba(146, 189, 202, .40); --cut: 8; --line: 1; }
+.mouse .wave-block:hover, .wave-block.down { --fill: rgba(16, 35, 45, .93); --edge: rgb(108, 225, 249); }
+.wave-block.down .wave { color: rgb(108, 225, 249); }
 .draft-btn { margin-left: 6px; }
 .info-top { flex-direction: row; align-items: center; }
 .info-left { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }

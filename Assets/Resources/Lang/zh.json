@@ -1355,5 +1355,8 @@
  "Sound off": "声音已关闭",
  "Sound on": "声音已开启",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Zapper 会停在 18 米外发射激光。沙袋后或屋顶上的士兵被命中的次数少得多，建筑内的士兵则不会被击中。",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "激光：墙会挡下大部分射向其后士兵的光束，屋顶让命中减少一半以上，建筑内的士兵无法被射击。"
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "激光：墙会挡下大部分射向其后士兵的光束，屋顶让命中减少一半以上，建筑内的士兵无法被射击。",
+ "show the attack": "查看进攻",
+ "Tap the wave": "点击波次",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "进攻时，镜头移至离指挥所最近的机器。两波之间，镜头移至下次进攻的位置。地图上粉色点代表激光机器，青色点代表选中的部队。"
 }

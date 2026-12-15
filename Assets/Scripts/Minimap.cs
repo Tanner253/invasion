@@ -77,7 +77,12 @@ namespace Horde
             Color32 red = Palette.Danger, green = Palette.Good, gold = Palette.Accent, white = Palette.UiText;
             var h = game.horde;
             Color32 dull = new Color32(150, 70, 60, 255);
-            for (int i = 0; i < h.count; i++) Plot(MapGrid.CX(h.px[i]), MapGrid.CY(h.pz[i]), h.Asleep(i) ? dull : red, h.Asleep(i) ? 1 : 2);
+            Color32 laser = new Color32(255, 97, 218, 255);
+            for (int i = 0; i < h.count; i++)
+            {
+                bool asleep = h.Asleep(i), ranged = !asleep && h.LaserUnit(i);
+                Plot(MapGrid.CX(h.px[i]), MapGrid.CY(h.pz[i]), asleep ? dull : ranged ? laser : red, asleep ? 1 : ranged ? 3 : 2);
+            }
             // Where the next wave will come from.
             if (Time.unscaledTime % 0.9f < 0.6f)
                 foreach (var g in game.pushes) if (!game.waveActive || g.left > 0) Plot(MapGrid.CX(g.at.x) - 4, MapGrid.CY(g.at.z) - 4, red, 9);
@@ -90,10 +95,11 @@ namespace Horde
             Plot(MapGrid.CX(game.hq.pos.x) - 2, MapGrid.CY(game.hq.pos.z) - 2, gold, 5);
             if (Time.unscaledTime % 0.8f < 0.5f)
                 foreach (var d in game.dropPoints) Plot(MapGrid.CX(d.x) - 2, MapGrid.CY(d.z) - 2, gold, 5);
+            Color32 selected = new Color32(69, 231, 255, 255);
             foreach (var u in game.units)
             {
                 Vector3 p = u.transform.position;
-                Plot(MapGrid.CX(p.x) - 1, MapGrid.CY(p.z) - 1, green, 3);
+                Plot(MapGrid.CX(p.x) - 1, MapGrid.CY(p.z) - 1, u.selected ? selected : green, u.selected ? 4 : 3);
             }
             // Alarms: a flashing box round the place something of yours is being lost, in white and red so it is not
             // taken for the horde or for the solid red blocks of the next wave.
@@ -105,12 +111,35 @@ namespace Horde
                     Frame(ax, ay, 5, red);
                     Frame(ax, ay, 4, white);
                 }
-            // Camera footprint.
-            int x0 = MapGrid.CX(game.viewMin.x), x1 = MapGrid.CX(game.viewMax.x), y0 = MapGrid.CY(game.viewMin.y), y1 = MapGrid.CY(game.viewMax.y);
-            for (int x = x0; x <= x1; x++) { px[y0 * S + x] = white; px[y1 * S + x] = white; }
-            for (int y = y0; y <= y1; y++) { px[y * S + x0] = white; px[y * S + x1] = white; }
+            // The real camera footprint rotates with the view. At street level the sky
+            // corners miss the ground, so use a heading chevron at the focus instead.
+            if (!game.rig.street && game.GroundPoint(Vector2.zero, out var bl)
+                && game.GroundPoint(new Vector2(Screen.width, 0), out var br)
+                && game.GroundPoint(new Vector2(Screen.width, Screen.height), out var tr)
+                && game.GroundPoint(new Vector2(0, Screen.height), out var tl))
+            {
+                Line(bl, br, white); Line(br, tr, white);
+                Line(tr, tl, white); Line(tl, bl, white);
+            }
+            else
+            {
+                Vector3 at = game.rig.transform.position;
+                Quaternion facing = Quaternion.Euler(0, game.rig.yaw, 0);
+                Vector3 tip = at + facing * Vector3.forward * 14f;
+                Line(at + facing * new Vector3(-10, 0, -8), tip, white);
+                Line(at + facing * new Vector3(10, 0, -8), tip, white);
+            }
             tex.SetPixels32(px);
             tex.Apply(false);
+        }
+
+        void Line(Vector3 a, Vector3 b, Color32 ink)
+        {
+            int x = MapGrid.CX(a.x), y = MapGrid.CY(a.z);
+            int dx = MapGrid.CX(b.x) - x, dy = MapGrid.CY(b.z) - y;
+            int steps = Mathf.Max(1, Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)));
+            for (int i = 0; i <= steps; i++)
+                Plot(x + Mathf.RoundToInt(dx * (float)i / steps), y + Mathf.RoundToInt(dy * (float)i / steps), ink, 1);
         }
 
         float downAt;

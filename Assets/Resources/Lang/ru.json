@@ -1397,5 +1397,8 @@
  "Sound off": "Звук выключен",
  "Sound on": "Звук включён",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Zapper останавливаются в 18 м и стреляют лазерами. В бойцов за мешками с песком или на крыше попадают гораздо реже, а в тех, кто в здании, — никогда.",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Лазеры: стена принимает большинство выстрелов по бойцам за ней, крыши сокращают попадания больше чем вдвое, а в бойцов внутри здания стрелять нельзя."
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Лазеры: стена принимает большинство выстрелов по бойцам за ней, крыши сокращают попадания больше чем вдвое, а в бойцов внутри здания стрелять нельзя.",
+ "show the attack": "показать атаку",
+ "Tap the wave": "Нажмите на волну",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Во время волны камера покажет ближайшую к посту машину, между волнами — место следующей атаки. Розовые точки на карте стреляют лазерами. Голубым отмечены выбранные бойцы."
 }

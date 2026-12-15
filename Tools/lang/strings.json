@@ -153,7 +153,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Base.cs:273",
-    "Assets/Scripts/Hud.cs:1166"
+    "Assets/Scripts/Hud.cs:1199"
    ]
   },
   {
@@ -744,7 +744,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Base.cs:824",
-    "Assets/Scripts/Hud.cs:1154"
+    "Assets/Scripts/Hud.cs:1187"
    ]
   },
   {
@@ -990,7 +990,7 @@
    "where": [
     "Assets/Scripts/Game.Build.cs:23",
     "Assets/Scripts/Game.Build.cs:23",
-    "Assets/Scripts/Hud.cs:645"
+    "Assets/Scripts/Hud.cs:678"
    ]
   },
   {
@@ -1122,9 +1122,9 @@
     "Assets/Scripts/Game.Build.cs:91",
     "Assets/Scripts/Game.Build.cs:488",
     "Assets/Scripts/Game.Lots.cs:75",
-    "Assets/Scripts/Game.cs:814",
+    "Assets/Scripts/Game.cs:821",
     "Assets/Scripts/Hud.Menus.cs:490",
-    "Assets/Scripts/Hud.cs:584",
+    "Assets/Scripts/Hud.cs:617",
     "Assets/Scripts/RtsController.Site.cs:180",
     "Assets/Scripts/Sfx.cs:444"
    ]
@@ -1197,7 +1197,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:159",
-    "Assets/Scripts/Game.cs:756"
+    "Assets/Scripts/Game.cs:763"
    ]
   },
   {
@@ -1205,7 +1205,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:160",
-    "Assets/Scripts/Game.cs:756"
+    "Assets/Scripts/Game.cs:763"
    ]
   },
   {
@@ -1213,7 +1213,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:161",
-    "Assets/Scripts/Game.cs:756"
+    "Assets/Scripts/Game.cs:763"
    ]
   },
   {
@@ -1221,7 +1221,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Director.cs:161",
-    "Assets/Scripts/Game.cs:756"
+    "Assets/Scripts/Game.cs:763"
    ]
   },
   {
@@ -1377,7 +1377,7 @@
    "where": [
     "Assets/Scripts/Game.Director.cs:278",
     "Assets/Scripts/Hud.Menus.cs:182",
-    "Assets/Scripts/Hud.cs:1007"
+    "Assets/Scripts/Hud.cs:1040"
    ]
   },
   {
@@ -1751,8 +1751,8 @@
    "where": [
     "Assets/Scripts/Game.Research.cs:163",
     "Assets/Scripts/Hud.Works.cs:487",
-    "Assets/Scripts/Hud.cs:650",
-    "Assets/Scripts/Hud.cs:658"
+    "Assets/Scripts/Hud.cs:683",
+    "Assets/Scripts/Hud.cs:691"
    ]
   },
   {
@@ -1763,9 +1763,9 @@
     "Assets/Scripts/Hud.Phone.cs:207",
     "Assets/Scripts/Hud.Works.cs:317",
     "Assets/Scripts/Hud.Works.cs:323",
-    "Assets/Scripts/Hud.cs:199",
-    "Assets/Scripts/Hud.cs:1180",
-    "Assets/Scripts/Hud.cs:1180"
+    "Assets/Scripts/Hud.cs:232",
+    "Assets/Scripts/Hud.cs:1213",
+    "Assets/Scripts/Hud.cs:1213"
    ]
   },
   {
@@ -1802,7 +1802,7 @@
     "Assets/Scripts/Hud.Works.cs:329",
     "Assets/Scripts/Hud.Works.cs:495",
     "Assets/Scripts/Hud.Works.cs:503",
-    "Assets/Scripts/Hud.cs:1127",
+    "Assets/Scripts/Hud.cs:1160",
     "Assets/Scripts/RtsController.Site.cs:273",
     "Assets/Scripts/Upgrades.cs:145"
    ]
@@ -2069,7 +2069,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Research.cs:299",
-    "Assets/Scripts/Game.cs:790"
+    "Assets/Scripts/Game.cs:797"
    ]
   },
   {
@@ -2176,7 +2176,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Game.Research.cs:37",
-    "Assets/Scripts/Hud.cs:369"
+    "Assets/Scripts/Hud.cs:402"
    ]
   },
   {
@@ -2333,112 +2333,112 @@
    "key": "AC-130 ready in {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1024"
+    "Assets/Scripts/Game.cs:1031"
    ]
   },
   {
    "key": "Gunship ready in {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1139"
+    "Assets/Scripts/Game.cs:1146"
    ]
   },
   {
    "key": "The gunship is still on station",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1142"
+    "Assets/Scripts/Game.cs:1149"
    ]
   },
   {
    "key": "Gunship inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1150"
+    "Assets/Scripts/Game.cs:1157"
    ]
   },
   {
    "key": "Force limit reached",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1182"
+    "Assets/Scripts/Game.cs:1189"
    ]
   },
   {
    "key": "They are breaking down a door",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1238"
+    "Assets/Scripts/Game.cs:1245"
    ]
   },
   {
    "key": "DOOR",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1238"
+    "Assets/Scripts/Game.cs:1245"
    ]
   },
   {
    "key": "Building overrun",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1241"
+    "Assets/Scripts/Game.cs:1248"
    ]
   },
   {
    "key": "OVERRUN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1244"
+    "Assets/Scripts/Game.cs:1251"
    ]
   },
   {
    "key": "One soldier moving in",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1276"
+    "Assets/Scripts/Game.cs:1283"
    ]
   },
   {
    "key": "{0} soldier moving in|{0} soldiers moving in",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:1276"
+    "Assets/Scripts/Game.cs:1283"
    ]
   },
   {
    "key": "Charges are set on that building",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1281"
+    "Assets/Scripts/Game.cs:1288"
    ]
   },
   {
    "key": "That building is full",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1281"
+    "Assets/Scripts/Game.cs:1288"
    ]
   },
   {
    "key": "They cannot get in there",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1281"
+    "Assets/Scripts/Game.cs:1288"
    ]
   },
   {
    "key": "Command post under attack",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1424"
+    "Assets/Scripts/Game.cs:1431"
    ]
   },
   {
    "key": "COMMAND POST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1426",
+    "Assets/Scripts/Game.cs:1433",
     "Assets/Scripts/Hud.Tech.cs:99"
    ]
   },
@@ -2446,196 +2446,196 @@
    "key": "Forward base overrun",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1450"
+    "Assets/Scripts/Game.cs:1457"
    ]
   },
   {
    "key": "COMMAND POST LOST",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1465"
+    "Assets/Scripts/Game.cs:1472"
    ]
   },
   {
    "key": "Falling back to the forward base. Hold it.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1465"
+    "Assets/Scripts/Game.cs:1472"
    ]
   },
   {
    "key": "Airstrike already inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1539"
+    "Assets/Scripts/Game.cs:1546"
    ]
   },
   {
    "key": "Airstrike rearming",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1539"
+    "Assets/Scripts/Game.cs:1546"
    ]
   },
   {
    "key": "Airstrike inbound",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1547"
+    "Assets/Scripts/Game.cs:1554"
    ]
   },
   {
    "key": "Move troops next to the building first",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1870"
+    "Assets/Scripts/Game.cs:1877"
    ]
   },
   {
    "key": "Building secured: +1.5 supply per second",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1877"
+    "Assets/Scripts/Game.cs:1884"
    ]
   },
   {
    "key": "FORWARD BASE ESTABLISHED",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1953"
+    "Assets/Scripts/Game.cs:1960"
    ]
   },
   {
    "key": "+2 supply per second. Troops heal here and reinforcements can arrive here.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:1953"
+    "Assets/Scripts/Game.cs:1960"
    ]
   },
   {
    "key": "Supply drop on the streets. Reach it for +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2601"
+    "Assets/Scripts/Game.cs:2608"
    ]
   },
   {
    "key": "Supply drop recovered: +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2616"
+    "Assets/Scripts/Game.cs:2623"
    ]
   },
   {
    "key": "Supply drop lost",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:2618"
+    "Assets/Scripts/Game.cs:2625"
    ]
   },
   {
    "key": "Wave {1}: {0} hostile on the map|Wave {1}: {0} hostiles on the map",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:2893"
+    "Assets/Scripts/Game.cs:2900"
    ]
   },
   {
    "key": "HOLD THE CORDON",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:447"
+    "Assets/Scripts/Game.cs:454"
    ]
   },
   {
    "key": "Red marks show where they will come from. Dig in.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:447"
+    "Assets/Scripts/Game.cs:454"
    ]
   },
   {
    "key": "Left the run at wave {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:589"
+    "Assets/Scripts/Game.cs:596"
    ]
   },
   {
    "key": "The command post fell.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:771"
+    "Assets/Scripts/Game.cs:778"
    ]
   },
   {
    "key": "Overrun from the {1}: {0} machine at the post.|Overrun from the {1}: {0} machines at the post.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:773"
+    "Assets/Scripts/Game.cs:780"
    ]
   },
   {
    "key": "Overrun from the {1} and {2}: {0} machine at the post.|Overrun from the {1} and {2}: {0} machines at the post.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:775"
+    "Assets/Scripts/Game.cs:782"
    ]
   },
   {
    "key": "Overrun from every side: {0} machine at the post.|Overrun from every side: {0} machines at the post.",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:776"
+    "Assets/Scripts/Game.cs:783"
    ]
   },
   {
    "key": "{0} soldier|{0} troops",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:782"
+    "Assets/Scripts/Game.cs:789"
    ]
   },
   {
    "key": "{0} wall or gun|{0} walls and guns",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:783"
+    "Assets/Scripts/Game.cs:790"
    ]
   },
   {
    "key": "{0} building|{0} buildings",
    "plural": true,
    "where": [
-    "Assets/Scripts/Game.cs:784"
+    "Assets/Scripts/Game.cs:791"
    ]
   },
   {
    "key": "Nothing else was lost in wave {0}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:785"
+    "Assets/Scripts/Game.cs:792"
    ]
   },
   {
    "key": "Wave {0} cost you {1}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:791"
+    "Assets/Scripts/Game.cs:798"
    ]
   },
   {
    "key": "Since wave {0} began you lost {1}.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:791"
+    "Assets/Scripts/Game.cs:798"
    ]
   },
   {
    "key": "{0} supply was never spent.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Game.cs:794"
+    "Assets/Scripts/Game.cs:801"
    ]
   },
   {
@@ -2716,7 +2716,7 @@
    "where": [
     "Assets/Scripts/Hud.Guide.cs:45",
     "Assets/Scripts/Hud.Phone.cs:387",
-    "Assets/Scripts/Hud.cs:122"
+    "Assets/Scripts/Hud.cs:155"
    ]
   },
   {
@@ -2865,7 +2865,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Marks.cs:115",
-    "Assets/Scripts/Hud.cs:659"
+    "Assets/Scripts/Hud.cs:692"
    ]
   },
   {
@@ -2902,7 +2902,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Marks.cs:120",
-    "Assets/Scripts/RtsController.cs:914"
+    "Assets/Scripts/RtsController.cs:919"
    ]
   },
   {
@@ -3276,7 +3276,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:196",
-    "Assets/Scripts/Hud.cs:147"
+    "Assets/Scripts/Hud.cs:180"
    ]
   },
   {
@@ -3340,6 +3340,14 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:20"
+   ]
+  },
+  {
+   "key": "show the attack",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.Menus.cs:20",
+    "Assets/Scripts/Hud.Menus.cs:26"
    ]
   },
   {
@@ -3584,8 +3592,8 @@
     "Assets/Scripts/Hud.Menus.cs:25",
     "Assets/Scripts/Hud.Phone.cs:372",
     "Assets/Scripts/Hud.Works.cs:70",
-    "Assets/Scripts/Hud.cs:556",
-    "Assets/Scripts/Hud.cs:557"
+    "Assets/Scripts/Hud.cs:589",
+    "Assets/Scripts/Hud.cs:590"
    ]
   },
   {
@@ -3614,7 +3622,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:25",
-    "Assets/Scripts/Hud.cs:310"
+    "Assets/Scripts/Hud.cs:343"
    ]
   },
   {
@@ -3696,12 +3704,19 @@
    ]
   },
   {
+   "key": "Tap the wave",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.Menus.cs:26"
+   ]
+  },
+  {
    "key": "CALL NOW",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:26",
     "Assets/Scripts/Hud.Menus.cs:44",
-    "Assets/Scripts/Hud.cs:120"
+    "Assets/Scripts/Hud.cs:153"
    ]
   },
   {
@@ -4436,7 +4451,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Menus.cs:670",
-    "Assets/Scripts/Hud.cs:128"
+    "Assets/Scripts/Hud.cs:161"
    ]
   },
   {
@@ -4963,7 +4978,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:14",
-    "Assets/Scripts/Hud.cs:270",
+    "Assets/Scripts/Hud.cs:303",
     "Assets/Scripts/UnitSpec.cs:22"
    ]
   },
@@ -5106,14 +5121,14 @@
     "Assets/Scripts/Hud.Phone.cs:194",
     "Assets/Scripts/Hud.Phone.cs:208",
     "Assets/Scripts/Hud.Phone.cs:215",
-    "Assets/Scripts/Hud.cs:103",
-    "Assets/Scripts/Hud.cs:329",
-    "Assets/Scripts/Hud.cs:350",
-    "Assets/Scripts/Hud.cs:365",
-    "Assets/Scripts/Hud.cs:370",
-    "Assets/Scripts/Hud.cs:374",
-    "Assets/Scripts/Hud.cs:630",
-    "Assets/Scripts/Hud.cs:1154"
+    "Assets/Scripts/Hud.cs:128",
+    "Assets/Scripts/Hud.cs:362",
+    "Assets/Scripts/Hud.cs:383",
+    "Assets/Scripts/Hud.cs:398",
+    "Assets/Scripts/Hud.cs:403",
+    "Assets/Scripts/Hud.cs:407",
+    "Assets/Scripts/Hud.cs:663",
+    "Assets/Scripts/Hud.cs:1187"
    ]
   },
   {
@@ -5142,7 +5157,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:215",
-    "Assets/Scripts/Hud.cs:329"
+    "Assets/Scripts/Hud.cs:362"
    ]
   },
   {
@@ -5210,7 +5225,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:381",
-    "Assets/Scripts/Hud.cs:505"
+    "Assets/Scripts/Hud.cs:538"
    ]
   },
   {
@@ -5218,7 +5233,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:381",
-    "Assets/Scripts/Hud.cs:496"
+    "Assets/Scripts/Hud.cs:529"
    ]
   },
   {
@@ -5226,7 +5241,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:382",
-    "Assets/Scripts/Hud.cs:506"
+    "Assets/Scripts/Hud.cs:539"
    ]
   },
   {
@@ -5234,7 +5249,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:382",
-    "Assets/Scripts/Hud.cs:498"
+    "Assets/Scripts/Hud.cs:531"
    ]
   },
   {
@@ -5242,7 +5257,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:383",
-    "Assets/Scripts/Hud.cs:507"
+    "Assets/Scripts/Hud.cs:540"
    ]
   },
   {
@@ -5250,7 +5265,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:383",
-    "Assets/Scripts/Hud.cs:499"
+    "Assets/Scripts/Hud.cs:532"
    ]
   },
   {
@@ -5258,7 +5273,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:384",
-    "Assets/Scripts/Hud.cs:508"
+    "Assets/Scripts/Hud.cs:541"
    ]
   },
   {
@@ -5266,7 +5281,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:384",
-    "Assets/Scripts/Hud.cs:500"
+    "Assets/Scripts/Hud.cs:533"
    ]
   },
   {
@@ -5274,7 +5289,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:385",
-    "Assets/Scripts/Hud.cs:509"
+    "Assets/Scripts/Hud.cs:542"
    ]
   },
   {
@@ -5282,7 +5297,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:385",
-    "Assets/Scripts/Hud.cs:501"
+    "Assets/Scripts/Hud.cs:534"
    ]
   },
   {
@@ -5290,7 +5305,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:386",
-    "Assets/Scripts/Hud.cs:510"
+    "Assets/Scripts/Hud.cs:543"
    ]
   },
   {
@@ -5298,7 +5313,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Phone.cs:386",
-    "Assets/Scripts/Hud.cs:503"
+    "Assets/Scripts/Hud.cs:536"
    ]
   },
   {
@@ -5545,7 +5560,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Tech.cs:253",
-    "Assets/Scripts/Hud.cs:369"
+    "Assets/Scripts/Hud.cs:402"
    ]
   },
   {
@@ -5839,7 +5854,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Tech.cs:85",
-    "Assets/Scripts/Hud.cs:558"
+    "Assets/Scripts/Hud.cs:591"
    ]
   },
   {
@@ -5847,7 +5862,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:116",
-    "Assets/Scripts/Hud.cs:431"
+    "Assets/Scripts/Hud.cs:464"
    ]
   },
   {
@@ -5862,8 +5877,8 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:132",
-    "Assets/Scripts/Hud.cs:1180",
-    "Assets/Scripts/Hud.cs:1180"
+    "Assets/Scripts/Hud.cs:1213",
+    "Assets/Scripts/Hud.cs:1213"
    ]
   },
   {
@@ -5980,7 +5995,7 @@
    "where": [
     "Assets/Scripts/Hud.Works.cs:253",
     "Assets/Scripts/Hud.Works.cs:328",
-    "Assets/Scripts/Hud.cs:1135"
+    "Assets/Scripts/Hud.cs:1168"
    ]
   },
   {
@@ -6030,7 +6045,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:277",
-    "Assets/Scripts/Hud.cs:623"
+    "Assets/Scripts/Hud.cs:656"
    ]
   },
   {
@@ -6038,7 +6053,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:277",
-    "Assets/Scripts/Hud.cs:623"
+    "Assets/Scripts/Hud.cs:656"
    ]
   },
   {
@@ -6088,7 +6103,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:289",
-    "Assets/Scripts/Hud.cs:632"
+    "Assets/Scripts/Hud.cs:665"
    ]
   },
   {
@@ -6117,7 +6132,7 @@
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.Works.cs:297",
-    "Assets/Scripts/Hud.cs:637"
+    "Assets/Scripts/Hud.cs:670"
    ]
   },
   {
@@ -6240,968 +6255,975 @@
    ]
   },
   {
-   "key": "{0:N0} down|{0:N0} down",
-   "plural": true,
-   "where": [
-    "Assets/Scripts/Hud.cs:1000"
-   ]
-  },
-  {
-   "key": "+{0}/s",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1002"
-   ]
-  },
-  {
-   "key": "POST  {0}%",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1003"
-   ]
-  },
-  {
-   "key": "COMMAND POST  {0}%",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1003"
-   ]
-  },
-  {
-   "key": "Next wave in {0} s, ready or not",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1014"
-   ]
-  },
-  {
-   "key": "{0} left  ·  next in {1} s",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1017"
-   ]
-  },
-  {
-   "key": "{0:N0} hostile  ·  next wave in {1} s|{0:N0} hostiles  ·  next wave in {1} s",
-   "plural": true,
-   "where": [
-    "Assets/Scripts/Hud.cs:1018"
-   ]
-  },
-  {
-   "key": "{0:N0} hostile|{0:N0} hostiles",
-   "plural": true,
-   "where": [
-    "Assets/Scripts/Hud.cs:1019"
-   ]
-  },
-  {
-   "key": "BUILD DEPOT",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:102",
-    "Assets/Scripts/Hud.cs:103",
-    "Assets/Scripts/Hud.cs:1145"
-   ]
-  },
-  {
-   "key": "PREPARE",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1027"
-   ]
-  },
-  {
-   "key": "WAVE {0} CLEARED",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:1027"
-   ]
-  },
-  {
-   "key": "bounty {0}",
+   "key": "Your force is nearly at its limit: nobody more can be trained past it. Each Depot adds 8. Press BUILD DEPOT.",
    "plural": false,
    "where": [
     "Assets/Scripts/Hud.cs:1029"
    ]
   },
   {
-   "key": "Your force is at or near its limit, so nobody more can be trained. Each Depot adds to the limit. Press to place one.",
+   "key": "{0:N0} down|{0:N0} down",
+   "plural": true,
+   "where": [
+    "Assets/Scripts/Hud.cs:1033"
+   ]
+  },
+  {
+   "key": "+{0}/s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:103"
+    "Assets/Scripts/Hud.cs:1035"
+   ]
+  },
+  {
+   "key": "POST  {0}%",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1036"
+   ]
+  },
+  {
+   "key": "COMMAND POST  {0}%",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1036"
+   ]
+  },
+  {
+   "key": "Next wave in {0} s, ready or not",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1047"
+   ]
+  },
+  {
+   "key": "{0} left  ·  next in {1} s",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1050"
+   ]
+  },
+  {
+   "key": "{0:N0} hostile  ·  next wave in {1} s|{0:N0} hostiles  ·  next wave in {1} s",
+   "plural": true,
+   "where": [
+    "Assets/Scripts/Hud.cs:1051"
+   ]
+  },
+  {
+   "key": "{0:N0} hostile|{0:N0} hostiles",
+   "plural": true,
+   "where": [
+    "Assets/Scripts/Hud.cs:1052"
+   ]
+  },
+  {
+   "key": "PREPARE",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1060"
+   ]
+  },
+  {
+   "key": "WAVE {0} CLEARED",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1060"
+   ]
+  },
+  {
+   "key": "bounty {0}",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:1062"
    ]
   },
   {
    "key": "Wave {0} in {1} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1030"
+    "Assets/Scripts/Hud.cs:1063"
    ]
   },
   {
    "key": "CALL NOW  +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1036"
+    "Assets/Scripts/Hud.cs:1069"
    ]
   },
   {
    "key": "CALL WAVE  +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1036"
+    "Assets/Scripts/Hud.cs:1069"
    ]
   },
   {
    "key": "Tap the ground to send them there, or a building to put them on its roof. Tap a soldier or ALL to pick others.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1090"
+    "Assets/Scripts/Hud.cs:1123"
    ]
   },
   {
    "key": "Right-click the ground to send them; hold and drag to form a line. Right-click a building to put them on its roof.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1091"
+    "Assets/Scripts/Hud.cs:1124"
    ]
   },
   {
    "key": "{0} TROOP|{0} TROOPS",
    "plural": true,
    "where": [
-    "Assets/Scripts/Hud.cs:1097"
+    "Assets/Scripts/Hud.cs:1130"
    ]
   },
   {
    "key": "{0} soldier picked|{0} troops picked",
    "plural": true,
    "where": [
-    "Assets/Scripts/Hud.cs:1097"
+    "Assets/Scripts/Hud.cs:1130"
    ]
   },
   {
    "key": "UP",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1127"
+    "Assets/Scripts/Hud.cs:1160"
    ]
   },
   {
    "key": "REBUILD ALL",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1142"
+    "Assets/Scripts/Hud.cs:1175"
    ]
   },
   {
    "key": "REBUILD AND REPAIR ALL",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1142"
+    "Assets/Scripts/Hud.cs:1175"
    ]
   },
   {
    "key": "REPAIR ALL",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1142"
+    "Assets/Scripts/Hud.cs:1175"
    ]
   },
   {
    "key": "FORCE FULL: BUILD DEPOT",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1145"
-   ]
-  },
-  {
-   "key": "CALL WAVE",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:115",
-    "Assets/Scripts/Hud.cs:120"
+    "Assets/Scripts/Hud.cs:1178"
    ]
   },
   {
    "key": "Blocked by a building",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1166",
-    "Assets/Scripts/RtsController.cs:1288"
+    "Assets/Scripts/Hud.cs:1199",
+    "Assets/Scripts/RtsController.cs:1293"
    ]
   },
   {
    "key": "City buildings can be knocked down for room. Pick one and press Demolish: the first charge is free, and it leaves open ground.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1167"
+    "Assets/Scripts/Hud.cs:1200"
    ]
   },
   {
    "key": "ROTATE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:1179"
+    "Assets/Scripts/Hud.cs:1212"
+   ]
+  },
+  {
+   "key": "BUILD DEPOT",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:127",
+    "Assets/Scripts/Hud.cs:128",
+    "Assets/Scripts/Hud.cs:1178"
+   ]
+  },
+  {
+   "key": "Your force is at or near its limit, so nobody more can be trained. Each Depot adds to the limit. Press to place one.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:128"
+   ]
+  },
+  {
+   "key": "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:141"
+   ]
+  },
+  {
+   "key": "CALL WAVE",
+   "plural": false,
+   "where": [
+    "Assets/Scripts/Hud.cs:148",
+    "Assets/Scripts/Hud.cs:153"
    ]
   },
   {
    "key": "+{0} supply",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:120"
+    "Assets/Scripts/Hud.cs:153"
    ]
   },
   {
    "key": "Starts the next wave now. +{0} supply for the seconds skipped: one for each, 60 at most.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:120"
+    "Assets/Scripts/Hud.cs:153"
    ]
   },
   {
    "key": " Key: Space.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:120"
+    "Assets/Scripts/Hud.cs:153"
    ]
   },
   {
    "key": "GAME SPEED",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:141"
+    "Assets/Scripts/Hud.cs:174"
    ]
   },
   {
    "key": "How fast the fight runs: 0.5x, 1x, 2x or 3x. Each press goes to the next.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:141"
+    "Assets/Scripts/Hud.cs:174"
    ]
   },
   {
    "key": "How fast the fight runs: 1x, 2x or 3x. Each press goes to the next.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:141"
+    "Assets/Scripts/Hud.cs:174"
    ]
   },
   {
    "key": " Key: L.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:141"
+    "Assets/Scripts/Hud.cs:174"
    ]
   },
   {
    "key": "FULL SCREEN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:144"
+    "Assets/Scripts/Hud.cs:177"
    ]
   },
   {
    "key": "Fills the screen with the game, or goes back to a window.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:144"
+    "Assets/Scripts/Hud.cs:177"
    ]
   },
   {
    "key": "STATS",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:146"
+    "Assets/Scripts/Hud.cs:179"
    ]
   },
   {
    "key": "Shows or hides what this run's upgrades have changed: every number that differs from the start. Key: I.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:147"
+    "Assets/Scripts/Hud.cs:180"
    ]
   },
   {
    "key": "SOUND",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:152"
+    "Assets/Scripts/Hud.cs:185"
    ]
   },
   {
    "key": "Turns all sound off or back on. Each kind has its own level in SETTINGS.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:152"
+    "Assets/Scripts/Hud.cs:185"
    ]
   },
   {
    "key": " Key: N.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:152"
+    "Assets/Scripts/Hud.cs:185"
    ]
   },
   {
    "key": "PAUSE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:155"
+    "Assets/Scripts/Hud.cs:188"
    ]
   },
   {
    "key": "Stops the fight and opens the menu: this run so far, how to play, settings.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:155"
+    "Assets/Scripts/Hud.cs:188"
    ]
   },
   {
    "key": " Keys: P or Esc.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:155"
+    "Assets/Scripts/Hud.cs:188"
    ]
   },
   {
    "key": "NOTHING PICKED",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:184"
+    "Assets/Scripts/Hud.cs:217"
    ]
   },
   {
    "key": "TURN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:196",
-    "Assets/Scripts/Hud.cs:1179"
+    "Assets/Scripts/Hud.cs:229",
+    "Assets/Scripts/Hud.cs:1212"
    ]
   },
   {
    "key": "UNDO",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:197"
+    "Assets/Scripts/Hud.cs:230"
    ]
   },
   {
    "key": "CONFIRM",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:198",
-    "Assets/Scripts/Hud.cs:1176",
-    "Assets/Scripts/Hud.cs:1176"
+    "Assets/Scripts/Hud.cs:231",
+    "Assets/Scripts/Hud.cs:1209",
+    "Assets/Scripts/Hud.cs:1209"
    ]
   },
   {
    "key": "RIFLEMAN",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "BREACHER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "GUNNER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "SNIPER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "GRENADIER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "FLAMER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "MEDIC",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "GUN TRUCK",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "HELICOPTER",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:270"
+    "Assets/Scripts/Hud.cs:303"
    ]
   },
   {
    "key": "All-round",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Fast, close in",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Close, tough",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Holds a line",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Long range",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271",
-    "Assets/Scripts/Hud.cs:281"
+    "Assets/Scripts/Hud.cs:304",
+    "Assets/Scripts/Hud.cs:314"
    ]
   },
   {
    "key": "Blasts crowds",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Burns crowds",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Heals",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Armoured, fast",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Flies anywhere",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:271"
+    "Assets/Scripts/Hud.cs:304"
    ]
   },
   {
    "key": "Cheap wall",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:276"
+    "Assets/Scripts/Hud.cs:309"
    ]
   },
   {
    "key": "Strong wall",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:277"
+    "Assets/Scripts/Hud.cs:310"
    ]
   },
   {
    "key": "Slows them",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:278"
+    "Assets/Scripts/Hud.cs:311"
    ]
   },
   {
    "key": "Fire trap",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:279"
+    "Assets/Scripts/Hud.cs:312"
    ]
   },
   {
    "key": "Fires by itself",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:280"
+    "Assets/Scripts/Hud.cs:313"
    ]
   },
   {
    "key": "A second post",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:283"
+    "Assets/Scripts/Hud.cs:316"
    ]
   },
   {
    "key": "Puts back every wall and gun the machines knocked down, where it stood, and repairs every damaged one, for the price shown.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:296"
+    "Assets/Scripts/Hud.cs:329"
    ]
   },
   {
    "key": "RECRUIT",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:300"
+    "Assets/Scripts/Hud.cs:333"
    ]
   },
   {
    "key": "BUILD",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:300",
-    "Assets/Scripts/Hud.cs:1176"
+    "Assets/Scripts/Hud.cs:333",
+    "Assets/Scripts/Hud.cs:1209"
    ]
   },
   {
    "key": "SUPPORT",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:300"
+    "Assets/Scripts/Hud.cs:333"
    ]
   },
   {
    "key": "{0} s to train",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:329"
+    "Assets/Scripts/Hud.cs:362"
    ]
   },
   {
    "key": " Takes {0} s to build.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:347"
+    "Assets/Scripts/Hud.cs:380"
    ]
   },
   {
    "key": "{0} s to build",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:350"
+    "Assets/Scripts/Hud.cs:383"
    ]
   },
   {
    "key": "force +{0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:350"
+    "Assets/Scripts/Hud.cs:383"
    ]
   },
   {
    "key": "AIRSTRIKE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:364"
+    "Assets/Scripts/Hud.cs:397"
    ]
   },
   {
    "key": "Bombs a line",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:364"
+    "Assets/Scripts/Hud.cs:397"
    ]
   },
   {
    "key": "Airstrike",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:364"
+    "Assets/Scripts/Hud.cs:397"
    ]
   },
   {
    "key": "A line of bombs that leaves the ground burning. Drag to turn the line. Keep your own troops clear.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:364"
+    "Assets/Scripts/Hud.cs:397"
    ]
   },
   {
    "key": "ready again {0} s after",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:365",
-    "Assets/Scripts/Hud.cs:370",
-    "Assets/Scripts/Hud.cs:374"
+    "Assets/Scripts/Hud.cs:398",
+    "Assets/Scripts/Hud.cs:403",
+    "Assets/Scripts/Hud.cs:407"
    ]
   },
   {
    "key": "Hunts an area",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:369"
+    "Assets/Scripts/Hud.cs:402"
    ]
   },
   {
    "key": "A helicopter hunts the whole area for half a minute with cannon and rockets.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:369"
+    "Assets/Scripts/Hud.cs:402"
    ]
   },
   {
    "key": "You take the guns",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:373"
+    "Assets/Scripts/Hud.cs:406"
    ]
   },
   {
    "key": "Take the gunner's seat for forty seconds: thermal sight, 25 mm, 40 mm and 105 mm. Sight moves anywhere.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:373"
+    "Assets/Scripts/Hud.cs:406"
    ]
   },
   {
    "key": "then drag a line",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:496"
+    "Assets/Scripts/Hud.cs:529"
    ]
   },
   {
    "key": "the nearest roof",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:498"
+    "Assets/Scripts/Hud.cs:531"
    ]
   },
   {
    "key": "back to the street",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:499",
-    "Assets/Scripts/Hud.cs:666"
+    "Assets/Scripts/Hud.cs:532",
+    "Assets/Scripts/Hud.cs:699"
    ]
   },
   {
    "key": "to your base",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:500"
+    "Assets/Scripts/Hud.cs:533"
    ]
   },
   {
    "key": "stay where they are",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:501"
+    "Assets/Scripts/Hud.cs:534"
    ]
   },
   {
    "key": "pick nobody",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:503"
+    "Assets/Scripts/Hud.cs:536"
    ]
   },
   {
    "key": "Then drag on the ground: the picked troops form a line along it, facing away from your base. Press again to put it away.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:505"
+    "Assets/Scripts/Hud.cs:538"
    ]
   },
   {
    "key": "The picked foot soldiers go into the nearest building with room and fight from its roof.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:506"
+    "Assets/Scripts/Hud.cs:539"
    ]
   },
   {
    "key": "Everyone picked who is inside a building or on its roof comes back down to the street.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:507"
+    "Assets/Scripts/Hud.cs:540"
    ]
   },
   {
    "key": "The picked troops run back to the nearest post.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:508"
+    "Assets/Scripts/Hud.cs:541"
    ]
   },
   {
    "key": "The picked troops stop where they are. They keep firing at what comes into reach.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:509"
+    "Assets/Scripts/Hud.cs:542"
    ]
   },
   {
    "key": "Lets go of the picked troops, so a tap on the ground sends nobody.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:510"
+    "Assets/Scripts/Hud.cs:543"
    ]
   },
   {
    "key": "While it is on, this building trains the last troop ordered here again whenever its queue is empty, if there is supply and room in the force. On a mouse, right-click a troop's button to repeat that one.",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:555"
+    "Assets/Scripts/Hud.cs:588"
    ]
   },
   {
    "key": "HEALTH {0}%",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:618"
+    "Assets/Scripts/Hud.cs:651"
    ]
   },
   {
    "key": "Reinforce here",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:622"
+    "Assets/Scripts/Hud.cs:655"
    ]
   },
   {
    "key": "recruits arrive here",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:622"
+    "Assets/Scripts/Hud.cs:655"
    ]
   },
   {
    "key": "where recruits walk to",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:623"
+    "Assets/Scripts/Hud.cs:656"
    ]
   },
   {
    "key": "Repair",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:630"
+    "Assets/Scripts/Hud.cs:663"
    ]
   },
   {
    "key": "{0} supply: {1} of {2}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:630"
+    "Assets/Scripts/Hud.cs:663"
    ]
   },
   {
    "key": "{0} of {1}: all you can pay for",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:631"
+    "Assets/Scripts/Hud.cs:664"
    ]
   },
   {
    "key": "TAP AGAIN: REMOVE {0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:637"
+    "Assets/Scripts/Hud.cs:670"
    ]
   },
   {
    "key": "Press again: remove {0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:637"
+    "Assets/Scripts/Hud.cs:670"
    ]
   },
   {
    "key": "Remove",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:637"
+    "Assets/Scripts/Hud.cs:670"
    ]
   },
   {
    "key": "RUBBLE",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:643"
+    "Assets/Scripts/Hud.cs:676"
    ]
   },
   {
    "key": "Rubble",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:643"
+    "Assets/Scripts/Hud.cs:676"
    ]
   },
   {
    "key": "Flat enough to build on",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:644"
+    "Assets/Scripts/Hud.cs:677"
    ]
   },
   {
    "key": "a second post here",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:645"
+    "Assets/Scripts/Hud.cs:678"
    ]
   },
   {
    "key": "Building",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:650",
-    "Assets/Scripts/Hud.cs:658"
+    "Assets/Scripts/Hud.cs:683",
+    "Assets/Scripts/Hud.cs:691"
    ]
   },
   {
    "key": "CHARGES SET   {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:652"
+    "Assets/Scripts/Hud.cs:685"
    ]
   },
   {
    "key": "Disarm",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:653"
+    "Assets/Scripts/Hud.cs:686"
    ]
   },
   {
    "key": "keep the free charge",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:653"
+    "Assets/Scripts/Hud.cs:686"
    ]
   },
   {
    "key": "all {0} back",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:653"
+    "Assets/Scripts/Hud.cs:686"
    ]
   },
   {
    "key": "{0} / {1} on the roof",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:659"
+    "Assets/Scripts/Hud.cs:692"
    ]
   },
   {
    "key": "Depot +1.5 / s",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:659"
+    "Assets/Scripts/Hud.cs:692"
    ]
   },
   {
    "key": "Send {0} in",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:662"
+    "Assets/Scripts/Hud.cs:695"
    ]
   },
   {
    "key": "Send a squad in",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:662"
+    "Assets/Scripts/Hud.cs:695"
    ]
   },
   {
    "key": "fight from the roof",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:662"
+    "Assets/Scripts/Hud.cs:695"
    ]
   },
   {
    "key": "the nearest one",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:662"
+    "Assets/Scripts/Hud.cs:695"
    ]
   },
   {
    "key": "Pick them",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:665"
+    "Assets/Scripts/Hud.cs:698"
    ]
   },
   {
    "key": "everyone inside",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:665"
+    "Assets/Scripts/Hud.cs:698"
    ]
   },
   {
    "key": "Everyone out",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:666"
+    "Assets/Scripts/Hud.cs:699"
    ]
   },
   {
    "key": "Make depot",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:668"
+    "Assets/Scripts/Hud.cs:701"
    ]
   },
   {
    "key": "+1.5 supply a second",
    "plural": false,
    "where": [
-    "Assets/Scripts/Hud.cs:668"
-   ]
-  },
-  {
-   "key": "Your force is nearly at its limit: nobody more can be trained past it. Each Depot adds 8. Press BUILD DEPOT.",
-   "plural": false,
-   "where": [
-    "Assets/Scripts/Hud.cs:996"
+    "Assets/Scripts/Hud.cs:701"
    ]
   },
   {
@@ -7567,78 +7589,78 @@
    "plural": false,
    "where": [
     "Assets/Scripts/RtsController.Site.cs:273",
-    "Assets/Scripts/RtsController.cs:1272"
+    "Assets/Scripts/RtsController.cs:1277"
    ]
   },
   {
    "key": "On the way to the supply drop",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1113"
+    "Assets/Scripts/RtsController.cs:1118"
    ]
   },
   {
    "key": "Still on station",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1188"
+    "Assets/Scripts/RtsController.cs:1193"
    ]
   },
   {
    "key": "Ready in {0} s",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1188"
+    "Assets/Scripts/RtsController.cs:1193"
    ]
   },
   {
    "key": "Off the map",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1189"
+    "Assets/Scripts/RtsController.cs:1194"
    ]
   },
   {
    "key": "Demolish it first",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1244"
+    "Assets/Scripts/RtsController.cs:1249"
    ]
   },
   {
    "key": "Not enough room",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1244"
+    "Assets/Scripts/RtsController.cs:1249"
    ]
   },
   {
    "key": "Blocked",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1272",
-    "Assets/Scripts/RtsController.cs:1290"
+    "Assets/Scripts/RtsController.cs:1277",
+    "Assets/Scripts/RtsController.cs:1295"
    ]
   },
   {
    "key": "Blocked: the edge of the map",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1284"
+    "Assets/Scripts/RtsController.cs:1289"
    ]
   },
   {
    "key": "Blocked by your {0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1287"
+    "Assets/Scripts/RtsController.cs:1292"
    ]
   },
   {
    "key": "Blocked by something in the street",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:1289"
+    "Assets/Scripts/RtsController.cs:1294"
    ]
   },
   {
@@ -7834,63 +7856,63 @@
    "key": "Autopilot on",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:536"
+    "Assets/Scripts/RtsController.cs:543"
    ]
   },
   {
    "key": "Autopilot off",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:536"
+    "Assets/Scripts/RtsController.cs:543"
    ]
   },
   {
    "key": "Pick troops first: Shift+{0} keeps them as group {0}",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:553"
+    "Assets/Scripts/RtsController.cs:560"
    ]
   },
   {
    "key": "Group {0} set. Alt+{0} picks it again",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:555"
+    "Assets/Scripts/RtsController.cs:562"
    ]
   },
   {
    "key": "Full",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:634"
+    "Assets/Scripts/RtsController.cs:639"
    ]
   },
   {
    "key": "Right-click: occupy   {0} / {1}",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:634"
+    "Assets/Scripts/RtsController.cs:639"
    ]
   },
   {
    "key": "FULL",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:914"
+    "Assets/Scripts/RtsController.cs:919"
    ]
   },
   {
    "key": "TAKE ROOF   {0} / {1}",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:914"
+    "Assets/Scripts/RtsController.cs:919"
    ]
   },
   {
    "key": "MOVE",
    "plural": false,
    "where": [
-    "Assets/Scripts/RtsController.cs:916"
+    "Assets/Scripts/RtsController.cs:921"
    ]
   },
   {

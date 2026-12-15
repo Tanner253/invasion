@@ -1355,5 +1355,8 @@
  "Sound off": "사운드 끔",
  "Sound on": "사운드 켬",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Zapper는 18 m에서 멈춰 레이저를 쏩니다. 모래주머니 뒤나 지붕 위의 병사는 훨씬 덜 맞고, 건물 안의 병사는 맞지 않습니다.",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "레이저: 벽은 그 뒤 병사를 노린 사격 대부분을 막고, 지붕은 명중을 절반 이하로 줄이며, 건물 안 병사는 맞지 않습니다."
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "레이저: 벽은 그 뒤 병사를 노린 사격 대부분을 막고, 지붕은 명중을 절반 이하로 줄이며, 건물 안 병사는 맞지 않습니다.",
+ "show the attack": "공격 위치 보기",
+ "Tap the wave": "웨이브 누르기",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "웨이브 중에는 지휘소에서 가장 가까운 기계로, 준비 중에는 다음 공격 위치로 이동합니다. 지도에서 분홍색 점은 레이저를 쏘는 기계, 하늘색 점은 선택한 부대입니다."
 }

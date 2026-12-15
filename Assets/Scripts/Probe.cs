@@ -106,7 +106,7 @@ namespace Horde
             foreach (var u in game.units)
                 if (u.type.ToString() == type) { Vector3 p = game.cam.WorldToScreenPoint(u.Drawn + Vector3.up); Say("at " + (int)p.x + "," + (int)(Screen.height - p.y) + " of " + Screen.width + "x" + Screen.height + " scale " + Ui.Scale); return; }
         }
-        public void State() { Say("state " + game.state + " sel " + game.ctrl.selected.Count + " mode " + game.ctrl.mode + " structs " + game.structures.Count + " supply " + game.supply + " house " + (game.ctrl.house != null) + " picked " + game.ctrl.picked.Count + " touch " + Ui.Touch + " compact " + Ui.Compact + " size " + Ui.Size + " draft " + game.Drafting + " garrisoned " + game.units.FindAll(u => u.house != null).Count + " moving " + game.units.FindAll(u => u.Moving).Count + " rig " + game.rig.transform.position + " dist " + game.rig.distance); }
+        public void State() { Say("state " + game.state + " sel " + game.ctrl.selected.Count + " mode " + game.ctrl.mode + " structs " + game.structures.Count + " supply " + game.supply + " house " + (game.ctrl.house != null) + " picked " + game.ctrl.picked.Count + " touch " + Ui.Touch + " compact " + Ui.Compact + " size " + Ui.Size + " draft " + game.Drafting + " garrisoned " + game.units.FindAll(u => u.house != null).Count + " moving " + game.units.FindAll(u => u.Moving).Count + " rig " + game.rig.transform.position + " dist " + game.rig.distance + " street " + game.rig.street); }
 
         public void Auto() { Touch(); game.StartRun(); game.autopilot = true; Say("autopilot"); }
 
@@ -184,7 +184,10 @@ namespace Horde
                 Vector2 o = Random.insideUnitCircle * r;
                 Vector3 q = c + new Vector3(o.x, 0, o.y);
                 if (game.grid.solid[MapGrid.CY(q.z) * MapGrid.N + MapGrid.CX(q.x)] != MapGrid.Open) continue;
-                if (game.horde.Spawn(q.x, q.z, p.Length > 4 ? F(p[4]) : 1e5f, Random.Range(2.2f, 4f))) made++;
+                // Optional kind and speed support a repeatable close-up or a return-fire test.
+                int kind = p.Length > 5 ? int.Parse(p[5], CultureInfo.InvariantCulture) : ZombieHorde.Plain;
+                float pace = p.Length > 6 ? F(p[6]) : Random.Range(2.2f, 4f);
+                if (kind >= 0 && kind <= ZombieHorde.Gunner && game.horde.Spawn(q.x, q.z, p.Length > 4 ? F(p[4]) : 1e5f, pace, 1f, kind)) made++;
             }
             Say("spawned " + made + ", horde " + game.horde.count);
         }
@@ -226,6 +229,8 @@ namespace Horde
             foreach (var u in game.units) if (u.type.ToString() == p[0] && u.house == null) { u.MoveTo(to + new Vector3((n % 4) * 1.6f, 0, (n / 4) * 1.6f)); n++; }
             Say("moving " + n);
         }
+
+        public void Street() { game.rig.ToggleStreet(); }
 
         // Look "dx dz dist [yaw pitch]": the camera on an offset from the post.
         public void Look(string a)
@@ -364,7 +369,7 @@ namespace Horde
             Say("fps " + (n / Mathf.Max(0.001f, sum)).ToString("F1") + " worst " + (worst * 1000f).ToString("F0") + "ms | step " + (step / n).ToString("F1") + "ms tick " + (tick / n).ToString("F1") + " draw " + (draw / n).ToString("F1")
                 + " | horde " + game.horde.count + " units " + game.units.Count + " kills " + game.horde.kills + " wave " + game.wave + " " + game.state + " | lods " + game.horde.drawn0 + "/" + game.horde.drawn1 + "/" + game.horde.drawn2
                 + " | " + Screen.width + "x" + Screen.height + " mem " + (System.GC.GetTotalMemory(false) >> 20) + "MB"
-                + " | tracers " + ((traced - tracedAt) / Mathf.Max(0.001f, sum)).ToString("F0") + "/s");
+                + " | bolts " + game.boltsFired + " hits " + game.boltsHit + " covered " + game.boltsCovered + " | tracers " + ((traced - tracedAt) / Mathf.Max(0.001f, sum)).ToString("F0") + "/s");
             frames = 0; sum = worst = tick = draw = step = 0;
             tracedAt = traced;
         }

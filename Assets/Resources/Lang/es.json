@@ -1376,5 +1376,8 @@
  "Sound off": "Sonido desactivado",
  "Sound on": "Sonido activado",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Los Zapper se detienen a 18 m y disparan láseres. A los hombres tras sacos terreros o en una azotea les aciertan mucho menos, y a los que están dentro de un edificio, nunca.",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Láseres: un muro recibe la mayoría de los disparos dirigidos a los hombres tras él, las azoteas reducen los impactos a menos de la mitad y a los hombres dentro de un edificio no se les puede disparar."
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Láseres: un muro recibe la mayoría de los disparos dirigidos a los hombres tras él, las azoteas reducen los impactos a menos de la mitad y a los hombres dentro de un edificio no se les puede disparar.",
+ "show the attack": "ver el ataque",
+ "Tap the wave": "Toca la oleada",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Durante una oleada, ve a la máquina más cercana al puesto. Entre oleadas, ve al próximo ataque. Los puntos rosas disparan láseres. El color cian indica las tropas seleccionadas."
 }

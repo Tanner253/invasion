@@ -1355,5 +1355,8 @@
  "Sound off": "Ses kapalı",
  "Sound on": "Ses açık",
  "Zappers stop at 18 m and fire lasers. Men behind sandbags or on a roof are hit far less, and men inside a building cannot be hit.": "Zapper'lar 18 m'de durup lazer atar. Kum torbası arkasındaki ya da çatıdaki askerler çok daha az vurulur; bina içindekiler hiç vurulamaz.",
- "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Lazerler: duvar, arkasındaki askerlere atılan atışların çoğunu üstlenir; çatılar isabetleri yarıdan fazla azaltır; bina içindeki askerler vurulamaz."
+ "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Lazerler: duvar, arkasındaki askerlere atılan atışların çoğunu üstlenir; çatılar isabetleri yarıdan fazla azaltır; bina içindeki askerler vurulamaz.",
+ "show the attack": "saldırıyı göster",
+ "Tap the wave": "Dalgaya dokun",
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Dalga sırasında karakola en yakın makineyi, dalgalar arasında sıradaki saldırıyı gösterir. Haritadaki pembe noktalar lazer ateşler. Seçili birlikler turkuazdır."
 }

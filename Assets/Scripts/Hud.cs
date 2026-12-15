@@ -89,6 +89,31 @@ namespace Horde
             return t;
         }
 
+        // A camera jump only. Scan the same awake contacts as the minimap, only on demand.
+        public void FocusWave()
+        {
+            if (game.state != GameState.Playing || game.techOpen || game.spectre != null || Intro.Running) return;
+            var h = game.horde;
+            Vector3 post = game.hq.pos, target = post;
+            float best = float.PositiveInfinity;
+            if (game.waveActive)
+            {
+                for (int i=0; i<h.count; i++)
+                {
+                    if (h.Asleep(i)) continue;
+                    Vector3 p = new Vector3(h.px[i], 0, h.pz[i]);
+                    float d = (p-post).sqrMagnitude;
+                    if (d < best) { target = p; best = d; }
+                }
+            }
+            if (float.IsPositiveInfinity(best))
+                foreach (var push in game.pushes)
+                    if (push.left > 0 && push.start < best) { target = push.at; best = push.start; }
+
+            if (game.rig.street) game.rig.ToggleStreet();
+            game.rig.Focus(target, Ui.Compact ? 48f : 64f);
+        }
+
         void BuildPlay()
         {
             top = Ui.Box(play, "top");
@@ -107,7 +132,15 @@ namespace Horde
             stack = Ui.Box(play, "stack");
             centre = Ui.Box(stack, "top-mid");
             // On a phone the wave, CALL NOW and UPGRADE sit in the top bar itself, one row.
-            waveBlock = Ui.Box(centre, "wave-block");
+            var jump = new Btn("", FocusWave);
+            jump.AddToClassList("wave-block");
+            centre.Add(jump);
+            jump.hold = on =>
+            {
+                if (!on) { HideInfo(); return; }
+                ShowInfo(waveText.text, Ui.Touch ? null : "J", L.T("Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops."), null);
+            };
+            waveBlock = jump;
             waveText = Ui.Text(waveBlock, "", "wave display sh");
             waveFill = Ui.Box(Ui.Box(waveBlock, "wave-bar"), "wave-fill");
             waveSub = Ui.Text(waveBlock, "", "wave-sub sh");
@@ -133,7 +166,7 @@ namespace Horde
             downText = Ui.Text(sc, "", "score-down dim sh");
             var hq = Ui.Box(right, "hq");
             hq.pickingMode = PickingMode.Position;
-            hq.RegisterCallback<PointerDownEvent>(e => { game.rig.MoveTo(game.hq.pos); ctrl.Pick(game.hq); e.StopPropagation(); });
+            hq.RegisterCallback<PointerDownEvent>(e => { game.rig.Home(); ctrl.Pick(game.hq); e.StopPropagation(); });
             var hqRow = Ui.Box(hq, "hq-row");
             hqText = Ui.Text(hqRow, "", "hq-text dim sh");
             hqFill = Ui.Box(Ui.Box(hq, "hq-bar"), "hq-fill");

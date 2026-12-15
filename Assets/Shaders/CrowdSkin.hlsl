@@ -71,6 +71,21 @@ half3 MachineFinish(float3 view, float3 normal, half3 baseLit, half3 tint)
     return bounce * .34 + env * tint;
 }
 
+// The fine red centre and the outer lens have different intensities. Keep
+// power during a hit (tint alpha > 2), fade only with a burn or a wreck.
+half3 MachineLight(half3 rgb, float state)
+{
+    half redLens = step(.47, rgb.r) * (1.0-step(.23, rgb.g));
+    half3 led = lerp(rgb * 3.4, half3(rgb.r*3.8, rgb.g*.45, rgb.b*.56), redLens);
+    return led * (state > 1.5 ? 1.0 : saturate(1.0 - abs(state)*1.5));
+}
+
+half3 MachineHit(half3 n, half3 view, half hit)
+{
+    half edge = 1.0 - saturate(dot(n,view));
+    return half3(1.0,.34,.075) * hit * (.028 + .55 * edge*edge);
+}
+
 // A body's colour from its texture, its dirt and its tint. dull 1 (the infected): weeks of dirt take most of the colour
 // and brightness out of the clothes, whites most of all; then the tint's colour goes in full on what was pale (white
 // shirts, grey coats) and at under half strength on skin and on clothes that had a colour, while its brightness goes on

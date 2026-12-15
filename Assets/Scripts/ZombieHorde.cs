@@ -280,6 +280,8 @@ namespace Horde
         // clock, as after the end, and stop in a wide ring short of it. Drawn only; the run's start clears them.
         public bool parade;
 
+        public bool LaserUnit(int i) => sort[i] == Gunner || sort[i] == Thrower;
+
         public bool Asleep(int i) { return sleep[i]; }
 
         // Where body i was last drawn, if it was (the title's tracers aim at it). Drawn only.

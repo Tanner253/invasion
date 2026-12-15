@@ -464,6 +464,7 @@ namespace Horde
             game.hud.Toast(L.T("No idle troops"));
         }
 
+        float lastAll = -1f;
         KeyControl[] digits;
 
         void Keys(Keyboard k)
@@ -524,9 +525,15 @@ namespace Horde
             if (k.xKey.wasPressedThisFrame) StopAll();
             if (k.gKey.wasPressedThisFrame) FallBack();
             if (k.zKey.wasPressedThisFrame) UndoLast();
-            if (k.fKey.wasPressedThisFrame) SelectAll();
+            if (k.fKey.wasPressedThisFrame)
+            {
+                SelectAll();
+                if (Time.unscaledTime - lastAll < .35f) CentreOn(selected);
+                lastAll = Time.unscaledTime;
+            }
             if (k.cKey.wasPressedThisFrame) PickIdle();
-            if (k.hKey.wasPressedThisFrame) game.rig.Focus(game.hq.pos + new Vector3(0, 0, 4f), 118f);
+            if (k.hKey.wasPressedThisFrame) game.rig.Home();
+            if (k.jKey.wasPressedThisFrame) game.hud.FocusWave();
             // ` (left of 1): the next building with nothing to train.
             if (k.backquoteKey.wasPressedThisFrame) game.hud.NextIdleSite();
             if (k.deleteKey.wasPressedThisFrame) RemovePicked();
@@ -563,9 +570,7 @@ namespace Horde
             SelectOnly(groups[i]);
             if (lastGroup == i && Time.unscaledTime - lastGroupT < 0.35f)
             {
-                Vector3 c = Vector3.zero;
-                foreach (var u in groups[i]) c += u.transform.position;
-                game.rig.MoveTo(c / groups[i].Count);
+                CentreOn(groups[i]);
             }
             lastGroup = i;
             lastGroupT = Time.unscaledTime;
@@ -755,7 +760,7 @@ namespace Horde
                 Vector2 d0 = b.was - a.was, d1 = b.pos - a.pos;
                 if (d0.magnitude > 1f && d1.magnitude > 1f)
                 {
-                    game.rig.ZoomBy(d0.magnitude / d1.magnitude);
+                    game.rig.ZoomBy(d0.magnitude / d1.magnitude, (a.was + b.was) * .5f);
                     float turn = Vector2.SignedAngle(d0, d1);
                     if (turning) game.rig.TurnBy(turn);
                     else if (Mathf.Abs(twist += turn) > 15f) turning = true;
