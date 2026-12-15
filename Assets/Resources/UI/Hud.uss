@@ -314,7 +314,8 @@ Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 
 .draft { align-items: center; justify-content: center; background-color: rgba(3, 2, 2, 0.80); }
 .draft.coop { background-color: rgba(3, 2, 2, 0.45); }
 .draft-title { font-size: 40px; letter-spacing: 6px; margin-bottom: 4px; }
-.draft-sub { font-size: 16px; margin-bottom: 18px; }
+.draft-sub { font-size: 16px; margin-bottom: 8px; }
+.draft-forecast { color: rgb(255, 77, 70); font-size: 18px; margin-bottom: 14px; max-width: 96%; white-space: normal; -unity-text-align: middle-center; }
 .offers { flex-direction: row; justify-content: center; }
 .offer { width: 330px; height: 290px; margin: 0 9px; padding: 18px; flex-direction: column; justify-content: flex-start; align-items: center; --cut: 16; --fill: rgba(16, 8, 8, 0.96); }
 /* The cards wait a moment after they go up before they can be taken. */
@@ -774,7 +775,8 @@ Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 
 /* 7.3: the draft on a phone: a darker scrim, three 200 x 196 cards, a 44 high footer */
 .compact .draft { background-color: rgba(3, 2, 2, 0.92); }
 .compact .draft-title { font-size: 22px; height: 28px; }
-.compact .draft-sub { font-size: 12px; margin-bottom: 6px; }
+.compact .draft-sub { font-size: 12px; margin-bottom: 2px; }
+.compact .draft-forecast { font-size: 13px; margin-bottom: 5px; }
 .compact .offer { width: 200px; height: 196px; margin: 0 4px; padding: 8px; }
 .compact .offer-icon { width: 80px; height: 44px; margin-bottom: 2px; }
 .compact .offer-rank { font-size: 11px; }

@@ -438,7 +438,23 @@ namespace Horde
         class OfferCard { public Btn el; public VisualElement edge, icon; public Label change, rank, name, text; }
         readonly OfferCard[] offerCards = new OfferCard[3];
         Btn rerollBtn;
-        Label draftSub;
+        Label draftSub, draftForecast;
+        int forecastWave = -1;
+
+        // Show the actual pushes in arrival order. A postponed draft can reopen mid-wave.
+        void RefreshForecast()
+        {
+            int next = game.waveActive ? -1 : game.wave + 1;
+            if (next == forecastWave) return;
+            forecastWave = next;
+            Ui.Show(draftForecast, next > 0);
+            if (next < 0) return;
+            string line = L.F("WAVE {0}", next);
+            if (game.nextTwist != Game.Twist.None) line += "  ·  " + game.NextTwistLabel;
+            foreach (var p in game.pushes)
+                line += "   /   " + L.T(p.side) + " " + p.count.ToString("N0", L.Fmt);
+            draftForecast.text = line;
+        }
         // The draft opens by itself after a wave, often under a finger about to tap the ground or a digit on its way
         // down to train a man: its cards and keys wait a moment, from when these three cards went up.
         float draftAt = -10f;
@@ -457,6 +473,9 @@ namespace Horde
             draftRoot.pickingMode = PickingMode.Position;
             Ui.Text(draftRoot, L.T("CHOOSE AN UPGRADE"), "draft-title display");
             draftSub = Ui.Text(draftRoot, "", "draft-sub dim");
+            draftForecast = Ui.Text(draftRoot, "", "draft-forecast");
+            Ui.Show(draftForecast, false);
+            forecastWave = -1;
             var row = Ui.Box(draftRoot, "offers");
             for (int i = 0; i < 3; i++)
             {
@@ -536,6 +555,7 @@ namespace Horde
             // In co-op the fight goes on behind the cards: a lighter shade.
             draftRoot.EnableInClassList("coop", game.mode == Mode.Coop);
             if (!on) return;
+            RefreshForecast();
             draftSub.text = (game.DraftNote() ?? L.T("The fight waits while you choose.")) + (game.offersOwed > 1 ? "  " + L.P(game.offersOwed, "{0} to take.", "{0} to take.") : "");
             for (int i = 0; i < 3; i++)
             {

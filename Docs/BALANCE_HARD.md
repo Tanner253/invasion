@@ -819,3 +819,27 @@ The scripts are in the session scratchpad `bench/` folder. Every run is
   - `god-head12-off.txt`: adds `Game.waveClockMax=0`, `resTop=0`, `resGrow=0`, `endlessAccel=0`, `shellMost=0`, `idlePay=0`, `sleepFree=0`, `cullDozers=0`, `sleeperWaves=1000`, `postClimb=1` and `lastStandForce=0`.
 - **Repeatability:** `SEEDS="1 2" sh determinism.sh` and `SEEDS="1 2" sh replay.sh`.
 - **Wave clock, forced on:** `-seed 3 -policy build -towave 12 -tune tunes/clk.txt` with `Game.waveClockMax=70` and `Game.idlePay=40`. Run it twice with `-hash`, once with `-record`, then `-replay` that log, and `cmp` the hash files.
+
+## 6. Landscape play and opening pace, 15 December 2026
+
+I compared the default 45 seconds to a 30-second first countdown. Each cell lists
+the wave of defeat on seeds 1 through 4, in order. The Windows player was the
+12 December `polish-ux/loc` build with the web limits, 2,600 live infected, no perks,
+no film, seeded twists, one process per seed, `-towave 30 -maxtime 3000`. The
+second set added `-tune pace.txt` containing only `Game.FirstWave=30`.
+
+| Policy | 45 seconds | 30 seconds |
+|---|---|---|
+| Post | 4, 4, 5, 4 | 4, 4, 5, 4 |
+| Skilled | 4, 5, 5, 4 | 4, 5, 5, 4 |
+| Build | 5, 4, 8, 5 | 5, 5, 8, 4 |
+
+All 24 runs fell with zero ledger mismatches. With the default countdown, all
+12 cleared wave one without losing a unit. Two had lost troops by the end of
+wave two and nine by the end of wave three. Six fell in wave four. Keep the
+45 seconds for players learning placement on touch. CALL NOW already lets an
+experienced player trade setup time for supply. The draft now shows incoming
+pushes so the player can plan before spending the next break.
+
+This is a small pacing comparison on an existing bench binary. A human touch
+playtest is still needed to judge the difficulty jump from wave three to four.

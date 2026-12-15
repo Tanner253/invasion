@@ -265,6 +265,11 @@
 }
 
 /* ---- the software keyboard is up: only the field being typed in, and what belongs to it ---- */
+.hx .dismiss-keyboard { display: none; }
+.hx.kb .hx-field:focus-within .dismiss-keyboard {
+  display: flex; flex: 0 0 48px; justify-content: center; align-items: center;
+  height: 44px; min-height: 44px; padding: 0; font: bold 22px/1 sans-serif; color: var(--amber);
+}
 .hx.kb { align-items: flex-start; padding-top: 4px; padding-bottom: 4px; }
 .hx.kb .hx-head, .hx.kb .hx-foot, .hx.kb .hx-nokb { display: none; }
 /* The label over a field says what its placeholder says: the room is better spent on the line under it. */

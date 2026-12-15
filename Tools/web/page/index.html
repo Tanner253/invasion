@@ -20,7 +20,14 @@ html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-beh
 #fill{height:100%;width:0;background:#E60016;transition:width .2s}
 #note{font-size:16px;color:#8C7C7A;max-width:46ch;line-height:1.5}
 #turn{display:none;z-index:3;font-size:18px;line-height:1.5}
-#turn i{display:block;width:84px;height:48px;border:3px solid #E60016;border-radius:8px;margin-bottom:22px}
+#load,#turn{padding: max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+#turn i{display:block;width:84px;height:48px;border:3px solid #E60016;border-radius:8px;margin-bottom:36px}
+#turn i:after{content:"";display:block;width:30%;height:3px;border-radius:3px;background:#E60016;margin:40px auto 0}
+@media(prefers-reduced-motion:no-preference){#turn i{animation:rotate-hint 2.8s ease-in-out infinite}@keyframes rotate-hint{0%,15%{transform:rotate(-90deg)}50%,90%{transform:rotate(0)}100%{opacity:0}}}
+#progress{font-size:15px;font-weight:bold;letter-spacing:.1em;color:#FF4A4A;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#note{color:#B9A8A6;overflow-wrap:anywhere}
+#retry{margin-top:12px;background:#E60016;color:#FFFFFF;border:0;border-radius:5px;font:bold 24px Arial;min-width:72px;min-height:44px}
+@media(max-height:340px){#bar{margin:12px 0 8px}#note{font-size:14px}#progress{margin-bottom:6px}}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
 </style>
@@ -28,7 +35,7 @@ html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-beh
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<div id="load" role="status"><div id="name">INVASION</div><div id="bar"><div id="fill"></div></div><div id="note" data-t="Loading. The first visit downloads the game; after that it is kept by your browser.">Loading. The first visit downloads the game; after that it is kept by your browser.</div></div>
+<div id="load"><div id="name">INVASION</div><div id="bar"><div id="fill"></div></div><div id="progress" aria-hidden="true">0%</div><div id="note" role="status" data-t="Loading. The first visit downloads the game; after that it is kept by your browser.">Loading. The first visit downloads the game; after that it is kept by your browser.</div><button id="retry" hidden aria-labelledby="note">↻</button></div>
 <div id="turn"><i></i><span data-t="Turn your phone on its side to play.">Turn your phone on its side to play.</span></div>
 <div id="safe"></div>
 <script src="lang-data.js"></script>
@@ -41,18 +48,34 @@ html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-beh
 var note = document.querySelector('#note'), load = document.querySelector('#load'), safe = document.querySelector('#safe');
 var canvas = document.querySelector('#unity-canvas'), doc = document.documentElement;
 // A sentence of the loading card set from here: no longer the data-t text, which lang.js would put back on a language change.
-function noteText(t) { note.removeAttribute('data-t'); note.textContent = t; }
+function noteText(t) { note.removeAttribute('data-t'); if (note.textContent !== t) note.textContent = t; }
+var progress = document.querySelector('#progress'), retry = document.querySelector('#retry'), percent = 0;
+function advance(value) {
+  if (value <= percent || !retry.hidden) return;
+  percent = Math.min(100, value);
+  fill.style.width = percent + '%';
+  progress.textContent = Math.floor(percent) + '%';
+}
+function failed(e) {
+  load.style.display = 'flex';
+  progress.hidden = true;
+  retry.hidden = false;
+  noteText(HX_L.T('The game failed to load. Reload the page to try again.'));
+  console.error(e);
+}
+retry.onclick = function () { running = false; location.reload(); };
 ['contextmenu', 'gesturestart', 'selectstart', 'dragstart'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }); });
 // Keys the game uses that the page would otherwise act on.
 window.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key === ' ' || e.key === '/' || e.key === "'") e.preventDefault(); });
 // Without this a stray Ctrl+W or back gesture ends a run with no warning.
 var running = false, fill = document.querySelector('#fill');
 window.addEventListener('beforeunload', function (e) { if (running && location.search.indexOf('probe') < 0) { e.preventDefault(); e.returnValue = ''; } });
-window.hordeProgress = function (p) { fill.style.width = (70 + p * 30) + '%'; noteText(HX_L.T('Preparing the graphics. This is slow only the first time.')); };
+window.hordeProgress = function (p) { if (retry.hidden) { advance(70 + p * 30); noteText(HX_L.T('Preparing the graphics. This is slow only the first time.')); } };
 window.hordeReady = function () {
   running = true;
   load.style.display = 'none';
-  canvas.focus();
+  canvas.focus({preventScroll:true});
+  away();
   // The replay worker (?replay) waits for this hook; the game answers through its window.hordeReplayResult.
   if (/[?&]replay=/.test(location.search)) (function hook() {
     if (!window.game) { setTimeout(hook, 100); return; }
@@ -67,23 +90,35 @@ function away() {
   try { window.game.SendMessage('Game', 'Away', document.hidden || turned.matches ? '1' : '0'); } catch (e) {}
 }
 document.addEventListener('visibilitychange', away);
+window.addEventListener('pageshow', away);
+window.addEventListener('pagehide', away);
 if (turned.addEventListener) turned.addEventListener('change', away); else if (turned.addListener) turned.addListener(away);
 window.hordeInset = function (side) {
   var s = getComputedStyle(safe);
   return parseFloat([s.paddingLeft, s.paddingRight, s.paddingTop, s.paddingBottom][side]) || 0;
 };
 // The whole page goes full screen, on its side where the device allows that to be asked for.
-window.hordeFull = function () {
+window.hordeFull = async function () {
   var on = document.fullscreenElement || document.webkitFullscreenElement;
-  if (on) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-  var r = (doc.requestFullscreen || doc.webkitRequestFullscreen).call(doc);
-  if (r && r.then) r.then(function () {
-    canvas.focus();
-    if (matchMedia('(pointer: coarse)').matches && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
-  }, function () {});
+  var action = on ? document.exitFullscreen || document.webkitExitFullscreen : doc.requestFullscreen || doc.webkitRequestFullscreen;
+  if (!action) return;
+  try {
+    await action.call(on ? document : doc);
+    canvas.focus({preventScroll:true});
+    if (!on && matchMedia('(pointer: coarse)').matches && screen.orientation && screen.orientation.lock)
+      await screen.orientation.lock('landscape');
+  } catch (e) { /* Fullscreen and rotation lock are optional on mobile browsers. */ }
 };
-var gl = document.createElement('canvas').getContext('webgl2');
-if (!gl) noteText(HX_L.T('This browser has WebGL 2 turned off, which the game needs. Turn on hardware acceleration in its settings, or try Chrome, Edge or Firefox.'));
+// Release the temporary WebGL context before the game allocates its own on memory-limited devices.
+function webGLAvailable() {
+  var gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) return false;
+  var ext = gl.getExtension('WEBGL_lose_context');
+  if (ext) ext.loseContext();
+  return true;
+}
+if (typeof createUnityInstance !== 'function') failed('Loader unavailable');
+else if (!webGLAvailable()) { progress.hidden = true; noteText(HX_L.T('This browser has WebGL 2 turned off, which the game needs. Turn on hardware acceleration in its settings, or try Chrome, Edge or Firefox.')); }
 else createUnityInstance(canvas, {
   dataUrl: 'Build/Web.data.br',
   frameworkUrl: 'Build/Web.framework.js.br',
@@ -97,9 +132,9 @@ else createUnityInstance(canvas, {
   // Type is drawn at the screen's own resolution; the scene behind it is drawn at less, so this costs little.
   webglContextAttributes: { powerPreference: 'high-performance' },
   devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
-}, function (p) { fill.style.width = (p * 70) + '%'; if (p >= 0.89) noteText(HX_L.T('Building the city.')); })
-.then(function (u) { window.game = u; })
-.catch(function (e) { noteText(HX_L.T('The game failed to load. Reload the page to try again.')); console.error(e); });
+}, function (p) { if (percent < 70 && retry.hidden) { advance(p * 70); if (p >= 0.89) noteText(HX_L.T('Building the city.')); } })
+.then(function (u) { window.game = u; if (document.hidden || turned.matches) away(); })
+.catch(failed);
 </script>
 </body>
 </html>

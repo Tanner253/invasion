@@ -57,3 +57,11 @@ Ranked by how much each one hurts a new player's first 15 minutes, then by the o
 - Desktop, 1920x1080, a fresh run: the first NEXT line, the sandbag prompt with its price ("Sandbags 16 a piece. Click, or drag to draw a line."), drafts with no cards for men or calls the run did not have, a card's stats with one All damage line, Rebuild All greyed when the bank is short and its toast, the pushes labelled "N more", stacked pins apart.
 - Phone, 1624x750 (812x375 CSS): How to Play shows its title, the goal line and the three columns; a Barracks ghost starts behind the post on the side away from the north push, fully in view above the prompt strip.
 - The Editor is left stopped, at 1920x1080, with `TestDpr 0` and `TestTouch false`.
+
+## 2026-12-15 Landscape and upgrade choices
+
+- Unity 6000.3.27f2 Play mode, 812 × 375 CSS at 2× with simulated 44/44/0/21 insets. The three draft cards occupied x=98–298, 306–506 and 514–714, y=84.5–280.5. All fit inside the safe area.
+- Local WebGL, Chrome touch emulation, 844 × 390, 667 × 320, 812 × 300, 1024 × 768 and desktop 1440 × 900. Captured title, field and draft during rotation and resize. On the short 812 × 300 viewport the second wave preview read East 176 / North 574. All cards and both footer buttons were visible. A touch on the middle card closed the draft. The probe accelerated the wave and cleared the field for this UI test.
+- Simulated a keyboard by shrinking the viewport to 844 × 170 with the address input focused. Tapping the check mark dismissed input and kept the screen open without starting a run.
+- Two local WebGL verifier passes with seed 3, rules 1 and no orders both ended on wave 3, tick 9865, score 3509, hash 40b7c4a57013a801. Opening pace results are in BALANCE_HARD section 6.
+- Run the page startup tests with `node --test Tools/web/launch.test.mjs`. Physical iPhone and iPad Safari performance, keyboard behaviour and background recovery remain unverified.

@@ -40,6 +40,12 @@
     if (opts.mode) input.inputMode = opts.mode;
     if (opts.hint) input.enterKeyHint = opts.hint;
     wrap.appendChild(input);
+    // Landscape keyboards can leave no empty space to tap outside the field.
+    // Dismissing the keyboard must never join a room or spend an attempt.
+    var done = button('✓', 'dismiss-keyboard', function () { input.blur(); });
+    done.setAttribute('aria-label', HX_L.T('CLOSE'));
+    done.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    wrap.appendChild(done);
     return { wrap: wrap, input: input };
   }
   var isField = function (e) { return !!e && (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA'); };
@@ -251,6 +257,7 @@
     var scr = top();
     if (!scr) return;
     e.stopImmediatePropagation();                 // neither the game nor the page's own key handler sees it
+    if (e.isComposing || e.keyCode === 229) return; // Return accepts an IME candidate.
     if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); if (isField(doc.activeElement) && root.classList.contains('kb')) doc.activeElement.blur(); else scr.esc(); return; }
     if (e.key === 'Tab') {
       scr.auto = false;
@@ -291,7 +298,8 @@
     if (Math.abs(w - fullW) > 1) { fullW = w; fullH = h; }
     if (h > fullH) fullH = h;
     var a = doc.activeElement, typing = isField(a) && root.contains(a);
-    var kb = typing && h < fullH - 80;
+    // Rotation with the keyboard already open can give us a shortened first measurement.
+    var kb = typing && (h < Math.max(fullH, window.innerHeight) - 80 || (coarse.matches && h < 240));
     if (vv && (kb || vv.offsetTop > 0 || vv.height < window.innerHeight - 1)) {
       root.style.top = vv.offsetTop + 'px'; root.style.left = vv.offsetLeft + 'px';
       root.style.height = h + 'px'; root.style.width = w + 'px';
@@ -300,7 +308,11 @@
     if (kb) {
       var scr = top(), g = a;
       while (g && g !== root && !(g.classList && g.classList.contains('hx-group'))) g = g.parentNode;
-      if (scr && scr.body && g && g !== root) scr.body.scrollTop += g.getBoundingClientRect().top - scr.body.getBoundingClientRect().top - 2;
+      if (scr && scr.body && g && g !== root) {
+        var body = scr.body.getBoundingClientRect(), field = a.getBoundingClientRect();
+        if (field.top < body.top || field.bottom > body.bottom)
+          scr.body.scrollTop += field.top - body.top - 2;
+      }
     }
   }
   if (vv) { vv.addEventListener('resize', layout); vv.addEventListener('scroll', layout); }

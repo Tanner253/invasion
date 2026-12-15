@@ -120,13 +120,21 @@ namespace Horde
             Fit();
         }
 
+        // Safari can update the notch and home indicator after the last resize event.
+        static Vector4 Insets()
+        {
+            return TestInset + new Vector4(HordeInset(0), HordeInset(1), HordeInset(2), HordeInset(3));
+        }
+
         void Fit()
         {
             float dpr = TestDpr > 0 ? TestDpr : Mathf.Max(0.5f, HordeDpr());
             was = new Vector2Int(Screen.width, Screen.height);
             dprWas = dpr;
             Dpr = dpr;
-            float w = Screen.width / dpr, h = Screen.height / dpr;
+            insetWas = Insets();
+            float w = Mathf.Max(1f, Screen.width / dpr - insetWas.x - insetWas.y);
+            float h = Mathf.Max(1f, Screen.height / dpr - insetWas.z - insetWas.w);
             float wide = Mathf.Clamp(Mathf.Min(h / 780f, w / 1270f) * SizeBy[SizeChoice], 0.8f, 4f);
             if (h / wide < 640f || w / wide < 1080f) wide = Mathf.Clamp(Mathf.Min(h / 660f, w / 1100f), 0.8f, wide);
             // A window driven by a mouse keeps the old rule; a touch screen smaller than a laptop's is a phone, so a
@@ -134,16 +142,16 @@ namespace Horde
             bool coarse = Coarse;
             coarseWas = coarse;
             Compact = h / wide < 600f || w / wide < 1080f || coarse && (h < 640f || w < 1080f);
-            // A phone is laid out at 375 units high (or 800 wide), never less than 1 CSS px a unit on the phones
-            // supported, so text at 11 units is 11 px at least.
-            float s = Compact ? Mathf.Clamp(Mathf.Min(h / 375f, w / 800f), 0.8f, 1.3f) : wide;
+            // Keep normal phone controls at their original size. Only shrink below 1 when
+            // the three cards or the menu would otherwise extend past the safe rectangle.
+            float phone = Mathf.Min(Mathf.Max(1f, Mathf.Min(h / 375f, w / 800f)),
+                Mathf.Min(w / 700f, h / 340f));
+            float s = Compact ? Mathf.Clamp(phone, 0.75f, 1.3f) : wide;
             Scale = s * dpr;
             settings.scale = Scale;
             Size = new Vector2(Screen.width, Screen.height) / Scale;
             // Clear of a notch or a rounded corner.
-            insetWas = TestInset;
-            float l = (HordeInset(0) + TestInset.x) / s, r = (HordeInset(1) + TestInset.y) / s, t = (HordeInset(2) + TestInset.z) / s, b = (HordeInset(3) + TestInset.w) / s;
-            Safe = new Vector4(l, r, t, b);
+            Safe = insetWas / s;
             Classes();
             Resolution();
             if (Changed != null) Changed();
@@ -224,7 +232,7 @@ namespace Horde
             {
                 checkT = 1f;
                 float dpr = TestDpr > 0 ? TestDpr : Mathf.Max(0.5f, HordeDpr());
-                if (was.x != Screen.width || was.y != Screen.height || Mathf.Abs(dpr - dprWas) > 0.01f || TestInset != insetWas || Coarse != coarseWas) Fit();
+                if (was.x != Screen.width || was.y != Screen.height || Mathf.Abs(dpr - dprWas) > 0.01f || Insets() != insetWas || Coarse != coarseWas) Fit();
             }
             // Whichever was used last is what the interface speaks to.
             bool touch = Touch;

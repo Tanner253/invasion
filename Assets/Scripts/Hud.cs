@@ -952,7 +952,11 @@ namespace Horde
             UpdateTech();
             // Shown when it opens, and drawn again when the three on offer change under it (a card taken by its key).
             if (game.Drafting != Ui.Shown(draftRoot) || game.Drafting && game.offers != draftFor) ShowDraft(game.Drafting);
-            if (game.mode == Mode.Coop && Ui.Shown(draftRoot)) Ui.Set(draftSub, game.DraftNote());
+            if (game.mode == Mode.Coop && Ui.Shown(draftRoot))
+            {
+                Ui.Set(draftSub, game.DraftNote());
+                RefreshForecast();
+            }
             if (Ui.Shown(draftRoot)) draftRoot.EnableInClassList("wait", !DraftReady);
             if (game.state != GameState.Playing) return;
 
@@ -1061,9 +1065,9 @@ namespace Horde
                 // The twist coming says more than the bounty, and the two together do not fit the middle: one or the other.
                 string nt = game.nextTwist != Game.Twist.None ? game.NextTwistLabel : L.F("bounty {0}", game.NextBounty);
                 Ui.Set(waveSub, tl > 600 ? "" : L.F("Wave {0} in {1} s", game.wave + 1, Mathf.CeilToInt(tl)) + "  ·  " + nt);
-                waveSub.style.color = Dim;
+                waveSub.style.color = tl <= 5f ? Amber : Dim;
                 waveFill.style.backgroundColor = Amber;
-                waveFill.style.width = Length.Percent(100f * Mathf.Clamp01(tl / (game.wave == 0 ? 45f : 30f)));
+                waveFill.style.width = Length.Percent(100f * Mathf.Clamp01(tl / Mathf.Max(0.01f, game.wave == 0 ? Game.FirstWave : Game.BreakTime)));
             }
             Ui.Show(callBtn, !game.waveActive && game.waveTimer > 1.5f);
             Ui.Set(callBtn.label, Ui.Compact ? L.F("CALL NOW  +{0}", Mathf.RoundToInt(Mathf.Min(game.waveTimer, 60f))) : L.F("CALL WAVE  +{0}", Mathf.RoundToInt(Mathf.Min(game.waveTimer, 60f))));
