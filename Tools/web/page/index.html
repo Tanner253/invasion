@@ -100,7 +100,7 @@ window.hordeReady = function () {
   } else load.style.display = 'none';
   canvas.focus({preventScroll:true});
   away();
-  fullTip();
+  try { fullTip(); } catch (e) {}   // a tip must never stop the game from starting
   // The replay worker (?replay) waits for this hook; the game answers through its window.hordeReplayResult.
   if (/[?&]replay=/.test(location.search)) (function hook() {
     if (!window.game) { setTimeout(hook, 100); return; }
@@ -138,7 +138,7 @@ window.hordeFull = async function () {
 // Home Screen the game opens without the browser's bars (site.webmanifest, apple-mobile-web-app-capable).
 function fullTip() {
   var tip = document.querySelector('#fulltip');
-  if (!tip || /probe|replay|nopause/.test(location.search) || !/iPhone|iPod/.test(navigator.userAgent)) return;
+  if (!tip || typeof navigator === 'undefined' || /probe|replay|nopause/.test(location.search) || !/iPhone|iPod/.test(navigator.userAgent || '')) return;
   if (navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return;
   if (doc.requestFullscreen || doc.webkitRequestFullscreen) return;
   try { if (localStorage.getItem('hx-fulltip')) return; } catch (e) {}
