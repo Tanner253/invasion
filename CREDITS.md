@@ -1,5 +1,7 @@
 # Credits
 
+Made for INVASION with Higgsfield's sound-effect generator (Mirelo text-to-audio) on 2026-12-15, then trimmed and levelled here: the machines' laser bolts (r_laser to r_laser_3), heavy beams (r_beam, r_beam_2), hydraulics and a servo under the crowd (r_hydraulic, r_hydraulic_2, r_servo), metal footsteps (r_step, r_step_2), a round ringing off armour (r_ping) and a machine breaking apart (r_wreck).
+
 Recorded sounds were copied from the Zona project and keep its credits:
 
 - Gunshots: Snake's Authentic Gun Sounds by Snake (free to use), https://f8studios.itch.io/snakes-authentic-gun-sounds, and The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney (CC0).

@@ -57,6 +57,14 @@ namespace Horde
             tDot = Ui.Box(live, "t-dot");
             Ui.Text(live, Tx("LIVE"), "t-live-text name");
             tCode = Ui.Text(live, "", "t-code num");
+            // Under LIVE: the token this game is paired with, a link to its site (a new tab; the click is the gesture
+            // the browser asks for, and the frame that handles it runs well inside it).
+            var pair = Ui.Box(tFx, "t-pair");
+            Ui.Text(pair, "PAIRED WITH", "t-pair-l name").pickingMode = PickingMode.Ignore;
+            Ui.Text(pair, "$SKYNET", "t-pair-v display").pickingMode = PickingMode.Ignore;
+            Ui.Text(pair, ">", "t-pair-go name").pickingMode = PickingMode.Ignore;
+            pair.pickingMode = PickingMode.Position;
+            pair.RegisterCallback<ClickEvent>(e => { e.StopPropagation(); Application.OpenURL(PairUrl); });
             // Along the bottom: the radio and the threat.
             var radio = Ui.Box(tFx, "t-radio");
             Ui.Text(radio, Tx("RADIO"), "t-radio-tag name");
@@ -92,6 +100,8 @@ namespace Horde
             DressEntry();
             BuildFront();
         }
+
+        const string PairUrl = "https://skynetis.live/";
 
         Label Ghost(string cls)
         {

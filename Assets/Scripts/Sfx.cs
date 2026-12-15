@@ -647,6 +647,7 @@ namespace Horde
         // A round landing in a body: a quiet tick, now and then.
         public void Hit(Vector3 pos)
         {
+            if (Ping(pos)) return;
             if (cracks == null) return;
             Out(cracks[Random.Range(0, cracks.Length)], cracks[0], pos, 0.12f, Random.Range(0.85f, 1.15f), 0.07f);
         }

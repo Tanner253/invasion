@@ -9,7 +9,8 @@ namespace Horde
     public partial class Sfx
     {
         AudioClip laser, laserHeavy, uplink;
-        AudioClip[] clanks;
+        AudioClip[] clanks, lasers, beams, pings;
+        float lastPing;
         float lastLaser;
 
         void InitMachines()
@@ -20,17 +21,26 @@ namespace Horde
             var servos = new[] { Bake("servo0", Servo(0.7f, 310f, 620f)), Bake("servo1", Servo(0.9f, 220f, 480f)), Bake("servo2", Servo(0.55f, 420f, 760f)), Bake("servo3", Servo(1.2f, 140f, 300f)) };
             var downs = new[] { Bake("down0", PowerDown(0.8f, 520f)), Bake("down1", PowerDown(1.0f, 380f)), Bake("down2", PowerDown(0.6f, 700f)) };
             var chirps = new[] { Bake("scan0", Scan(0.45f, 1600f)), Bake("scan1", Scan(0.6f, 1150f)) };
-            var steps = LoadSet(new[] { "m_step", "m_step_2", "m_step_3", "m_step_4", "m_step_5", "m_creak" }, null);
+            var steps = LoadSet(new[] { "m_step", "m_step_2", "m_step_3", "m_step_4", "m_step_5", "m_creak", "r_step", "r_step_2" }, null);
+            // Recorded for INVASION (CREDITS.md): bolts, beams, hydraulics, a servo, armour taking a round, a wreck.
+            lasers = LoadSet(new[] { "r_laser", "r_laser_2", "r_laser_3" }, null);
+            beams = LoadSet(new[] { "r_beam", "r_beam_2" }, null);
+            pings = LoadSet(new[] { "r_ping" }, null);
+            var joints = LoadSet(new[] { "r_hydraulic", "r_hydraulic_2", "r_servo" }, null);
+            var wreck = Load("r_wreck", null);
             clanks = LoadSet(new[] { "m_hit", "m_hit_2", "m_hit_3", "m_hit_4", "m_hit_5", "m_hit_6" }, null);
             var crash = Load("m_break", null);
             // Under the crowd: servos and metal feet, never a throat.
-            groans = Join(servos, steps);
+            groans = Join(Join(servos, steps), joints);
             attacks = clanks ?? servos;
             dies = crash != null ? Join(downs, new[] { crash }) : downs;
+            if (wreck != null) dies = Join(dies, new[] { wreck, wreck });
             alerts = chirps;
             death = downs[0];
             Kin(Throats, groans); Kin(Throats, dies); Kin(Throats, attacks);
             Kin(Guns, laser, laserHeavy);
+            Kin(Guns, lasers); Kin(Guns, beams);
+            Kin(Hits, pings);
         }
 
         static AudioClip[] Join(AudioClip[] a, AudioClip[] b)
@@ -49,7 +59,18 @@ namespace Horde
             float now = Time.unscaledTime;
             if (!heavy && now - lastLaser < 0.05f) return;
             if (!heavy) lastLaser = now;
-            Play(heavy ? laserHeavy : laser, pos, heavy ? 0.55f : 0.32f, Random.Range(0.9f, 1.12f));
+            AudioClip c = heavy ? (beams != null ? beams[Random.Range(0, beams.Length)] : laserHeavy)
+                                : (lasers != null ? lasers[Random.Range(0, lasers.Length)] : laser);
+            Play(c, pos, heavy ? 0.55f : 0.3f, Random.Range(0.9f, 1.12f));
+        }
+
+        // A round striking a machine: now and then a ring of steel over the tick.
+        bool Ping(Vector3 pos)
+        {
+            if (pings == null || Time.unscaledTime - lastPing < 0.18f) return false;
+            lastPing = Time.unscaledTime;
+            Play(pings[Random.Range(0, pings.Length)], pos, 0.16f, Random.Range(0.8f, 1.25f));
+            return true;
         }
 
         // The Uplink's overclock broadcast (was the screamer's scream).

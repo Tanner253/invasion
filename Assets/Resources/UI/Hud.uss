@@ -1004,3 +1004,14 @@ Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 
 .compact .wave { font-size: 10px; letter-spacing: 1px; }
 .t-kicker, .t-live-text, .t-code, .t-radio-text, .t-threat-l, .t-count { -unity-font-definition: url("/Assets/Fonts/ShareTechMono-Regular.ttf"); }
 .t-kicker { letter-spacing: 5px; margin-bottom: 0; }
+
+/* INVASION: the paired token's link, under LIVE (Hud.Title); on a phone, in the bottom right where the threat was. */
+.t-pair { position: absolute; right: 68px; top: 58px; flex-direction: row; align-items: center; padding: 5px 10px 5px 12px; border-width: 1px; border-color: rgba(230, 0, 22, 0.55); background-color: rgba(3, 2, 2, 0.72); }
+.t-pair:hover { border-color: rgb(255, 77, 70); background-color: rgba(60, 6, 8, 0.85); }
+.t-pair-l { font-size: 12px; letter-spacing: 3px; color: rgba(238, 229, 229, 0.72); margin-right: 9px; -unity-font-definition: url("/Assets/Fonts/ShareTechMono-Regular.ttf"); }
+.t-pair-v { font-size: 17px; letter-spacing: 2px; color: rgb(255, 77, 70); -unity-font-definition: url("/Assets/Fonts/Orbitron-Black.ttf"); text-shadow: 0 0 6px rgba(230, 0, 22, 0.8); }
+.t-pair-go { font-size: 15px; color: rgb(255, 77, 70); margin-left: 8px; -unity-font-definition: url("/Assets/Fonts/ShareTechMono-Regular.ttf"); }
+.compact .t-pair { top: auto; bottom: 8px; right: 24px; padding: 3px 7px 3px 8px; }
+.compact .t-pair-l { font-size: 9px; letter-spacing: 2px; margin-right: 6px; }
+.compact .t-pair-v { font-size: 12px; }
+.compact .t-pair-go { font-size: 11px; margin-left: 5px; }
