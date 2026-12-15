@@ -1358,5 +1358,7 @@
  "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Lazerler: duvar, arkasındaki askerlere atılan atışların çoğunu üstlenir; çatılar isabetleri yarıdan fazla azaltır; bina içindeki askerler vurulamaz.",
  "show the attack": "saldırıyı göster",
  "Tap the wave": "Dalgaya dokun",
- "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Dalga sırasında karakola en yakın makineyi, dalgalar arasında sıradaki saldırıyı gösterir. Haritadaki pembe noktalar lazer ateşler. Seçili birlikler turkuazdır."
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Dalga sırasında karakola en yakın makineyi, dalgalar arasında sıradaki saldırıyı gösterir. Haritadaki pembe noktalar lazer ateşler. Seçili birlikler turkuazdır.",
+ "Regroup": "Yeniden Toplan",
+ "After heavy losses: recruits cost 15% less. Troops move 10% faster.": "Ağır kayıplardan sonra: acemiler %15 daha ucuz. Birlikler %10 daha hızlı."
 }

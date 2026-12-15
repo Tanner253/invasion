@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="INVASION">
 <meta name="theme-color" content="#030202">
 <title>INVASION</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -28,6 +30,10 @@ html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-beh
 @media(prefers-reduced-motion:no-preference){#turn i{animation:rotate-hint 2.8s ease-in-out infinite}@keyframes rotate-hint{0%,15%{transform:rotate(-90deg)}50%,90%{transform:rotate(0)}100%{opacity:0}}}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+/* iPhone pages cannot ask for full screen; a game added to the Home Screen opens without the browser bars. */
+#fulltip{position:fixed;z-index:4;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));width:max-content;max-width:min(560px,82vw);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;background:rgba(3,2,2,.94);border:1px solid #E60016;border-radius:2px;color:#EEE5E5;font:400 15px/1.35 "Inv Mono","Horde Text",Arial,sans-serif;box-shadow:0 0 18px rgba(230,0,22,.35),0 6px 24px #000a;cursor:pointer}
+#fulltip[hidden]{display:none}
+#fulltip b{flex:0 0 auto;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;color:#FF4A4A;font:bold 20px Arial}
 </style>
 <link rel="stylesheet" href="overlay.css">
 <link rel="stylesheet" href="launch.css">
@@ -49,6 +55,7 @@ html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-beh
 </div>
 <div id="turn"><i></i><span data-t="Turn your phone on its side to play.">Turn your phone on its side to play.</span></div>
 <div id="safe"></div>
+<div id="fulltip" role="note" hidden><span data-t="Full screen on iPhone: open in Safari, tap Share, then Add to Home Screen.">Full screen on iPhone: open in Safari, tap Share, then Add to Home Screen.</span><b aria-hidden="true">✕</b></div>
 <script src="lang-data.js"></script>
 <script src="lang.js"></script>
 <script src="config.js"></script>
@@ -93,6 +100,7 @@ window.hordeReady = function () {
   } else load.style.display = 'none';
   canvas.focus({preventScroll:true});
   away();
+  fullTip();
   // The replay worker (?replay) waits for this hook; the game answers through its window.hordeReplayResult.
   if (/[?&]replay=/.test(location.search)) (function hook() {
     if (!window.game) { setTimeout(hook, 100); return; }
@@ -126,6 +134,23 @@ window.hordeFull = async function () {
       await screen.orientation.lock('landscape');
   } catch (e) { /* Fullscreen and rotation lock are optional on mobile browsers. */ }
 };
+// iPhone (not iPad) has no full screen for pages. Until the player closes it, say once a visit how to get it: from the
+// Home Screen the game opens without the browser's bars (site.webmanifest, apple-mobile-web-app-capable).
+function fullTip() {
+  var tip = document.querySelector('#fulltip');
+  if (!tip || /probe|replay|nopause/.test(location.search) || !/iPhone|iPod/.test(navigator.userAgent)) return;
+  if (navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) return;
+  if (doc.requestFullscreen || doc.webkitRequestFullscreen) return;
+  try { if (localStorage.getItem('hx-fulltip')) return; } catch (e) {}
+  tip.hidden = false;
+  var timer = setTimeout(function () { tip.hidden = true; }, 15000);
+  tip.addEventListener('click', function () {
+    clearTimeout(timer);
+    tip.hidden = true;
+    try { localStorage.setItem('hx-fulltip', '1'); } catch (e) {}
+    canvas.focus({preventScroll:true});
+  });
+}
 // Release the temporary WebGL context before the game allocates its own on memory-limited devices.
 function webGLAvailable() {
   var gl = document.createElement('canvas').getContext('webgl2');

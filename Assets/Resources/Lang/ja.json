@@ -1358,5 +1358,7 @@
  "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "レーザー：壁は背後の兵士を狙った射撃の大半を受け止め、屋上は命中を半分以下にし、建物内の兵士は撃たれない。",
  "show the attack": "攻撃位置を表示",
  "Tap the wave": "ウェーブをタップ",
- "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "ウェーブ中は指令所に最も近いマシンに、準備中は次の攻撃地点に移動します。マップのピンクの点はレーザーを撃つマシン、水色の点は選択中の部隊です。"
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "ウェーブ中は指令所に最も近いマシンに、準備中は次の攻撃地点に移動します。マップのピンクの点はレーザーを撃つマシン、水色の点は選択中の部隊です。",
+ "Regroup": "立て直し",
+ "After heavy losses: recruits cost 15% less. Troops move 10% faster.": "大損害の後：新兵の費用-15%。部隊の移動速度+10%。"
 }

@@ -1400,5 +1400,7 @@
  "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Лазеры: стена принимает большинство выстрелов по бойцам за ней, крыши сокращают попадания больше чем вдвое, а в бойцов внутри здания стрелять нельзя.",
  "show the attack": "показать атаку",
  "Tap the wave": "Нажмите на волну",
- "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Во время волны камера покажет ближайшую к посту машину, между волнами — место следующей атаки. Розовые точки на карте стреляют лазерами. Голубым отмечены выбранные бойцы."
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Во время волны камера покажет ближайшую к посту машину, между волнами — место следующей атаки. Розовые точки на карте стреляют лазерами. Голубым отмечены выбранные бойцы.",
+ "Regroup": "Перегруппировка",
+ "After heavy losses: recruits cost 15% less. Troops move 10% faster.": "После тяжёлых потерь: новобранцы дешевле на 15%. Войска быстрее на 10%."
 }

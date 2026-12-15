@@ -1379,5 +1379,7 @@
  "Lasers: a wall takes most bolts aimed at men behind it, roofs cut the hits by more than half, and men inside a building cannot be shot.": "Láseres: un muro recibe la mayoría de los disparos dirigidos a los hombres tras él, las azoteas reducen los impactos a menos de la mitad y a los hombres dentro de un edificio no se les puede disparar.",
  "show the attack": "ver el ataque",
  "Tap the wave": "Toca la oleada",
- "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Durante una oleada, ve a la máquina más cercana al puesto. Entre oleadas, ve al próximo ataque. Los puntos rosas disparan láseres. El color cian indica las tropas seleccionadas."
+ "Jump to the machine closest to the post during a wave, or the next attack between waves. Pink dots on the map fire lasers. Cyan marks selected troops.": "Durante una oleada, ve a la máquina más cercana al puesto. Entre oleadas, ve al próximo ataque. Los puntos rosas disparan láseres. El color cian indica las tropas seleccionadas.",
+ "Regroup": "Reagrupar",
+ "After heavy losses: recruits cost 15% less. Troops move 10% faster.": "Tras grandes pérdidas: los reclutas cuestan un 15 % menos. Las tropas van un 10 % más rápido."
 }
