@@ -593,21 +593,22 @@ namespace Horde
             Out(clip, key, pos, vol, pitch, minGap);
         }
 
-        void Out(AudioClip clip, AudioClip key, Vector3 pos, float vol, float pitch, float minGap)
+        bool Out(AudioClip clip, AudioClip key, Vector3 pos, float vol, float pitch, float minGap)
         {
-            if (clip == null) return;
+            if (clip == null) return false;
             float now = Time.unscaledTime;
-            if (minGap > 0 && lastPlayed.TryGetValue(key, out float last) && now - last < minGap) return;
+            if (minGap > 0 && lastPlayed.TryGetValue(key, out float last) && now - last < minGap) return false;
             float reach = 60f + game.rig.distance * 1.1f;
             float d = Vector3.Distance(pos, game.rig.transform.position);
             float att = Mathf.Clamp01(1f - d / reach);
             att *= att * Mathf.Lerp(1f, 0.6f, game.rig.Zoom01);
-            if (att < 0.02f) return;
+            if (att < 0.02f) return false;
             lastPlayed[key] = now;
             var s = Free(worldPool, clip, pitch, KinOf(clip));
             s.volume = vol * att * World;
             s.panStereo = Pan(pos);
             s.Play();
+            return true;
         }
 
         // Left or right as the camera sees it, never fully to one side (-0.7 to 0.7).
@@ -644,12 +645,18 @@ namespace Horde
             return clip;
         }
 
-        // A round landing in a body: a quiet tick, now and then.
+        int lastCrack = -1;
+
+        // Skip the last audible take without rerolling or counting throttled hits.
         public void Hit(Vector3 pos)
         {
             if (Ping(pos)) return;
             if (cracks == null) return;
-            Out(cracks[Random.Range(0, cracks.Length)], cracks[0], pos, 0.12f, Random.Range(0.85f, 1.15f), 0.07f);
+            int take = Random.Range(0, cracks.Length);
+            float pitch = Random.Range(0.85f, 1.15f);
+            if (take == lastCrack) take = (take + 1) % cracks.Length;
+            float volume = 0.12f + (1f - pitch) * 0.1f;
+            if (Out(cracks[take], cracks[0], pos, volume, pitch, 0.07f)) lastCrack = take;
         }
 
         // A blast: the rumble, the low crack of the charge, stone and tin thrown about under it.

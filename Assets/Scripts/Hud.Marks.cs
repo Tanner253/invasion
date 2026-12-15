@@ -12,6 +12,8 @@ namespace Horde
         class Mark { public Btn el; public Label text, tag; public VisualElement bar, icon; public Building house; }
         class Pin { public Btn el; public Glyph arrow; public Label text; public Action act; public Vector2 at; }
         int pinsUp;
+        Building orderedHouse;
+        float orderTime;
 
         readonly List<Mark> marks = new List<Mark>();
         readonly List<Pin> pins = new List<Pin>();
@@ -38,7 +40,7 @@ namespace Horde
                 p.arrow = new Glyph("arrow", 20);
                 p.arrow.AddToClassList("edge-arrow");
                 p.el.Add(p.arrow);
-                p.text = Ui.Text(p.el, "", "edge-text name sh");
+                p.text = Ui.Text(Ui.Box(p.el, "edge-caption"), "", "edge-text name");
                 Ui.Show(p.el, false);
                 pins.Add(p);
             }
@@ -53,7 +55,14 @@ namespace Horde
             if (m.house.Charged) { ctrl.Pick(m.house); return; }
             var send = new List<Unit>();
             foreach (var u in ctrl.selected) if (u != null && u.Infantry && u.house != m.house && !u.Sheltered) send.Add(u);
-            if (send.Count > 0 && m.house.garrison.Count < Building.MaxGarrison) game.SendIn(m.house, send);
+            if (send.Count > 0 && m.house.garrison.Count < Building.MaxGarrison)
+            {
+                if (game.SendIn(m.house, send))
+                {
+                    orderedHouse = m.house;
+                    orderTime = Time.unscaledTime;
+                }
+            }
             else if (m.house.garrison.Count > 0) ctrl.SelectOnly(new List<Unit>(m.house.garrison));
             else ctrl.Pick(m.house);
         }
@@ -77,6 +86,8 @@ namespace Horde
         {
             if (game.Held) { markLayer.visible = false; return; }
             markLayer.visible = true;
+            float orderAge = Time.unscaledTime - orderTime;
+            if (orderAge >= 0.45f) orderedHouse = null;
             bool foot = false;
             Vector3 at = Vector3.zero;
             int c = 0, n = 0;
@@ -88,7 +99,7 @@ namespace Horde
                 if (b.destroyed) continue;
                 // Occupied buildings always say so; empty ones only near the troops you could send.
                 bool flare = game.rescue != null && game.rescue.house == b || b.Charged;
-                if (b.garrison.Count > 0 || flare || (foot && ctrl.mode == OrderMode.None && game.rig.distance < 150f && (b.center - at).magnitude < 34f + b.Radius)) near.Add(b);
+                if (b == orderedHouse || b.garrison.Count > 0 || flare || (foot && ctrl.mode == OrderMode.None && game.rig.distance < 150f && (b.center - at).magnitude < 34f + b.Radius)) near.Add(b);
             }
             near.Sort((x, y) => (y.Charged || y.garrison.Count > 0).CompareTo(x.Charged || x.garrison.Count > 0) * 1000 + (x.center - at).sqrMagnitude.CompareTo((y.center - at).sqrMagnitude));
             int free = 0;
@@ -96,7 +107,6 @@ namespace Horde
             {
                 if (n >= marks.Count) break;
                 bool held = b.garrison.Count > 0;
-                if (!held && !b.Charged && ++free > 5) continue;
                 var m = marks[n];
                 // A building with charges on it has its countdown low on the wall, where it is in view.
                 Vector3 sp = game.cam.WorldToScreenPoint(b.center + Vector3.up * (b.Charged ? 4f : b.height + 2.5f));
@@ -104,6 +114,7 @@ namespace Horde
                 Vector2 p = Local(sp);
                 var f0 = Field();
                 if (p.x < f0.xMin || p.x > f0.xMax || p.y < f0.yMin || p.y > f0.yMax + (Ui.Compact ? 0 : 60) || Blocked(p)) continue;
+                if (!held && !b.Charged && b != orderedHouse && ++free > 5) continue;
                 n++;
                 m.house = b;
                 Ui.Show(m.el, true);
@@ -119,6 +130,11 @@ namespace Horde
                 // Charges set: the countdown, and a red bar running out.
                 if (b.Charged) { tag = L.T("CHARGES SET"); f = b.fuse / Game.ChargeFuse; Ui.Set(m.text, L.F("{0} s", Mathf.CeilToInt(b.fuse))); m.text.style.color = Red; }
                 Ui.Show(m.icon, !b.Charged);
+                // Keep the acknowledgement on the building as visible marks are recycled.
+                bool acknowledged = b == orderedHouse && !b.Charged;
+                if (acknowledged) m.text.style.color = Green;
+                float pulse = acknowledged && !Ui.Calm ? Mathf.Clamp01(1f - orderAge / 0.28f) : 0f;
+                m.icon.style.scale = new Scale(Vector3.one * (1f + 0.35f * pulse * pulse));
                 Ui.Set(m.tag, tag);
                 m.tag.style.color = held && f < 0.98f || sos || b.Charged ? Red : held ? Green : Amber;
                 m.bar.style.width = held || b.Charged ? 82f * f : 0f;
@@ -252,9 +268,9 @@ namespace Horde
             pin.arrow.style.rotate = new Rotate(turn);
             pin.arrow.Ink(ink);
             Ui.Set(pin.text, text);
-            pin.text.style.color = ink;
+            pin.text.style.color = Color.Lerp(ink, Color.white, 0.28f);
             float beat = kind == 2 || kind == 0 && !game.waveActive ? 0.72f + 0.28f * Mathf.Sin(Time.unscaledTime * (kind == 2 ? 9f : 3.5f)) : 1f;
-            pin.el.style.opacity = beat;
+            pin.arrow.style.opacity = Ui.Calm ? 1f : beat;
             pin.act = () =>
             {
                 game.sfx.Ui(game.sfx.click, 0.5f);

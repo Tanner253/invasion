@@ -313,7 +313,9 @@ namespace Horde
         void Hit(Vector3 p, Vector3 dir, float k)
         {
             var grey = new Vector3(0.2f, 0.2f, 0.21f);
-            Puff(p + dir * 0.15f, dir * R(0.8f, 1.6f) + Vector3.up * R(0.3f, 0.9f), 0.06f * k, R(0.25f, 0.4f) * k, R(0.3f, 0.45f), grey, grey * 0.8f, 0.5f, 4f, 0.2f);
+            // Give the puff a stronger silhouette on its first visible frame (SWARMED a74415a).
+            float start = Ui.Calm ? 0.08f : 0.14f;
+            Puff(p + dir * 0.15f, dir * R(1.0f, 2.0f) + Vector3.up * R(0.3f, 0.9f), start * k, R(0.25f, 0.4f) * k, R(0.3f, 0.45f), grey, grey * 0.8f, 0.5f, 4f, 0.2f);
             for (int i = 0; i < 3; i++)
             {
                 var c = New(p, R(0.08f, 0.2f), Tile(Streak));
@@ -327,7 +329,8 @@ namespace Horde
         void Miss(Vector3 p, Vector3 dir, float k)
         {
             Vector3 back = new Vector3(-dir.x, 0, -dir.z) * R(0.6f, 1.6f);
-            Puff(p, back + Vector3.up * R(1.2f, 2.6f), 0.06f * k, R(0.35f, 0.55f) * k, R(0.45f, 0.75f), Rgb(Palette.Dust, 0.7f), Rgb(Palette.Dust, 0.9f), 0.6f, 3f, 0.3f);
+            float start = Ui.Calm ? 0.06f : 0.12f;
+            Puff(p, back + Vector3.up * R(1.2f, 2.6f), start * k, R(0.35f, 0.55f) * k, R(0.45f, 0.75f), Rgb(Palette.Dust, Ui.Calm ? 0.7f : 1.15f), Rgb(Palette.Dust, 0.9f), 0.6f, 3f, 0.3f);
             if (Random.value > 0.3f) return;
             var c = New(p, R(0.1f, 0.2f), Tile(Streak));
             c.kind = 3; c.lies = 1; c.v = back * 4f + Vector3.up * R(3f, 6f); c.along = 0.02f; c.fall = 9.8f; c.r0 = 0.035f * k; c.r1 = 0.015f * k; c.glow = 1;

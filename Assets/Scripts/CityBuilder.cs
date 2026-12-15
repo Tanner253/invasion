@@ -173,13 +173,14 @@ namespace Horde
                 Color wt = fit ? Fit(wall, wallTarget) : wallTint;
                 if (look != null) wt = new Color(wt.r * look.tint.r, wt.g * look.tint.g, wt.b * look.tint.b);
                 m[FacadeBuilder.Wall] = Surf(wall, Quant(wt * shade), wallTile);
-                m[FacadeBuilder.Trim] = EnvLibrary.Surface(trim, trimTint * shade, 2.5f);
-                m[FacadeBuilder.Glass] = Mats.Lit(new Color(0.035f, 0.042f, 0.05f), 0.86f);
+                // Suggest warm light on exposed trim and cool sky fill at street level.
+                m[FacadeBuilder.Trim] = EnvLibrary.Surface(trim, trimTint * shade * new Color(1.05f, 1.025f, 0.99f), 2.5f);
+                m[FacadeBuilder.Glass] = Mats.Lit(new Color(0.05f, 0.075f, 0.10f), 0.86f);
                 m[FacadeBuilder.Frame] = Mats.Lit(frame, 0.3f);
                 m[FacadeBuilder.Roof] = look != null
                     ? Surf(roofSurface, Fit(roofSurface, roofColour), 5f)
                     : EnvLibrary.Surface("hangar_concrete_floor", new Color(1.5f, 1.5f, 1.52f) * (0.4f + shade * 0.6f), 5f);
-                m[FacadeBuilder.Base] = EnvLibrary.Surface(ground, groundTint * shade, 3f);
+                m[FacadeBuilder.Base] = EnvLibrary.Surface(ground, groundTint * shade * new Color(0.86f, 0.9f, 0.96f), 3f);
                 m[FacadeBuilder.Board] = EnvLibrary.Surface("weathered_planks", new Color(0.8f, 0.74f, 0.66f), 1.6f);
                 // Striped canvas, faded: the colour and a dirty cream in quarter-metre bands across the bay.
                 int ci = rnd.Next(cloth.Length);
@@ -588,7 +589,7 @@ namespace Horde
             // Tints set the value structure: dark road, pale pavement, olive grass, worn back lots.
             Material[] mats =
             {
-                EnvLibrary.Surface("asphalt_02", new Color(0.50f, 0.50f, 0.51f), 1f),
+                EnvLibrary.Surface("asphalt_02", new Color(0.47f, 0.49f, 0.53f), 1f),
                 EnvLibrary.Surface("concrete_tiles_02", new Color(1.0f, 1.0f, 1.0f), 1f),
                 EnvLibrary.Surface("grass_ground", new Color(0.60f, 0.64f, 0.56f), 1f),
                 EnvLibrary.Surface("concrete_floor_worn_001", new Color(0.66f, 0.64f, 0.62f), 1f)
@@ -668,7 +669,7 @@ namespace Horde
             apron.AddComponent<MeshFilter>().sharedMesh = MeshGen.GroundQuad(1400f);
             var apronR = apron.AddComponent<MeshRenderer>();
             // Past the ring of city beyond the edge (CityDress.Skyline) the ground goes the colour of the haze.
-            apronR.sharedMaterial = Mats.Lit(Color.Lerp(Palette.Grass * 0.8f, RenderSettings.fogColor * 0.9f, 0.55f), 0f);
+            apronR.sharedMaterial = Mats.Lit(Color.Lerp(Palette.Grass * 0.8f, RenderSettings.fogColor * 0.9f, 0.75f), 0f);
             apronR.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 

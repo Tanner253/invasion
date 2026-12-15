@@ -158,7 +158,8 @@ Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 
 .narrow.wide .income { margin-right: 2px; }
 .edge-mark { --fill: rgba(0, 0, 0,0); --edge: rgba(0, 0, 0,0); --line: 0; position: absolute; left: 0; top: 0; width: 56px; height: 42px; margin-left: -28px; margin-top: -21px; align-items: center; justify-content: center; }
 .edge-arrow { position: absolute; left: 18px; top: 8px; width: 20px; height: 20px; }
-.edge-text { font-size: 12px; -unity-text-align: middle-center; white-space: nowrap; position: absolute; left: -70px; right: -70px; top: 27px; }
+.edge-caption { position: absolute; left: -70px; right: -70px; top: 26px; align-items: center; }
+.edge-text { font-size: 12px; -unity-text-align: middle-center; white-space: nowrap; background-color: rgba(13,14,15,0.88); padding: 1px 5px; border-radius: 2px; }
 
 /* ---- along the bottom ---- */
 .bottom { position: absolute; left: 14px; right: 14px; bottom: 14px; flex-direction: row; align-items: flex-end; }

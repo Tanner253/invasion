@@ -38,7 +38,7 @@ namespace Horde
         float savedYaw;
         float CloseUp => street ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(13f, 3f, distance)) : 0f;
         bool dragging;
-        Vector3 dragAnchor;
+        Vector2 lastDrag;
 
         public float Zoom01 { get { return Mathf.InverseLerp(minDistance, maxDistance, distance); } }
         // The way the view faces at the start of a run, which the compass calls north.
@@ -68,6 +68,7 @@ namespace Horde
         public void Push(Vector2 dir, float dt)
         {
             if (!inputEnabled) return;
+            glide = 1f;
             Vector3 d = Quaternion.Euler(0, yaw, 0) * new Vector3(dir.x, 0, dir.y);
             transform.position += d * (distance * 0.9f + 14f) * dt;
         }
@@ -92,7 +93,7 @@ namespace Horde
             vcam.Lens = lens;
             follow = go.AddComponent<CinemachineFollow>();
             follow.TrackerSettings.BindingMode = Unity.Cinemachine.TargetTracking.BindingMode.WorldSpace;
-            follow.TrackerSettings.PositionDamping = new Vector3(0.12f, 0.12f, 0.12f);
+            follow.TrackerSettings.PositionDamping = Vector3.one * 0.07f;
             follow.FollowOffset = Offset();
             go.AddComponent<CinemachineImpulseListener>();
 
@@ -172,6 +173,7 @@ namespace Horde
         {
             if (!inputEnabled || !game.GroundPoint(from, out Vector3 a) || !game.GroundPoint(to, out Vector3 b) || !Near(a) || !Near(b)) return;
             Vector3 d = Vector3.ClampMagnitude(a - b, distance * PanStep);
+            if (d != Vector3.zero) glide = 1f;
             transform.position += new Vector3(d.x, 0, d.z);
         }
 
@@ -206,6 +208,7 @@ namespace Horde
         {
             if (game == null) return;
             float dt = Time.unscaledDeltaTime;
+            if (drifting || !inputEnabled || Game.Covered || Ui.Touch) dragging = false;
             if (drifting) TitleShot(dt);
             else if (inputEnabled && !Game.Covered)
             {
@@ -226,7 +229,7 @@ namespace Horde
                 {
                     Vector2 mp = m.position.ReadValue();
                     bool inside = mp.x >= 0 && mp.y >= 0 && mp.x <= Screen.width && mp.y <= Screen.height;
-                    if (Screen.fullScreen && inside)
+                    if (Screen.fullScreen && inside && !m.middleButton.isPressed)
                     {
                         if (mp.x < 6) move.x -= 1;
                         if (mp.x > Screen.width - 6) move.x += 1;
@@ -241,24 +244,19 @@ namespace Horde
                         targetDistance = Mathf.Clamp(targetDistance * (scroll > 0 ? 0.86f : 1.16f), minDistance, street ? 80f : maxDistance);
                     }
 
-                    // Middle mouse: grab the ground and drag it.
-                    if (m.middleButton.wasPressedThisFrame && game.GroundPoint(mp, out dragAnchor) && Near(dragAnchor)) dragging = true;
-                    if (!m.middleButton.isPressed) dragging = false;
-                    if (dragging && game.GroundPoint(mp, out Vector3 now) && Near(now))
-                        transform.position += Vector3.ClampMagnitude(dragAnchor - now, distance * PanStep);
-                }
-                if (move != Vector2.zero)
-                {
-                    Quaternion q = Quaternion.Euler(0, yaw, 0);
-                    Vector3 dir = q * new Vector3(move.x, 0, move.y).normalized;
-                    transform.position += dir * (distance * 0.9f + 14f) * dt;
+                    // Measure both points in the same frame so follow damping can't feed back into the drag.
+                    if (!inside || !m.middleButton.isPressed) dragging = false;
+                    else if (m.middleButton.wasPressedThisFrame) dragging = !game.hud.PointerOverUi();
+                    else if (dragging && mp != lastDrag) PanBy(lastDrag, mp);
+                    lastDrag = mp;
                 }
                 if (dragging || move != Vector2.zero)
                 {
                     glide = 1f;
                     wheelOffset = Vector3.zero;
                 }
-                float next = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-9f * dt));
+                if (move != Vector2.zero) Push(move.normalized, dt);
+                float next = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-13f * dt));
                 transform.position += wheelOffset * (distance - next);
                 Vector3 p = transform.position;
                 float lim = MapGrid.Half - 6f;
@@ -275,7 +273,7 @@ namespace Horde
                 yaw = Mathf.MoveTowardsAngle(yaw, yawTo, Mathf.Max(60f, Mathf.Abs(Mathf.DeltaAngle(yaw, yawTo)) * 6f) * dt);
                 if (Mathf.Abs(Mathf.DeltaAngle(yaw, yawTo)) < 0.05f) { yaw = yawTo; yawTo = float.NaN; }
             }
-            distance = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-9f * dt));
+            distance = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-13f * dt));
             pitch = Mathf.Lerp(pitch, pitchTarget - CloseUp*12f, 1f - Mathf.Exp(-6f * dt));
             fov = Mathf.Lerp(fov, street ? 46f - CloseUp*11f : 30f, 1f - Mathf.Exp(-6f * dt));
             vcamT.rotation = Quaternion.Euler(pitch, yaw, 0);
