@@ -648,7 +648,7 @@ namespace Horde
                 f.style.left = 0; f.style.right = 0; f.style.height = 22;
                 if (end) { f.style.bottom = 0; f.style.rotate = new Rotate(180); } else f.style.top = 0;
                 // A dark shade on a dark page hardly shows, so a column also gets an amber chevron pointing the way.
-                var g = new Glyph("more", 0) { ink = new Color(0.94f, 0.67f, 0.26f) };
+                var g = new Glyph("more", 0) { ink = new Color(0.94f, 0.14f, 0.19f) };
                 g.style.position = Position.Absolute;
                 g.style.width = 18; g.style.height = 18;
                 g.style.left = Length.Percent(50); g.style.marginLeft = -9; g.style.top = 2;

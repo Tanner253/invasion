@@ -1,6 +1,6 @@
 /* One sheet for the whole interface. Units are the ones Ui.cs scales: never pixels of the screen. */
 
-.root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: rgb(222, 214, 194); font-size: 14px; -unity-font-definition: url("/Assets/Fonts/Roboto-Bold.ttf"); }
+.root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: rgb(238, 229, 229); font-size: 14px; -unity-font-definition: url("/Assets/Fonts/Roboto-Bold.ttf"); }
 .unity-label { margin: 0; padding: 0; white-space: normal; }
 .num, .name, .display { white-space: nowrap; }
 
@@ -10,27 +10,27 @@
 .grow { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
 .display { -unity-font-definition: url("/Assets/Fonts/Anton.ttf"); }
 .num, .btn-text, .name { -unity-font-definition: url("/Assets/Fonts/Oswald-Bold.ttf"); }
-.dim { color: rgb(168, 163, 146); }
-.amber { color: rgb(240, 172, 66); }
-.red { color: rgb(232, 88, 66); }
+.dim { color: rgb(140, 124, 122); }
+.amber { color: rgb(240, 36, 48); }
+.red { color: rgb(255, 77, 70); }
 .green { color: rgb(146, 190, 106); }
 .sh { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
-.icon { -unity-background-scale-mode: scale-to-fit; background-size: contain; background-repeat: no-repeat; background-position: center; -unity-background-image-tint-color: rgb(222, 214, 194); flex-shrink: 0; }
-.icon.amber { -unity-background-image-tint-color: rgb(240, 172, 66); }
-.icon.dim { -unity-background-image-tint-color: rgb(168, 163, 146); }
+.icon { -unity-background-scale-mode: scale-to-fit; background-size: contain; background-repeat: no-repeat; background-position: center; -unity-background-image-tint-color: rgb(238, 229, 229); flex-shrink: 0; }
+.icon.amber { -unity-background-image-tint-color: rgb(240, 36, 48); }
+.icon.dim { -unity-background-image-tint-color: rgb(140, 124, 122); }
 
-Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut: 11; --line: 1.2; }
-.btn { --fill: rgba(22, 23, 20, 0.90); --edge: rgba(222, 214, 194, 0.26); --cut: 9; min-height: 34px; padding: 0 14px; justify-content: center; align-items: center; flex-direction: row; flex-shrink: 0; }
-.btn:hover { --fill: rgba(58, 45, 22, 0.94); --edge: rgba(240, 172, 66, 0.9); }
-.touch .btn:hover { --fill: rgba(22, 23, 20, 0.90); --edge: rgba(222, 214, 194, 0.26); }
-.btn.down, .touch .btn.down { --fill: rgba(112, 76, 22, 0.95); --edge: rgb(240, 172, 66); }
-.btn.on, .touch .btn.on { --fill: rgba(84, 60, 22, 0.95); --edge: rgb(240, 172, 66); }
+Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 11; --line: 1.2; }
+.btn { --fill: rgba(21, 10, 9, 0.90); --edge: rgba(238, 229, 229, 0.26); --cut: 9; min-height: 34px; padding: 0 14px; justify-content: center; align-items: center; flex-direction: row; flex-shrink: 0; }
+.btn:hover { --fill: rgba(60, 10, 12, 0.94); --edge: rgba(240, 36, 48, 0.9); }
+.touch .btn:hover { --fill: rgba(21, 10, 9, 0.90); --edge: rgba(238, 229, 229, 0.26); }
+.btn.down, .touch .btn.down { --fill: rgba(110, 12, 18, 0.95); --edge: rgb(240, 36, 48); }
+.btn.on, .touch .btn.on { --fill: rgba(90, 10, 14, 0.95); --edge: rgb(240, 36, 48); }
 .btn.off { opacity: 0.45; }
-.btn-text { font-size: 16px; color: rgb(222, 214, 194); -unity-text-align: middle-center; white-space: nowrap; }
-.btn.go { --fill: rgba(196, 128, 28, 0.96); --edge: rgb(250, 196, 96); }
-.btn.go:hover, .touch .btn.go:hover { --fill: rgb(228, 152, 40); --edge: rgb(255, 220, 140); }
-.btn.go .btn-text { color: rgb(18, 14, 6); }
-.btn.bad { --fill: rgba(120, 34, 22, 0.94); --edge: rgba(232, 88, 66, 0.9); }
+.btn-text { font-size: 16px; color: rgb(238, 229, 229); -unity-text-align: middle-center; white-space: nowrap; }
+.btn.go { --fill: rgba(170, 0, 16, 0.96); --edge: rgb(255, 77, 70); }
+.btn.go:hover, .touch .btn.go:hover { --fill: rgb(220, 20, 36); --edge: rgb(255, 120, 110); }
+.btn.go .btn-text { color: rgb(18, 4, 4); }
+.btn.bad { --fill: rgba(120, 34, 22, 0.94); --edge: rgba(255, 77, 70, 0.9); }
 .slide { overflow: hidden; }
 .slide-inner { flex-shrink: 0; }
 
@@ -53,7 +53,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .force { font-size: 24px; white-space: nowrap; height: 32px; -unity-text-align: middle-left; }
 .wave { font-size: 28px; letter-spacing: 6px; height: 36px; -unity-text-align: middle-center; }
 .wave-bar { width: 340px; height: 5px; background-color: rgba(0, 0, 0, 0.6); margin: 2px 0 4px 0; }
-.wave-fill { height: 5px; width: 100%; background-color: rgb(232, 88, 66); }
+.wave-fill { height: 5px; width: 100%; background-color: rgb(255, 77, 70); }
 .wave-sub { font-size: 16px; height: 20px; -unity-text-align: middle-center; white-space: nowrap; }
 .call { margin-top: 7px; min-height: 32px; padding: 0 22px; }
 .call .btn-text { font-size: 17px; }
@@ -70,7 +70,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .score-n { font-size: 22px; white-space: nowrap; }
 .score-x { font-size: 16px; margin-left: 6px; min-width: 22px; white-space: nowrap; }
 .score-bar { height: 3px; width: 100%; min-width: 60px; margin-top: 1px; background-color: rgba(255, 255, 255, 0.12); }
-.score-fill { height: 100%; width: 0; background-color: rgb(240, 172, 66); }
+.score-fill { height: 100%; width: 0; background-color: rgb(240, 36, 48); }
 .score-pop { position: absolute; width: 160px; font-size: 20px; -unity-text-align: middle-center; }
 .compact .score { margin-right: 8px; }
 .compact .score-l { display: none; }
@@ -85,11 +85,11 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 /* streaks, a multiplier step, a building lost (Hud.Juice): big words a moment, under the bar's middle */
 .callout { position: absolute; left: 0; right: 0; top: 27%; align-items: center; transform-origin: center; }
 .callout-title { font-size: 46px; letter-spacing: 7px; -unity-text-align: middle-center; white-space: nowrap; }
-.callout-sub { font-size: 18px; letter-spacing: 3px; color: rgb(222, 214, 194); -unity-text-align: middle-center; white-space: nowrap; }
+.callout-sub { font-size: 18px; letter-spacing: 3px; color: rgb(238, 229, 229); -unity-text-align: middle-center; white-space: nowrap; }
 /* Leave the centre free for orders and the health of a building under attack. */
 .compact .callout { top: 48px; left: 58%; right: 10px; align-items: flex-end; transform-origin: right center; }
-.compact .callout-title { font-size: 18px; letter-spacing: 2px; padding: 1px 6px; background-color: rgba(10, 19, 25, .78); }
-.compact .callout-sub { font-size: 12px; letter-spacing: 1px; padding: 1px 6px; background-color: rgba(10, 19, 25, .78); }
+.compact .callout-title { font-size: 18px; letter-spacing: 2px; padding: 1px 6px; background-color: rgba(12, 6, 6, .78); }
+.compact .callout-sub { font-size: 12px; letter-spacing: 1px; padding: 1px 6px; background-color: rgba(12, 6, 6, .78); }
 /* what the supply counter just gained or spent */
 .supply-pop { position: absolute; font-size: 20px; white-space: nowrap; }
 .compact .supply-pop { font-size: 14px; }
@@ -127,18 +127,18 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .banner-title { font-size: 30px; letter-spacing: 4px; height: 38px; }
 .compact .banner-sub { font-size: 13px; width: 460px; }
 .coach { align-self: center; align-items: center; margin-top: 12px; }
-.coach-box { flex-shrink: 0; align-self: center; flex-direction: row; align-items: center; padding: 9px 10px 9px 18px; --edge: rgba(240, 172, 66, 0.7); }
+.coach-box { flex-shrink: 0; align-self: center; flex-direction: row; align-items: center; padding: 9px 10px 9px 18px; --edge: rgba(240, 36, 48, 0.7); }
 .coach-text { flex-shrink: 0; font-size: 18px; margin-right: 14px; white-space: nowrap; }
-.pip { flex-shrink: 0; width: 14px; height: 4px; margin-right: 4px; background-color: rgba(222, 214, 194, 0.22); }
-.pip.on { background-color: rgb(240, 172, 66); }
+.pip { flex-shrink: 0; width: 14px; height: 4px; margin-right: 4px; background-color: rgba(238, 229, 229, 0.22); }
+.pip.on { background-color: rgb(240, 36, 48); }
 .coach-x { flex-shrink: 0; min-height: 28px; height: 28px; padding: 0 10px; margin-left: 10px; }
 .coach-x .btn-text { font-size: 13px; }
 .compact .coach { margin-top: 4px; }
 .compact .coach-box { padding: 5px 6px 5px 12px; }
 .compact .coach-text { font-size: 13px; margin-right: 6px; }
 
-.tip { position: absolute; left: 0; top: 0; padding: 4px 10px; background-color: rgba(8, 9, 8, 0.88); font-size: 17px; white-space: nowrap; }
-.box-sel { position: absolute; border-width: 1.5px; border-color: rgb(240, 190, 90); background-color: rgba(240, 190, 90, 0.10); }
+.tip { position: absolute; left: 0; top: 0; padding: 4px 10px; background-color: rgba(8, 4, 4, 0.88); font-size: 17px; white-space: nowrap; }
+.box-sel { position: absolute; border-width: 1.5px; border-color: rgb(255, 90, 80); background-color: rgba(255, 90, 80, 0.10); }
 
 /* ---- marks in the world ---- */
 .mark { position: absolute; left: 0; top: 0; width: 92px; height: 34px; margin-left: -46px; margin-top: -34px; padding: 0 8px; min-height: 34px; justify-content: flex-start; }
@@ -152,7 +152,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .narrow.wide .hq { width: 110px; margin-right: 6px; }
 .narrow.wide .top-mid { width: 340px; }
 .narrow.wide .income { margin-right: 2px; }
-.edge-mark { --fill: rgba(0,0,0,0); --edge: rgba(0,0,0,0); --line: 0; position: absolute; left: 0; top: 0; width: 56px; height: 42px; margin-left: -28px; margin-top: -21px; align-items: center; justify-content: center; }
+.edge-mark { --fill: rgba(0, 0, 0,0); --edge: rgba(0, 0, 0,0); --line: 0; position: absolute; left: 0; top: 0; width: 56px; height: 42px; margin-left: -28px; margin-top: -21px; align-items: center; justify-content: center; }
 .edge-arrow { position: absolute; left: 18px; top: 8px; width: 20px; height: 20px; }
 .edge-text { font-size: 12px; -unity-text-align: middle-center; white-space: nowrap; position: absolute; left: -70px; right: -70px; top: 27px; }
 
@@ -176,7 +176,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .deck-body { height: 198px; padding: 6px 0 0 6px; }
 .card { width: 94px; height: 89px; margin: 0 5px 5px 0; padding: 0; flex-direction: column; justify-content: flex-start; --cut: 8; overflow: hidden; }
 .card-icon { width: 56px; height: 27px; margin-top: 4px; }
-.card-name { font-size: 14px; white-space: nowrap; -unity-text-align: middle-center; position: absolute; left: 0; right: 0; top: 31px; height: 19px; color: rgb(222, 214, 194); }
+.card-name { font-size: 14px; white-space: nowrap; -unity-text-align: middle-center; position: absolute; left: 0; right: 0; top: 31px; height: 19px; color: rgb(238, 229, 229); }
 .card-role { font-size: 12px; white-space: nowrap; -unity-text-align: middle-center; position: absolute; left: 0; right: 0; top: 49px; height: 15px; }
 .card-cost { font-size: 18px; -unity-text-align: middle-center; position: absolute; left: 0; right: 0; bottom: 1px; height: 23px; }
 .card-key { position: absolute; left: 7px; top: 2px; font-size: 14px; }
@@ -187,7 +187,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .card.wide3 .card-name { font-size: 21px; top: 92px; height: 28px; }
 .card.wide3 .card-role { font-size: 14px; top: 118px; height: 19px; }
 .card.wide3 .card-cost { font-size: 26px; bottom: 8px; height: 34px; }
-.deck-tip { padding: 12px 16px; margin-bottom: 8px; --fill: rgba(10, 11, 10, 0.95); }
+.deck-tip { padding: 12px 16px; margin-bottom: 8px; --fill: rgba(10, 6, 6, 0.95); }
 .deck-tip-head { flex-direction: row; justify-content: space-between; }
 .deck-tip-name { font-size: 23px; }
 .deck-tip-cost { font-size: 20px; }
@@ -209,19 +209,19 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .info-sub { font-size: 16px; white-space: nowrap; }
 .info-bar { height: 5px; background-color: rgba(0, 0, 0, 0.6); margin: 4px 0 2px 0; }
 .info-fill { height: 5px; background-color: rgb(146, 190, 106); }
-.wide .mid, .wide .map { --fill: rgba(10, 11, 10, 0.88); }
+.wide .mid, .wide .map { --fill: rgba(10, 6, 6, 0.88); }
 .idle-text { font-size: 16px; margin-top: 4px; }
 .wide .info { --fill: rgba(0, 0, 0, 0); --edge: rgba(0, 0, 0, 0); --line: 0; }
 
 .modebar { position: absolute; left: 0; right: 0; bottom: 266px; align-items: center; }
-.mode-box { flex-direction: row; align-items: center; padding: 8px 8px 8px 18px; --edge: rgba(240, 172, 66, 0.8); --fill: rgba(10, 11, 10, 0.94); }
+.mode-box { flex-direction: row; align-items: center; padding: 8px 8px 8px 18px; --edge: rgba(240, 36, 48, 0.8); --fill: rgba(10, 6, 6, 0.94); }
 .mode-text { font-size: 18px; margin-right: 12px; max-width: 560px; flex-shrink: 0; }
 .mode-btn { margin-left: 6px; min-height: 42px; }
 
 /* ---- the same on a phone: the map goes up under the bar, the deck runs along the bottom ---- */
 .compact .bottom { left: 8px; right: 8px; bottom: 6px; flex-direction: column; align-items: stretch; }
 .compact .map { position: absolute; left: 8px; top: 48px; width: 106px; height: 106px; padding: 4px; }
-.compact .mid { min-height: 0; margin: 0; flex-grow: 0; flex-basis: auto; align-items: stretch; height: auto; padding: 0; --fill: rgba(0,0,0,0); --edge: rgba(0,0,0,0); --line: 0; }
+.compact .mid { min-height: 0; margin: 0; flex-grow: 0; flex-basis: auto; align-items: stretch; height: auto; padding: 0; --fill: rgba(0, 0, 0,0); --edge: rgba(0, 0, 0,0); --line: 0; }
 .compact .deck { width: auto; flex-direction: column; }
 .compact .tabs { margin-bottom: 0; width: 284px; flex-shrink: 0; }
 .compact .tab { min-height: 44px; padding: 0 4px; margin-right: 5px; }
@@ -270,7 +270,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .train { width: 90px; height: 86px; min-height: 86px; margin: 0 5px 0 0; padding: 0; flex-direction: column; justify-content: flex-start; align-items: center; --cut: 8; }
 .train-key { position: absolute; left: 7px; top: 2px; font-size: 13px; }
 .train-icon { width: 54px; height: 28px; margin-top: 6px; }
-.train-name { font-size: 14px; height: 18px; color: rgb(222, 214, 194); }
+.train-name { font-size: 14px; height: 18px; color: rgb(238, 229, 229); }
 .train-cost { font-size: 17px; height: 21px; }
 .train-meta { font-size: 11px; white-space: nowrap; }
 .train.poor .train-icon, .train.poor .train-name { opacity: 0.45; }
@@ -278,20 +278,20 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .queue-hint { font-size: 12px; margin-bottom: 3px; white-space: nowrap; }
 .queue-slots { flex-direction: row; }
 .qslot { width: 44px; height: 44px; min-height: 44px; padding: 0; margin-right: 4px; --cut: 6; justify-content: center; }
-.qslot.empty { --fill: rgba(0, 0, 0, 0.35); --edge: rgba(222, 214, 194, 0.12); }
+.qslot.empty { --fill: rgba(0, 0, 0, 0.35); --edge: rgba(238, 229, 229, 0.12); }
 .qslot-icon { width: 34px; height: 24px; }
 .qslot-fill { position: absolute; left: 3px; bottom: 3px; height: 3px; background-color: rgb(146, 190, 106); }
-.depot-btn { width: auto; padding: 0 12px; margin-left: 10px; --edge: rgb(240, 172, 66); }
-.depot-btn .btn-text { font-size: 14px; color: rgb(240, 172, 66); }
-.site-mark { position: absolute; left: 0; top: 0; width: 118px; margin-left: -59px; margin-top: -42px; padding: 4px 8px 5px 8px; --cut: 6; --fill: rgba(10, 11, 10, 0.82); align-items: center; }
-.site-mark.hit { --edge: rgb(232, 88, 66); --fill: rgba(96, 26, 16, 0.92); }
+.depot-btn { width: auto; padding: 0 12px; margin-left: 10px; --edge: rgb(240, 36, 48); }
+.depot-btn .btn-text { font-size: 14px; color: rgb(240, 36, 48); }
+.site-mark { position: absolute; left: 0; top: 0; width: 118px; margin-left: -59px; margin-top: -42px; padding: 4px 8px 5px 8px; --cut: 6; --fill: rgba(10, 6, 6, 0.82); align-items: center; }
+.site-mark.hit { --edge: rgb(255, 77, 70); --fill: rgba(96, 26, 16, 0.92); }
 .site-mark-name { position: absolute; left: -60px; right: -60px; top: -19px; font-size: 13px; -unity-text-align: middle-center; }
 .site-mark-glyph { margin-right: 6px; }
 .site-mark-icon { width: 30px; height: 18px; margin-right: 6px; }
 .site-mark-text { font-size: 13px; white-space: nowrap; }
 .site-mark-bar { width: 100%; height: 4px; margin-top: 3px; background-color: rgba(0, 0, 0, 0.6); }
 .site-mark-fill { height: 4px; }
-.site-note { position: absolute; left: 0; top: 0; padding: 4px 12px; background-color: rgba(8, 9, 8, 0.86); font-size: 17px; white-space: nowrap; }
+.site-note { position: absolute; left: 0; top: 0; padding: 4px 12px; background-color: rgba(8, 4, 4, 0.86); font-size: 17px; white-space: nowrap; }
 .card-count { position: absolute; right: 8px; top: 2px; font-size: 14px; }
 .card-lock { position: absolute; right: 9px; top: 6px; width: 13px; height: 15px; }
 .card.locked .card-cost { font-size: 13px; }
@@ -311,12 +311,12 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .mode-text { max-width: 420px; }
 
 /* ---- the draft ---- */
-.draft { align-items: center; justify-content: center; background-color: rgba(4, 5, 4, 0.80); }
-.draft.coop { background-color: rgba(4, 5, 4, 0.45); }
+.draft { align-items: center; justify-content: center; background-color: rgba(3, 2, 2, 0.80); }
+.draft.coop { background-color: rgba(3, 2, 2, 0.45); }
 .draft-title { font-size: 40px; letter-spacing: 6px; margin-bottom: 4px; }
 .draft-sub { font-size: 16px; margin-bottom: 18px; }
 .offers { flex-direction: row; justify-content: center; }
-.offer { width: 330px; height: 290px; margin: 0 9px; padding: 18px; flex-direction: column; justify-content: flex-start; align-items: center; --cut: 16; --fill: rgba(16, 17, 15, 0.96); }
+.offer { width: 330px; height: 290px; margin: 0 9px; padding: 18px; flex-direction: column; justify-content: flex-start; align-items: center; --cut: 16; --fill: rgba(16, 8, 8, 0.96); }
 /* The cards wait a moment after they go up before they can be taken. */
 .draft.wait .offer { opacity: 0.55; }
 .offer-edge { position: absolute; left: 2px; right: 18px; top: 0; height: 4px; }
@@ -335,10 +335,10 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .offer-text { font-size: 14px; }
 .offer-change { font-size: 15px; color: rgb(146, 190, 106); margin-top: 10px; -unity-text-align: upper-center; white-space: normal; }
 .compact .offer-change { font-size: 12px; margin-top: 4px; }
-.run-stats { font-size: 17px; color: rgb(222, 214, 194); white-space: normal; }
+.run-stats { font-size: 17px; color: rgb(238, 229, 229); white-space: normal; }
 .compact .run-stats { font-size: 13px; }
-.stat-panel { position: absolute; left: 14px; top: 96px; width: 300px; padding: 12px 14px; --cut: 10; --fill: rgba(12, 13, 11, 0.86); }
-.stat-text { font-size: 14px; color: rgb(222, 214, 194); white-space: normal; }
+.stat-panel { position: absolute; left: 14px; top: 96px; width: 300px; padding: 12px 14px; --cut: 10; --fill: rgba(12, 6, 6, 0.86); }
+.stat-text { font-size: 14px; color: rgb(238, 229, 229); white-space: normal; }
 
 .compact .offer-rank { font-size: 12px; }
 .compact .offer-key { display: none; }
@@ -347,7 +347,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .works-row { flex-direction: column; align-items: stretch; }
 .train-wrap { flex-direction: row; }
 .train-slide { flex-grow: 1; flex-shrink: 1; min-width: 0; }
-.train-more { position: absolute; top: 0; bottom: 0; width: 34px; min-height: 0; padding: 0; --fill: rgba(10, 11, 10, 0.94); --edge: rgba(240, 172, 66, 0.8); --cut: 6; }
+.train-more { position: absolute; top: 0; bottom: 0; width: 34px; min-height: 0; padding: 0; --fill: rgba(10, 6, 6, 0.94); --edge: rgba(240, 36, 48, 0.8); --cut: 6; }
 .train-more.next { right: 0; }
 .train-more.prev { left: 0; }
 .more-glyph { width: 16px; height: 22px; }
@@ -371,7 +371,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .tab-glyph { width: 14px; height: 14px; margin-right: 4px; }
 
 /* ---- the tech tree ---- */
-.tech { background-color: rgba(7, 8, 7, 0.985); padding: 26px 16px 16px 16px; align-items: center; }
+.tech { background-color: rgba(7, 4, 4, 0.985); padding: 26px 16px 16px 16px; align-items: center; }
 .tech-head { flex-direction: row; align-items: flex-start; justify-content: space-between; width: 100%; max-width: 1400px; }
 .tech-titles { flex-shrink: 1; }
 .tech-title { font-size: 38px; letter-spacing: 6px; height: 48px; }
@@ -385,15 +385,15 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .tech-wires { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .tech-col { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-right: 38px; }
 .tech-col.last, .compact .tech-col.last { margin-right: 0; }
-.tech-node { min-height: 0; padding: 10px 12px 11px 12px; margin-bottom: 18px; flex-direction: column; align-items: stretch; justify-content: flex-start; --fill: rgba(20, 21, 18, 0.97); --edge: rgba(222, 214, 194, 0.30); --cut: 10; }
+.tech-node { min-height: 0; padding: 10px 12px 11px 12px; margin-bottom: 18px; flex-direction: column; align-items: stretch; justify-content: flex-start; --fill: rgba(18, 9, 8, 0.97); --edge: rgba(238, 229, 229, 0.30); --cut: 10; }
 .tech-node.small { margin-left: 20px; margin-bottom: 10px; }
 .tech-node.built, .touch .tech-node.built { --edge: rgb(146, 190, 106); --fill: rgba(30, 40, 24, 0.97); }
-.tech-node.can, .touch .tech-node.can { --edge: rgba(240, 172, 66, 0.75); }
+.tech-node.can, .touch .tech-node.can { --edge: rgba(240, 36, 48, 0.75); }
 .tech-node.locked { opacity: 0.5; }
-.tech-node.path, .touch .tech-node.path { --edge: rgb(240, 172, 66); --line: 3; }
+.tech-node.path, .touch .tech-node.path { --edge: rgb(240, 36, 48); --line: 3; }
 .tech-node-head { flex-direction: row; align-items: center; }
 .tech-glyph { width: 26px; height: 24px; margin-right: 9px; }
-.tech-name { font-size: 19px; color: rgb(222, 214, 194); }
+.tech-name { font-size: 19px; color: rgb(238, 229, 229); }
 .tech-state { font-size: 14px; margin: 4px 0 3px 0; white-space: normal; }
 .tech-text { font-size: 14px; white-space: normal; }
 .tech-res { font-size: 13px; white-space: normal; margin-top: 4px; }
@@ -416,19 +416,19 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .tech-addons { font-size: 9px; margin: -3px 0 3px 8px; letter-spacing: 1px; }
 
 /* ---- title, pause and end ---- */
-.menu { background-color: rgba(6, 7, 6, 0.84); align-items: center; justify-content: center; }
+.menu { background-color: rgba(6, 3, 3, 0.84); align-items: center; justify-content: center; }
 .menu.title { background-color: rgba(0, 0, 0, 0); }
 .menu-frame { flex-direction: row; align-items: center; justify-content: space-between; width: 92%; max-width: 1320px; }
 .menu-list { width: 420px; flex-shrink: 0; align-items: flex-start; }
 .logo { font-size: 104px; letter-spacing: 3px; height: 126px; }
-.menu-title { font-size: 66px; letter-spacing: 6px; height: 88px; margin-bottom: 10px; color: rgb(240, 172, 66); }
+.menu-title { font-size: 66px; letter-spacing: 6px; height: 88px; margin-bottom: 10px; color: rgb(240, 36, 48); }
 .tag { font-size: 19px; margin-bottom: 26px; }
 .menu-item { width: 340px; min-height: 60px; margin-bottom: 10px; padding: 0 24px; justify-content: flex-start; }
 .menu-item .btn-text { font-size: 25px; }
-.menu-item.at { --edge: rgb(250, 196, 96); --line: 2.4; }
-.menu-item.open, .touch .menu-item.open { --fill: rgba(84, 60, 22, 0.95); --edge: rgb(240, 172, 66); }
+.menu-item.at { --edge: rgb(255, 77, 70); --line: 2.4; }
+.menu-item.open, .touch .menu-item.open { --fill: rgba(90, 10, 14, 0.95); --edge: rgb(240, 36, 48); }
 .best { font-size: 16px; margin-top: 8px; }
-.menu-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; max-width: 820px; margin-left: 40px; padding: 24px 28px; --fill: rgba(12, 13, 12, 0.93); }
+.menu-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; max-width: 820px; margin-left: 40px; padding: 24px 28px; --fill: rgba(12, 6, 6, 0.93); }
 .page { flex-shrink: 1; }
 .page-head { flex-direction: row; justify-content: space-between; align-items: center; height: 44px; margin-bottom: 8px; }
 .page-title { font-size: 32px; }
@@ -436,7 +436,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .page-note { font-size: 16px; margin-bottom: 14px; }
 .page-slide { max-height: 520px; }
 .perk-grid { flex-direction: row; flex-wrap: wrap; }
-.perk-card { width: 31.6%; margin-right: 1.6%; margin-bottom: 12px; padding: 14px 16px; --fill: rgba(24, 25, 22, 0.95); }
+.perk-card { width: 31.6%; margin-right: 1.6%; margin-bottom: 12px; padding: 14px 16px; --fill: rgba(24, 12, 11, 0.95); }
 .perk-name { font-size: 22px; height: 30px; }
 .perk-text { font-size: 16px; height: 42px; }
 .perk-pips { flex-direction: row; margin: 6px 0 10px 0; }
@@ -452,15 +452,15 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 /* HOW TO PLAY: lessons with a little film each, tips, then the controls */
 .how-head { font-size: 18px; letter-spacing: 2px; margin: 4px 0 8px 0; }
 .how-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
-.how-card { width: 49%; flex-direction: row; align-items: flex-start; padding: 8px; margin-bottom: 10px; --fill: rgba(22, 23, 20, 0.92); --edge: rgba(222, 214, 194, 0.14); --cut: 8; }
-.how-demo { width: 156px; height: 98px; flex-shrink: 0; margin-right: 10px; border-width: 1px; border-color: rgba(222, 214, 194, 0.28); }
+.how-card { width: 49%; flex-direction: row; align-items: flex-start; padding: 8px; margin-bottom: 10px; --fill: rgba(21, 10, 9, 0.92); --edge: rgba(238, 229, 229, 0.14); --cut: 8; }
+.how-demo { width: 156px; height: 98px; flex-shrink: 0; margin-right: 10px; border-width: 1px; border-color: rgba(238, 229, 229, 0.28); }
 .how-text { flex-grow: 1; flex-shrink: 1; min-width: 0; }
-.how-title { font-size: 16px; letter-spacing: 1px; color: rgb(240, 172, 66); margin-bottom: 3px; white-space: normal; }
-.how-body { font-size: 14px; color: rgb(222, 214, 194); }
+.how-title { font-size: 16px; letter-spacing: 1px; color: rgb(240, 36, 48); margin-bottom: 3px; white-space: normal; }
+.how-body { font-size: 14px; color: rgb(238, 229, 229); }
 .how-ctl { font-size: 13px; margin-top: 5px; }
 .how-tip { flex-direction: row; margin-bottom: 7px; }
 .how-dash { width: 18px; flex-shrink: 0; font-size: 15px; }
-.how-tip-text { font-size: 15px; flex-shrink: 1; flex-grow: 1; color: rgb(222, 214, 194); }
+.how-tip-text { font-size: 15px; flex-shrink: 1; flex-grow: 1; color: rgb(238, 229, 229); }
 .set-row { flex-direction: row; align-items: center; margin-bottom: 14px; }
 .set-name { font-size: 19px; width: 160px; flex-shrink: 0; }
 .set-options { flex-direction: row; flex-wrap: wrap; flex-grow: 1; flex-shrink: 1; }
@@ -477,9 +477,9 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .taken { font-size: 15px; max-width: 900px; -unity-text-align: middle-center; margin-bottom: 22px; }
 .ledger { font-size: 14px; max-width: 1000px; -unity-text-align: middle-center; margin-top: -10px; margin-bottom: 22px; white-space: normal; }
 /* The end screen's words sit on one dark plate: readable whatever is burning behind it. */
-.end-plate { align-items: center; flex-shrink: 1; min-height: 0; max-width: 1120px; padding: 20px 40px 0 40px; margin-bottom: 18px; --fill: rgba(8, 9, 8, 0.93); --edge: rgba(222, 214, 194, 0.20); --cut: 18; }
+.end-plate { align-items: center; flex-shrink: 1; min-height: 0; max-width: 1120px; padding: 20px 40px 0 40px; margin-bottom: 18px; --fill: rgba(8, 4, 4, 0.93); --edge: rgba(238, 229, 229, 0.20); --cut: 18; }
 .end-plate .menu-title { flex-shrink: 0; margin-bottom: 4px; }
-.end-cause { flex-shrink: 0; font-size: 19px; max-width: 900px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 12px; color: rgb(222, 214, 194); }
+.end-cause { flex-shrink: 0; font-size: 19px; max-width: 900px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 12px; color: rgb(238, 229, 229); }
 .end-reach-row { flex-shrink: 0; flex-direction: row; align-items: center; justify-content: center; margin-bottom: 16px; }
 .end-reach { font-size: 28px; letter-spacing: 3px; }
 .end-best { font-size: 17px; letter-spacing: 2px; margin-left: 20px; }
@@ -597,9 +597,9 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .mouse .touch-only { display: none; }
 .wide .phone-only { display: none; }
 .compact .desk-only, .compact .top-gap { display: none; }
-.wave-block { align-items: center; --fill: rgba(10, 19, 25, 0.66); --edge: rgba(146, 189, 202, .40); --cut: 8; --line: 1; }
-.mouse .wave-block:hover, .wave-block.down { --fill: rgba(16, 35, 45, .93); --edge: rgb(108, 225, 249); }
-.wave-block.down .wave { color: rgb(108, 225, 249); }
+.wave-block { align-items: center; --fill: rgba(12, 6, 6, 0.66); --edge: rgba(230, 0, 22, .40); --cut: 8; --line: 1; }
+.mouse .wave-block:hover, .wave-block.down { --fill: rgba(40, 10, 10, .93); --edge: rgb(255, 77, 70); }
+.wave-block.down .wave { color: rgb(255, 77, 70); }
 .draft-btn { margin-left: 6px; }
 .info-top { flex-direction: row; align-items: center; }
 .info-left { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
@@ -620,8 +620,8 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .wave-sub { font-size: 11px; height: 14px; }
 .compact .call { margin: 0 0 0 4px; height: 40px; min-height: 40px; padding: 0 10px; --inset: 5; }
 .compact .call .btn-text { font-size: 13px; }
-.compact .draft-btn { margin: 0 4px 0 0; --edge: rgb(240, 172, 66); }
-.compact .draft-btn .btn-text { color: rgb(240, 172, 66); }
+.compact .draft-btn { margin: 0 4px 0 0; --edge: rgb(240, 36, 48); }
+.compact .draft-btn .btn-text { color: rgb(240, 36, 48); }
 .compact .hq { width: 66px; height: 40px; margin-right: 4px; justify-content: center; }
 .compact .hq-row { margin-bottom: 2px; }
 .compact .hq-text { font-size: 11px; }
@@ -633,7 +633,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 /* B: the map under the bar, and the compass on its corner */
 .compact .map { position: absolute; top: 40px; width: 88px; height: 88px; padding: 3px; }
 .compass { position: absolute; left: 0; top: 0; width: 40px; height: 40px; min-height: 40px; padding: 0; --fill: rgba(0, 0, 0, 0); --edge: rgba(0, 0, 0, 0); --line: 0; }
-.compass-ring { position: absolute; left: 6px; top: 6px; width: 28px; height: 28px; border-radius: 14px; background-color: rgba(10, 11, 10, 0.9); border-width: 1px; border-color: rgba(240, 172, 66, 0.85); }
+.compass-ring { position: absolute; left: 6px; top: 6px; width: 28px; height: 28px; border-radius: 14px; background-color: rgba(10, 6, 6, 0.9); border-width: 1px; border-color: rgba(240, 36, 48, 0.85); }
 .compass-arrow { position: absolute; left: 6px; top: 5px; width: 15px; height: 17px; }
 
 /* C: notices under the map; D: the banner or the coach line under the bar */
@@ -680,7 +680,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 /* G: the order row over the right thumb, while troops are picked */
 .compact .orders { flex-direction: row; align-items: center; justify-content: flex-end; margin-bottom: 4px; }
 .sel-box { flex-shrink: 1; }
-.compact .sel-box { margin-right: 6px; align-items: flex-end; padding: 2px 6px; background-color: rgba(8, 9, 8, 0.55); }
+.compact .sel-box { margin-right: 6px; align-items: flex-end; padding: 2px 6px; background-color: rgba(8, 4, 4, 0.55); }
 .compact .sel-text { font-size: 13px; height: 17px; margin-right: 0; }
 .sel-bar { width: 60px; height: 4px; background-color: rgba(0, 0, 0, 0.6); margin-top: 2px; }
 .sel-fill { height: 4px; }
@@ -693,7 +693,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 
 /* H: the drawer: one row of 64 x 60 cards, ten fit */
 .compact .deck { flex-direction: column; }
-.compact .deck-body { height: 66px; padding: 3px 0 3px 3px; --fill: rgba(10, 11, 10, 0.86); }
+.compact .deck-body { height: 66px; padding: 3px 0 3px 3px; --fill: rgba(10, 6, 6, 0.86); }
 .compact .deck-body .slide { height: 60px; }
 .compact .card, .compact .card.wide3 { width: 64px; height: 60px; min-height: 60px; margin: 0 4px 0 0; }
 .compact .card-icon, .compact .card.wide3 .card-icon { width: 40px; height: 22px; margin-top: 3px; }
@@ -706,13 +706,13 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 
 /* I: placing or aiming: the prompt takes the bottom strip */
 .compact .modebar { position: relative; left: auto; right: auto; bottom: auto; align-items: stretch; margin-top: 4px; }
-.compact .mode-box { flex-direction: row; align-items: center; padding: 0 2px 0 10px; height: 48px; --fill: rgba(10, 11, 10, 0.94); }
+.compact .mode-box { flex-direction: row; align-items: center; padding: 0 2px 0 10px; height: 48px; --fill: rgba(10, 6, 6, 0.94); }
 .compact .mode-text { font-size: 12px; flex-grow: 1; flex-shrink: 1; max-width: 380px; margin-right: auto; white-space: normal; }
 .compact .mode-btn { min-height: 44px; height: 44px; margin-left: 4px; padding: 0 12px; }
 .compact .mode-btn .btn-text { font-size: 13px; }
 
 /* J: a building's card is a sheet on the bottom edge */
-.compact .info { padding: 4px 8px 6px 8px; align-self: stretch; width: auto; max-width: none; --fill: rgba(10, 11, 10, 0.94); --cut: 10; }
+.compact .info { padding: 4px 8px 6px 8px; align-self: stretch; width: auto; max-width: none; --fill: rgba(10, 6, 6, 0.94); --cut: 10; }
 .compact .info-top { height: 40px; }
 .compact .info-name { font-size: 14px; height: 18px; margin-right: 0; }
 .compact .info-sub { font-size: 11px; height: 14px; overflow: hidden; text-overflow: ellipsis; }
@@ -745,7 +745,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 /* the plate a held finger brings up: what a thing is */
 .sheet-wrap { position: absolute; left: 0; right: 0; top: 44px; align-items: center; }
 .wide .sheet-wrap { top: 130px; }
-.sheet { width: 320px; padding: 8px 12px 10px 12px; --fill: rgba(10, 11, 10, 0.96); --edge: rgba(240, 172, 66, 0.8); }
+.sheet { width: 320px; padding: 8px 12px 10px 12px; --fill: rgba(10, 6, 6, 0.96); --edge: rgba(240, 36, 48, 0.8); }
 .sheet-name { font-size: 14px; white-space: normal; }
 .sheet-line { font-size: 13px; margin: 1px 0 4px 0; white-space: normal; }
 .sheet-text { font-size: 12px; white-space: normal; }
@@ -754,13 +754,13 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 
 /* 7.2: the tech tree slides; on a touch screen a tap picks a node and the footer acts */
 .tech-slide { width: 100%; max-width: 1400px; flex-grow: 1; flex-shrink: 1; min-height: 0; }
-.tech-node.sel, .touch .tech-node.sel { --edge: rgb(240, 172, 66); --line: 3; --fill: rgba(44, 36, 18, 0.98); }
-.tech-foot { flex-direction: row; align-items: center; width: 100%; max-width: 1400px; min-height: 52px; padding: 4px 4px 4px 12px; margin-top: 4px; flex-shrink: 0; --fill: rgba(20, 21, 18, 0.97); --edge: rgba(222, 214, 194, 0.3); }
+.tech-node.sel, .touch .tech-node.sel { --edge: rgb(240, 36, 48); --line: 3; --fill: rgba(44, 8, 10, 0.98); }
+.tech-foot { flex-direction: row; align-items: center; width: 100%; max-width: 1400px; min-height: 52px; padding: 4px 4px 4px 12px; margin-top: 4px; flex-shrink: 0; --fill: rgba(18, 9, 8, 0.97); --edge: rgba(238, 229, 229, 0.3); }
 .tech-foot-text { font-size: 14px; white-space: normal; flex-grow: 1; flex-shrink: 1; margin-right: 10px; }
-.tech-go { min-height: 44px; height: 44px; padding: 0 16px; flex-shrink: 0; --fill: rgba(240, 172, 66, 0.92); }
-.tech-go .btn-text { color: rgb(14, 14, 12); font-size: 15px; }
-.tech-go.off { --fill: rgba(60, 58, 52, 0.9); }
-.tech-go.off .btn-text { color: rgb(222, 214, 194); }
+.tech-go { min-height: 44px; height: 44px; padding: 0 16px; flex-shrink: 0; --fill: rgba(240, 36, 48, 0.92); }
+.tech-go .btn-text { color: rgb(14, 7, 7); font-size: 15px; }
+.tech-go.off { --fill: rgba(60, 40, 38, 0.9); }
+.tech-go.off .btn-text { color: rgb(238, 229, 229); }
 .compact .tech-foot { min-height: 52px; height: 52px; padding: 4px 4px 4px 10px; }
 .compact .tech-foot-text { font-size: 12px; max-height: 44px; overflow: hidden; }
 .compact .tech-go .btn-text { font-size: 13px; }
@@ -772,7 +772,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .tech-addons { font-size: 11px; letter-spacing: 1px; margin: -3px 0 3px 8px; }
 
 /* 7.3: the draft on a phone: a darker scrim, three 200 x 196 cards, a 44 high footer */
-.compact .draft { background-color: rgba(4, 5, 4, 0.92); }
+.compact .draft { background-color: rgba(3, 2, 2, 0.92); }
 .compact .draft-title { font-size: 22px; height: 28px; }
 .compact .draft-sub { font-size: 12px; margin-bottom: 6px; }
 .compact .offer { width: 200px; height: 196px; margin: 0 4px; padding: 8px; }
@@ -846,7 +846,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .compact .idle-site-word { font-size: 11px; height: 13px; margin-top: 1px; }
 .train-loop { position: absolute; right: 6px; top: 3px; font-size: 11px; }
 /* on a phone the mark was 9 px, half over the troop's picture: at 11 it takes the picture's whole strip instead */
-.compact .train-loop { top: 3px; right: 4px; left: 4px; height: 16px; font-size: 11px; -unity-text-align: middle-center; background-color: rgba(10, 11, 10, 0.94); }
+.compact .train-loop { top: 3px; right: 4px; left: 4px; height: 16px; font-size: 11px; -unity-text-align: middle-center; background-color: rgba(10, 6, 6, 0.94); }
 .wide .card-repeat { width: 92px; height: 34px; min-height: 34px; margin-left: auto; }
 .wide .card-repeat .btn-text { font-size: 12px; white-space: nowrap; }
 .idle-site-n { font-size: 17px; height: 22px; }
@@ -873,7 +873,7 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .depot-btn .btn-text { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .wave, .wave-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compact .wave-block { min-width: 0; }
-.wide .score { margin-right: 12px; padding-right: 12px; border-right-width: 1px; border-color: rgba(222, 214, 194, 0.16); }
+.wide .score { margin-right: 12px; padding-right: 12px; border-right-width: 1px; border-color: rgba(238, 229, 229, 0.16); }
 .compact .long .menu-item { height: 38px; min-height: 38px; margin-bottom: 4px; }
 
 /* 10: the title's dressing (Hud.Title): the city as a camera's feed, the marks on it, the radio and the threat. */
@@ -883,28 +883,28 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .t-grain { position: absolute; left: 0; top: 0; right: -128px; bottom: -128px; opacity: 0.06; }
 .compact .t-grain { opacity: 0.035; }
 .t-sweep { position: absolute; left: 0; right: 0; top: 0; height: 240px; }
-.t-corner { position: absolute; width: 34px; height: 34px; border-color: rgba(240, 172, 66, 0.5); }
+.t-corner { position: absolute; width: 34px; height: 34px; border-color: rgba(240, 36, 48, 0.5); }
 .t-tl { left: 22px; top: 22px; border-left-width: 2px; border-top-width: 2px; }
 .t-tr { right: 22px; top: 22px; border-right-width: 2px; border-top-width: 2px; }
 .t-bl { left: 22px; bottom: 22px; border-left-width: 2px; border-bottom-width: 2px; }
 .t-br { right: 22px; bottom: 22px; border-right-width: 2px; border-bottom-width: 2px; }
 .t-live { position: absolute; right: 68px; top: 28px; flex-direction: row; align-items: center; }
-.t-dot { width: 10px; height: 10px; border-radius: 5px; background-color: rgb(232, 58, 46); margin-right: 7px; }
-.t-live-text { font-size: 15px; letter-spacing: 3px; color: rgb(232, 88, 66); margin-right: 14px; }
-.t-code { font-size: 15px; letter-spacing: 1px; color: rgba(222, 214, 194, 0.7); }
+.t-dot { width: 10px; height: 10px; border-radius: 5px; background-color: rgb(230, 0, 22); margin-right: 7px; }
+.t-live-text { font-size: 15px; letter-spacing: 3px; color: rgb(255, 77, 70); margin-right: 14px; }
+.t-code { font-size: 15px; letter-spacing: 1px; color: rgba(238, 229, 229, 0.7); }
 .t-radio { position: absolute; left: 68px; bottom: 28px; flex-direction: row; align-items: center; }
-.t-radio-tag { font-size: 13px; letter-spacing: 3px; color: rgb(20, 18, 14); background-color: rgb(240, 172, 66); padding: 1px 7px 0 9px; margin-right: 10px; }
-.t-radio-text { font-size: 15px; letter-spacing: 2px; color: rgba(222, 214, 194, 0.85); white-space: nowrap; }
+.t-radio-tag { font-size: 13px; letter-spacing: 3px; color: rgb(16, 4, 4); background-color: rgb(240, 36, 48); padding: 1px 7px 0 9px; margin-right: 10px; }
+.t-radio-text { font-size: 15px; letter-spacing: 2px; color: rgba(238, 229, 229, 0.85); white-space: nowrap; }
 .t-threat { position: absolute; right: 68px; bottom: 24px; align-items: flex-end; }
 .t-threat-row { flex-direction: row; align-items: center; }
 .t-threat-l { font-size: 12px; letter-spacing: 3px; margin-right: 10px; }
 .t-threat-v { font-size: 17px; letter-spacing: 4px; }
-.t-count { font-size: 15px; color: rgba(222, 214, 194, 0.85); }
-.t-kicker { font-size: 14px; letter-spacing: 4px; color: rgb(240, 172, 66); margin-bottom: -8px; padding-left: 5px; }
+.t-count { font-size: 15px; color: rgba(238, 229, 229, 0.85); }
+.t-kicker { font-size: 14px; letter-spacing: 4px; color: rgb(240, 36, 48); margin-bottom: -8px; padding-left: 5px; }
 .t-ghost { position: absolute; left: 0; top: 0; margin: 0; }
-.t-ghost-a { color: rgba(232, 58, 46, 0.6); }
-.t-ghost-b { color: rgba(240, 172, 66, 0.5); }
-.mouse .t-item:hover { --edge: rgb(250, 196, 96); }
+.t-ghost-a { color: rgba(230, 0, 22, 0.6); }
+.t-ghost-b { color: rgba(240, 36, 48, 0.5); }
+.mouse .t-item:hover { --edge: rgb(255, 77, 70); }
 .compact .t-corner { width: 16px; height: 16px; }
 .compact .t-tl { left: 8px; top: 8px; }
 .compact .t-tr { right: 8px; top: 8px; }
@@ -923,26 +923,26 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .t-flash { position: absolute; right: -30px; top: 50%; width: 60px; height: 60px; margin-top: -30px; opacity: 0; }
 .compact .t-flash { right: -20px; width: 40px; height: 40px; margin-top: -20px; }
 .t-streak { position: absolute; height: 4px; width: 0; }
-.t-wipe { background-color: rgb(8, 8, 7); border-top-width: 2px; border-bottom-width: 2px; border-color: rgb(240, 172, 66); }
+.t-wipe { background-color: rgb(8, 4, 4); border-top-width: 2px; border-bottom-width: 2px; border-color: rgb(240, 36, 48); }
 
 /* ---- the title's front (Hud.Front): PLAY first, the prize on RANKED ---- */
 /* the title column under the bigger PLAY: the rest a little shorter, so SETTINGS clears the radio line */
 .long .menu-item { min-height: 52px; height: 52px; margin-bottom: 8px; }
 .menu-item.t-play { width: 384px; min-height: 86px; height: 86px; margin-bottom: 14px; }
 .t-play .btn-text { font-size: 44px; letter-spacing: 5px; }
-.t-play-sub { position: absolute; right: 18px; bottom: 9px; font-size: 13px; letter-spacing: 2px; color: rgba(18, 14, 6, 0.78); white-space: nowrap; }
+.t-play-sub { position: absolute; right: 18px; bottom: 9px; font-size: 13px; letter-spacing: 2px; color: rgba(18, 4, 4, 0.78); white-space: nowrap; }
 .t-glint { position: absolute; left: 0; top: 4px; bottom: 4px; width: 60px; opacity: 0; }
 .t-stripe { width: 312px; height: 7px; margin: -6px 0 12px 6px; }
 .t-prize { position: absolute; left: 100%; top: 50%; margin-left: 16px; translate: 0 -50%; align-items: flex-start; }
-.t-prize-tag { font-size: 15px; letter-spacing: 2px; color: rgb(18, 14, 6); background-color: rgb(240, 172, 66); padding: 2px 9px 1px 9px; white-space: nowrap; }
-.t-prize-time { font-size: 14px; letter-spacing: 1px; color: rgba(222, 214, 194, 0.9); margin-top: 4px; white-space: nowrap; }
-.t-prize-table { position: absolute; left: 0; top: 100%; margin-top: 10px; width: 220px; padding: 10px 14px 10px 14px; --fill: rgba(10, 11, 10, 0.95); --edge: rgba(240, 172, 66, 0.7); }
+.t-prize-tag { font-size: 15px; letter-spacing: 2px; color: rgb(18, 4, 4); background-color: rgb(240, 36, 48); padding: 2px 9px 1px 9px; white-space: nowrap; }
+.t-prize-time { font-size: 14px; letter-spacing: 1px; color: rgba(238, 229, 229, 0.9); margin-top: 4px; white-space: nowrap; }
+.t-prize-table { position: absolute; left: 0; top: 100%; margin-top: 10px; width: 220px; padding: 10px 14px 10px 14px; --fill: rgba(10, 6, 6, 0.95); --edge: rgba(240, 36, 48, 0.7); }
 .t-prize-head { font-size: 15px; letter-spacing: 2px; margin-bottom: 4px; }
 .t-prize-row { flex-direction: row; justify-content: space-between; }
-.t-prize-place { font-size: 15px; color: rgb(222, 214, 194); }
-.t-prize-sol { font-size: 15px; color: rgb(240, 172, 66); }
+.t-prize-place { font-size: 15px; color: rgb(238, 229, 229); }
+.t-prize-sol { font-size: 15px; color: rgb(240, 36, 48); }
 .t-prize-foot { font-size: 12px; margin-top: 5px; white-space: normal; }
-.t-board-tag { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 13px; letter-spacing: 3px; color: rgb(232, 88, 66); }
+.t-board-tag { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 13px; letter-spacing: 3px; color: rgb(255, 77, 70); }
 .compact .menu-item.t-play, .compact .long .menu-item.t-play { width: 214px; min-height: 50px; height: 50px; margin-bottom: 6px; }
 .compact .t-play .btn-text { font-size: 28px; letter-spacing: 3px; }
 .compact .t-play-sub { right: 10px; bottom: 4px; font-size: 11px; letter-spacing: 1px; }
@@ -961,19 +961,19 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 
 /* ---- where troops and upgrades come from (Hud.Guide, Hud.Next) ---- */
 /* what the words name, blinking: the RECRUIT tab, a card, a chip, an upgrade button */
-.nudge { --edge: rgb(240, 172, 66); --line: 2; }
-.nudge-on { --edge: rgb(255, 232, 150); --line: 3.4; }
-.nudge-on .btn-text, .nudge-on .card-name { color: rgb(255, 226, 160); }
+.nudge { --edge: rgb(240, 36, 48); --line: 2; }
+.nudge-on { --edge: rgb(255, 150, 140); --line: 3.4; }
+.nudge-on .btn-text, .nudge-on .card-name { color: rgb(255, 150, 140); }
 /* "You can afford ...": under the supply counter, where the notices are; they step down while it is up */
 .afford { position: absolute; top: 62px; min-height: 32px; height: 32px; padding: 0 14px; --fill: rgba(28, 40, 20, 0.94); --edge: rgb(146, 190, 106); --cut: 6; }
 .afford-text { font-size: 15px; letter-spacing: 1px; color: rgb(214, 240, 186); white-space: nowrap; }
 .compact .afford { top: 132px; min-height: 26px; height: 26px; padding: 0 10px; }
 .compact .afford-text { font-size: 12px; }
 /* a card short of supply: the missing amount, and a bar filling toward the price */
-.card-role.red { opacity: 1; color: rgb(232, 110, 92); }
+.card-role.red { opacity: 1; color: rgb(255, 90, 80); }
 .card.poor .card-role.red { opacity: 1; }
-.card-save { position: absolute; left: 6px; right: 6px; bottom: 2px; height: 3px; background-color: rgba(222, 214, 194, 0.14); }
-.card-save-fill { height: 100%; width: 0; background-color: rgb(240, 172, 66); }
+.card-save { position: absolute; left: 6px; right: 6px; bottom: 2px; height: 3px; background-color: rgba(238, 229, 229, 0.14); }
+.card-save-fill { height: 100%; width: 0; background-color: rgb(240, 36, 48); }
 .compact .card-save { left: 4px; right: 4px; bottom: 1px; height: 3px; }
 /* a button that makes a wall or a building better */
 .act.up { --edge: rgba(146, 190, 106, 0.85); }
@@ -982,4 +982,25 @@ Plate { --fill: rgba(10, 11, 10, 0.80); --edge: rgba(222, 214, 194, 0.20); --cut
 .up-act { --edge: rgba(146, 190, 106, 0.85); }
 .up-act .act-name { color: rgb(196, 232, 160); }
 /* the first steps' line */
-.next-box.first { --edge: rgb(240, 172, 66); --line: 2; }
+.next-box.first { --edge: rgb(240, 36, 48); --line: 2; }
+
+/* ---- INVASION skin: the look of the paired token's site. Orbitron Black headlines with a red glow, terminal text for the
+   title's small labels, black with a red cast everywhere else (colours above). Orbitron runs about 1.6 times as wide as
+   Anton, so every headline is set smaller here; these come last and win over the sizes above. ---- */
+.display { -unity-font-definition: url("/Assets/Fonts/Orbitron-Black.ttf"); text-shadow: 0 0 8px rgba(230, 0, 22, 0.8); }
+.logo { font-size: 66px; letter-spacing: 0; height: 96px; }
+.compact .logo { font-size: 32px; height: 44px; letter-spacing: 0; margin-bottom: 2px; }
+.menu-title { font-size: 42px; letter-spacing: 2px; height: 64px; }
+.compact .menu-title { font-size: 20px; letter-spacing: 1px; height: 28px; }
+.draft-title { font-size: 26px; letter-spacing: 2px; }
+.compact .draft-title { font-size: 15px; height: 22px; }
+.tech-title { font-size: 24px; letter-spacing: 2px; height: 40px; }
+.compact .tech-title { font-size: 14px; letter-spacing: 1px; height: 22px; }
+.banner-title { font-size: 30px; letter-spacing: 3px; height: 50px; }
+.compact .banner-title { font-size: 16px; letter-spacing: 1px; height: 26px; }
+.callout-title { font-size: 28px; letter-spacing: 3px; }
+.compact .callout-title { font-size: 12px; letter-spacing: 1px; }
+.wave { font-size: 18px; letter-spacing: 2px; }
+.compact .wave { font-size: 10px; letter-spacing: 1px; }
+.t-kicker, .t-live-text, .t-code, .t-radio-text, .t-threat-l, .t-count { -unity-font-definition: url("/Assets/Fonts/ShareTechMono-Regular.ttf"); }
+.t-kicker { letter-spacing: 5px; margin-bottom: 0; }

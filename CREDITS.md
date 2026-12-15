@@ -24,6 +24,9 @@ All under the SIL Open Font License 1.1; the licence texts are beside the files 
 with the web page (Tools/web/page).
 
 - Anton (Vernon Adams) and Roboto Bold (Google): the headline and body faces, as shipped.
+- Orbitron Black (The Orbitron Project Authors, 2018, Reserved Font Name 'Orbitron') and Share Tech Mono (Carrois
+  Type Design, Ralph du Carrois, 2012, Reserved Font Name 'Share'), SIL Open Font License 1.1, from Google Fonts: INVASION's
+  headline face and the page's text face, as shipped (Assets/Fonts, Tools/web/page).
 - Oswald Bold (Vernon Adams, 2011-12, Reserved Font Name 'Oswald'): the condensed face. For the translations the
   Cyrillic, capital sharp s and numero sign of Oswald 4 (The Oswald Project Authors, 2016,
   github.com/google/fonts ofl/oswald, weight 700) were merged in; as a modified version the file is named

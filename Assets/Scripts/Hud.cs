@@ -11,8 +11,8 @@ namespace Horde
     // sizes are all in Resources/UI/Hud.uss. Menus, marks in the world and the gunner's screen are in the other parts.
     public partial class Hud : MonoBehaviour
     {
-        static readonly Color Bone = new Color(0.87f, 0.84f, 0.76f), Dim = new Color(0.66f, 0.64f, 0.57f), Amber = new Color(0.94f, 0.675f, 0.26f),
-            Red = new Color(0.91f, 0.345f, 0.26f), Green = new Color(0.57f, 0.745f, 0.415f);
+        static readonly Color Bone = new Color(0.933f, 0.898f, 0.898f), Dim = new Color(0.55f, 0.486f, 0.478f), Amber = new Color(0.94f, 0.14f, 0.19f),
+            Red = new Color(1f, 0.3f, 0.27f), Green = new Color(0.57f, 0.745f, 0.415f);
 
         Game game;
         RtsController ctrl;
@@ -1225,7 +1225,7 @@ namespace Horde
     public class Glyph : VisualElement
     {
         string kind;
-        public Color ink = new Color(0.87f, 0.84f, 0.76f);
+        public Color ink = new Color(0.933f, 0.898f, 0.898f);
 
         public Glyph(string kind, float size)
         {
