@@ -112,6 +112,10 @@ namespace Horde
         public static float SpitShare(int w) { return w >= 3 ? Mathf.Min(0.05f, spitBase + spitStep * w) : 0f; }
         // The spitters' share after the wave's weight is on: at most this (BALANCE_HARD P1 says 5%; it was not).
         public static float spitCap = 0.05f;
+        // INVASION: Rifle Endos (laser infantry) in every wave: gunBase at wave 1, gunStep more a wave, at most gunCap.
+        public static float gunBase = 0.13f, gunStep = 0.01f, gunCap = 0.18f;
+        public static float GunShare(int w) { return w >= 1 ? Mathf.Min(gunCap, gunBase + gunStep * (w - 1)) : 0f; }
+        public static float gunHealth = 1.3f;
         public static float RunnerShare(int w) { return w >= 3 ? Mathf.Min(0.42f, 0.06f + w * 0.018f) : 0f; }
         public static float BruteShare(int w) { return w >= 4 ? Mathf.Min(0.07f, 0.008f + w * 0.0045f) : 0f; }
         public int SleeperGoal { get { return web ? SleepersWeb : SleepersDesktop; } }
@@ -418,6 +422,7 @@ namespace Horde
                 if (roll < bloat) { what = ZombieHorde.Bloater; health *= 3f; }
                 else if (roll > 1f - scream) { what = ZombieHorde.Screamer; health *= 2.5f; }
                 else if (wave >= 3 && roll > 0.7f && roll < 0.7f + Mathf.Min(spitCap, SpitShare(wave) * sw)) { what = ZombieHorde.Thrower; health *= 2f; }
+                else if (roll > 0.75f && roll < 0.75f + GunShare(wave)) { what = ZombieHorde.Gunner; health *= gunHealth; }
                 else if (wave >= 4 && roll > 0.3f && roll < 0.3f + Mathf.Min(0.35f, Mathf.Min(0.16f, 0.03f + wave * 0.01f) * sw)) { what = ZombieHorde.Armoured; health *= 1.6f; }
             }
             if (twist == Twist.Night) speed *= 1.1f;

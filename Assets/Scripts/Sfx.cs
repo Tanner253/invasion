@@ -7,7 +7,7 @@ namespace Horde
     // Every sound is synthesised at startup, so the game ships with no audio files.
     // Volumes run through the SETTINGS levels: Master over everything, and under it Effects (the world, the guns,
     // the interface), Music (Music.Volume) and Voice (the announcer and the opening film's briefing).
-    public class Sfx : MonoBehaviour
+    public partial class Sfx : MonoBehaviour
     {
         const int Rate = 22050;
         // Each level runs OFF, then 20 to 100 in steps of 20 (Hud.Level), so every default is one of the steps.
@@ -305,6 +305,8 @@ namespace Horde
             Kin(Guns, shotguns); Kin(Guns, aks);
             Kin(Hits, cracks);
             Kin(Throats, groans); Kin(Throats, dies); Kin(Throats, attacks);
+            // INVASION: machines, not throats (MachineSfx.cs).
+            InitMachines();
 
             foreach (var v in Resources.LoadAll<AudioClip>("Audio/Voice"))
             {
@@ -809,8 +811,7 @@ namespace Horde
 
         public void Scream(Vector3 at)
         {
-            Groan(at);
-            ZombieDie(at);
+            Broadcast(at);
         }
 
         public void Groan(Vector3 pos)

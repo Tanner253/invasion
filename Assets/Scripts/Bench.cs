@@ -448,6 +448,8 @@ namespace Horde
                     else if (roll < 0.215f) { what = ZombieHorde.Thrower; hp *= 2f; }
                     else if (roll < 0.225f) { size = 1.65f; hp *= 16f; sp = 1.7f; }
                 }
+                // INVASION: every trial faces return fire, the wave-3 share of Rifle Endos.
+                if (what == ZombieHorde.Plain && size < 1.3f && roll > 0.6f && roll < 0.6f + Game.GunShare(3)) { what = ZombieHorde.Gunner; hp *= Game.gunHealth; }
                 game.horde.Spawn(h.x + Rng.Sim.Range(-18f, 18f), h.z + Rng.Sim.Range(58f, 64f), hp, sp, size, what);
             }
         }

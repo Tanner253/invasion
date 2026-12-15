@@ -206,6 +206,27 @@ namespace Horde
             if (deathBurn < 0) deathBurn = shotDeaths[0];
             if (deathForward < 0) deathForward = shotDeaths[0];
 
+            // The firing pose: in each attack clip, the row where the right hand is furthest forward between chest and
+            // shoulder height on a plain body (CrowdBody.hands: right hand, left hand, right elbow for every row).
+            aimRow = new float[clips.Length];
+            var hb = lib.bodies[zombieBodies[0]];
+            foreach (int c in attackSet)
+            {
+                float best = float.MinValue;
+                aimRow[c] = clips[c].frames * 0.3f;
+                if (hb.hands == null) continue;
+                for (int r = 0; r <= clips[c].frames; r++)
+                {
+                    int row = (clips[c].start + r) * 3;
+                    if (row >= hb.hands.Length) break;
+                    Vector3 h = hb.hands[row];
+                    float score = h.z - Mathf.Abs(h.y - 1.35f * hb.height / 1.78f) * 1.5f;
+                    if (score > best) { best = score; aimRow[c] = r; }
+                }
+            }
+            bodyRifle = lib.FindBody("rifle");
+            bodyRugger = lib.FindBody("rugger");
+
             buckets = new Bucket[lib.bodies.Length * 4];
             for (int b = 0; b < buckets.Length; b++) buckets[b] = new Bucket();
         }
@@ -219,7 +240,11 @@ namespace Horde
 
         // What sort of infected: most are plain. Brutes are huge; bloaters burst; screamers drive the rest on;
         // the armoured shrug off small arms.
-        public const int Plain = 0, Brute = 1, Bloater = 2, Screamer = 3, Armoured = 4, Thrower = 5;
+        // INVASION: Plain = Endo, Brute = Whale mech, Bloater = Rugger, Screamer = Uplink, Armoured = Plated Endo,
+        // Thrower = HODL-Killer (heavy laser), Gunner = Rifle Endo (laser infantry). See Docs/INVASION.md.
+        public const int Plain = 0, Brute = 1, Bloater = 2, Screamer = 3, Armoured = 4, Thrower = 5, Gunner = 6;
+        // The firing pose of each attack clip: the row where the right hand is furthest forward at chest height.
+        float[] aimRow;
         readonly byte[] sort = new byte[Max];
         readonly float[] rage = new float[Max], scream = new float[Max];
         // Asleep on their feet until something wakes them; how long left climbing over a wall, and how high.
@@ -244,7 +269,7 @@ namespace Horde
         readonly List<Vector3> blasts = new List<Vector3>();
         bool stepping;
         public bool Defer(Vector3 blast) { if (stepping) blasts.Add(blast); return stepping; }
-        int bodyPolice, bodyPatient, clipScream;
+        int bodyPolice, bodyPatient, clipScream, bodyRifle = -1, bodyRugger = -1;
 
         public float Facing(int i) { return face[i]; }
         public float Pace(int i) { return attacking[i] || flinch[i] > 0 ? 0f : spd[i]; }
@@ -446,12 +471,14 @@ namespace Horde
             }
             if (what == Bloater)
             {
-                body[i] = (byte)bruteBody;
+                // A Rugger: its own squat body where the library has one (Horde > Build Robots), else the mech's.
+                body[i] = (byte)(bodyRugger >= 0 ? bodyRugger : bruteBody);
                 size[i] = Rng.Sim.Range(1.12f, 1.2f);
                 runner[i] = false;
                 walkClip[i] = (short)lameSet[Rng.Sim.Range(0, lameSet.Length)];
                 spd[i] = clips[walkClip[i]].pace * size[i] * stride[bruteBody] * 1.8f;
             }
+            else if (what == Gunner && bodyRifle >= 0) body[i] = (byte)bodyRifle;
             else if (what == Armoured) { body[i] = (byte)bodyPolice; RunWith(i, clipHeavy); }
             else if (what == Thrower) { body[i] = (byte)Mathf.Max(0, lib.FindBody("worker")); size[i] = Rng.Sim.Range(1.15f, 1.22f); RunWith(i, clipThrowRun); }
             else if (what == Screamer) { body[i] = (byte)bodyPatient; RunWith(i, clipScreamRun); }
@@ -925,6 +952,7 @@ namespace Horde
             }
 
             tickNo++;
+            game.LaserTickStart();
             var heard = game.noise;
             if (heard.Count > 0)
             {
@@ -1006,30 +1034,50 @@ namespace Horde
                 {
                     // It throws at what it cannot reach (helicopters, men on roofs), and from SpitReach at men in the
                     // open and MG nests, over any wall: it stands and throws until they are gone. Above 50 it is winding up.
+                    // INVASION: a HODL-Killer. The wind-up is the same; what it lets go is a heavy beam (Game.FireLaser).
                     scream[i] -= dt;
                     if (scream[i] > 50f)
                     {
                         if (scream[i] < 100f)
                         {
-                            game.ThrowRock(new Vector3(x, 1.7f * size[i], z));
+                            float bearing = game.FireLaser(x, z, 1.9f * size[i], true);
+                            if (!float.IsNaN(bearing)) face[i] = bearing;
                             scream[i] = Rng.Sim.Range(4f, 6.5f);
-                            // Stands its ground till the next throw.
-                            if (game.SpitTarget(x, z, Game.SpitReach + 3f, out _) || game.HighTarget(x, z, 34f) != null) flinch[i] = scream[i];
+                            // Stands its ground till the next shot.
+                            if (game.LaserMarkNear(x, z, true, out _)) flinch[i] = scream[i];
                         }
                     }
                     else if (scream[i] <= 0)
                     {
-                        Unit high = game.HighTarget(x, z, 34f);
                         scream[i] = 0.8f;
-                        Vector3 hp2 = Vector3.zero;
-                        bool aim = high != null || game.SpitTarget(x, z, Game.SpitReach, out hp2);
-                        if (aim)
+                        Vector3 hp2;
+                        if (game.CanLook && game.LaserMarkNear(x, z, true, out hp2))
                         {
-                            if (high != null) hp2 = high.transform.position;
                             face[i] = Mathf.Atan2(hp2.x - x, hp2.z - z) * Mathf.Rad2Deg;
                             flinch[i] = 0.9f;
                             scream[i] = 100.4f;
                             SetClip(i, atkClip[i], false);
+                        }
+                    }
+                }
+                else if (sort[i] == Gunner)
+                {
+                    // A Rifle Endo: near the defence (the route map says so) it looks for a mark every 0.8 s, and with one
+                    // in reach and in sight it stands and fires a bolt every gunEvery to gunEvery + gunEveryMore seconds.
+                    scream[i] -= dt;
+                    if (scream[i] <= 0)
+                    {
+                        scream[i] = 0.8f;
+                        if (!sleep[i] && grid.dist[ci] < Game.gunLook && game.CanLook)
+                        {
+                            float bearing = game.FireLaser(x, z, 1.4f * size[i], false);
+                            if (!float.IsNaN(bearing))
+                            {
+                                face[i] = bearing;
+                                scream[i] = Game.gunEvery + Rng.Sim.Value() * Game.gunEveryMore;
+                                flinch[i] = scream[i];
+                                if (anim) SetClip(i, atkClip[i], false);
+                            }
                         }
                     }
                 }
@@ -1181,7 +1229,7 @@ namespace Horde
                     mz /= len;
                     float heading = Mathf.Atan2(mx, mz) * Mathf.Rad2Deg;
                     // A spitter winding up or standing to throw keeps facing what it aims at.
-                    if (sort[i] != Thrower || flinch[i] <= 0) face[i] = Mathf.MoveTowardsAngle(face[i], heading, (running ? 300f : 200f) * dt);
+                    if (sort[i] != Thrower && sort[i] != Gunner || flinch[i] <= 0) face[i] = Mathf.MoveTowardsAngle(face[i], heading, (running ? 300f : 200f) * dt);
                     if (dozing) want = spd[i] * 0.22f;
                     else if (!biting)
                     {
@@ -1191,7 +1239,7 @@ namespace Horde
                         want = spd[i] * slowF * hurry * game.rush;
                         if (anim) want = Mathf.Min(want, natural * maxRate);
                         if (rage[i] > 0) want = Mathf.Min(want * 1.45f, natural * maxRate * 1.2f);
-                        if (flinch[i] > 0) want *= sort[i] == Screamer || sort[i] == Thrower ? 0f : 0.3f;
+                        if (flinch[i] > 0) want *= sort[i] == Screamer || sort[i] == Thrower || sort[i] == Gunner ? 0f : 0.3f;
                         vx = mx * want;
                         vz = mz * want;
                     }
@@ -1263,8 +1311,14 @@ namespace Horde
                 {
                     flinch[i] -= dt;
                     // A spitter keeps its throw through a hit; shot while running, it reels like the rest.
-                    if (clipA[i] != clipHit && clipA[i] != clipScream && (sort[i] != Thrower || clipA[i] != atkClip[i])) { SetClip(i, clipHit, false); timeA[i] = 3f; }
+                    if (clipA[i] != clipHit && clipA[i] != clipScream && (sort[i] != Thrower && sort[i] != Gunner || clipA[i] != atkClip[i])) { SetClip(i, clipHit, false); timeA[i] = 3f; }
                     targetRate = 1.5f;
+                    // A shooter holds its firing pose (drawn only: the clip's time is the picture's).
+                    if ((sort[i] == Gunner || sort[i] == Thrower) && clipA[i] == atkClip[i] && aimRow != null)
+                    {
+                        timeA[i] = Mathf.MoveTowards(timeA[i], aimRow[clipA[i]], dt * fps * 2.5f);
+                        targetRate = 0f;
+                    }
                 }
                 else if (biting)
                 {
@@ -1681,6 +1735,7 @@ namespace Horde
                 case Bloater: return new Vector4(t.x * 0.75f, t.y * 1.25f, t.z * 0.5f, t.w);
                 case Armoured: return new Vector4(t.x * 0.55f, t.y * 0.62f, t.z * 0.8f, t.w);
                 case Thrower: return new Vector4(t.x * 1.15f, t.y * 0.8f, t.z * 0.6f, t.w);
+                case Gunner: return new Vector4(t.x * 0.9f, t.y * 0.95f, t.z * 1.05f, t.w);
                 case Screamer: return new Vector4(t.x * 2.0f, t.y * 1.75f, t.z * 1.7f, t.w);
             }
             return rage[i] > 0 ? new Vector4(t.x * 1.35f, t.y * 0.85f, t.z * 0.8f, t.w) : t;

@@ -224,6 +224,50 @@ namespace Horde
             Add(h);
         }
 
+        // INVASION: a machine's laser bolt, start to end at once: a hot core and a wide soft glow along the whole line,
+        // a flash at the muzzle, and red sparks where it lands (scorch and a puff on a miss). Red for a Rifle Endo, a
+        // thicker orange-white for a HODL-Killer. Drawn only.
+        public void Beam(Vector3 a, Vector3 b, bool heavy, bool hit)
+        {
+            if (Bench.Blind || game == null || game.cam == null) return;
+            Vector3 d = b - a;
+            float len = d.magnitude;
+            if (len < 0.1f) return;
+            Vector3 way = d / len;
+            var cam = game.cam;
+            float dist = Vector3.Distance(cam.transform.position, a + d * 0.5f);
+            float m = 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * dist / Mathf.Max(240, Screen.height);
+            float r = Mathf.Max(heavy ? 0.08f : 0.045f, (heavy ? 3.6f : 2.4f) * m);
+            float life = heavy ? 0.24f : 0.16f;
+            Vector3 hot = heavy ? new Vector3(9f, 3.2f, 1.4f) : new Vector3(8f, 0.55f, 0.45f);
+            Vector3 soft = heavy ? new Vector3(2.6f, 0.7f, 0.2f) : new Vector3(2.4f, 0.12f, 0.1f);
+            var c = New(a + d * 0.5f, life, Tile(Dot));
+            c.kind = 3; c.lies = 1; c.glow = 1; c.v = way * 0.001f; c.along = len; c.r0 = r; c.r1 = r * 0.6f; c.thick = 3f; c.fadeIn = 0; c.fadeOut = 0.45f;
+            c.c0 = hot; c.c1 = hot * 0.6f;
+            Add(c);
+            var g = New(a + d * 0.5f, life * 1.3f, Tile(Dot));
+            g.kind = 3; g.lies = 1; g.glow = 1; g.v = way * 0.001f; g.along = len; g.r0 = r * 3.2f; g.r1 = r * 2f; g.thick = 1.5f; g.fadeIn = 0; g.fadeOut = 0.3f; g.a = 0.55f;
+            g.c0 = soft; g.c1 = soft * 0.4f;
+            Add(g);
+            var f = New(a, 0.09f, Tile(Dot));
+            f.kind = 3; f.glow = 1; f.r0 = r * 4f; f.r1 = r * 6f; f.c0 = hot; f.c1 = soft; f.fadeIn = 0; f.fadeOut = 0.2f;
+            Add(f);
+            if (hit) MetalSparks(b, heavy ? 6 : 3, heavy ? new Vector3(8f, 3.5f, 1.2f) : new Vector3(8f, 1.2f, 0.6f));
+            else { var s = New(b, 0.18f, Tile(Dot)); s.kind = 3; s.glow = 1; s.r0 = r * 3f; s.r1 = r * 5f; s.c0 = hot * 0.7f; s.c1 = soft; s.fadeIn = 0; Add(s); }
+        }
+
+        // Sparks off metal: a few short bright streaks thrown out and falling. Drawn only.
+        public void MetalSparks(Vector3 p, int n, Vector3 hot)
+        {
+            if (Bench.Blind) return;
+            for (int i = 0; i < n; i++)
+            {
+                var c = New(p, R(0.12f, 0.32f), Tile(Streak));
+                c.kind = 3; c.lies = 1; c.v = new Vector3(R(-6f, 6f), R(2f, 7f), R(-6f, 6f)); c.along = 0.02f; c.fall = 9.8f; c.r0 = 0.045f; c.r1 = 0.02f; c.glow = 1; c.c0 = hot; c.c1 = new Vector3(3f, 1f, 0.2f); c.thick = 2.5f; c.fadeIn = 0;
+                Add(c);
+            }
+        }
+
         // Exhaust from an engine: a small, thin, grey-blue puff that drifts off (no glow in it, so it is not taken for fire).
         public void Exhaust(Vector3 p, float size, float life)
         {

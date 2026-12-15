@@ -464,6 +464,7 @@ namespace Horde
             owed = 0;
             elapsed = 0;
             horde.Reset();
+            boltsFired = boltsHit = boltsCovered = boltsTick = looksTick = 0;
             noise.Clear();
             bursts.Clear();
             killPay = strayPay = cardCarry = holdCarry = 0;
@@ -2211,6 +2212,7 @@ namespace Horde
             for (int i = 0; i < nades.Count; i++) { var n = nades[i]; f.Add(n.from); f.Add(n.to); f.Add(n.k); f.Add(n.dur); f.Add(n.radius); f.Add(n.damage); f.Add(n.src); }
             f.Add(rocks.Count);
             for (int i = 0; i < rocks.Count; i++) { var r = rocks[i]; f.Add(r.from); f.Add(r.to); f.Add(r.k); f.Add(r.dur); f.Add(!ReferenceEquals(r.at, null) ? r.at.id : 0); f.Add(r.st != null ? r.st.id : 0); }
+            HashLasers(ref f);
             f.Add(bombRuns.Count);
             for (int i = 0; i < bombRuns.Count; i++) { var b = bombRuns[i]; f.Add(b.at); f.Add(b.axis); f.Add(b.wait); f.Add(b.k); }
             f.Add(bursts.Count);

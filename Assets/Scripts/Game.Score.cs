@@ -24,7 +24,7 @@ namespace Horde
     {
         // ---- every number of the score, for the bench (-tune lines like Game.scBrute=30) ----------------------
         // A kill of the wave's, by kind, times the multiplier.
-        public static int scPlain = 1, scRunner = 2, scArmoured = 3, scSpitter = 5, scBloater = 5, scScreamer = 8, scBrute = 25;
+        public static int scPlain = 1, scRunner = 2, scArmoured = 3, scSpitter = 5, scGunner = 3, scBloater = 5, scScreamer = 8, scBrute = 25;
         // Once a wave, times the wave's number: cleared; no men lost; no wall, gun or building lost though they were
         // bitten; the post not touched; cleared fast (up to scFast); each kind of weapon past the first scArsenalFree
         // that made scArsenalKills kills in it, or scArsenalShare percent of the wave's bodies once that is more (so a
@@ -167,6 +167,7 @@ namespace Horde
                 case ZombieHorde.Screamer: return scScreamer;
                 case ZombieHorde.Armoured: return scArmoured;
                 case ZombieHorde.Thrower: return scSpitter;
+                case ZombieHorde.Gunner: return scGunner;
                 default: return runner ? scRunner : scPlain;
             }
         }

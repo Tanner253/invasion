@@ -77,3 +77,5 @@ Copied from the Zona project (the AR-15 is credited above).
 - This work is based on "Benelli M3 Tactical" (https://sketchfab.com/3d-models/benelli-m3-tactical-1eaea0239fdf43ad92eb276fbf9c60dd) by Amapsis (https://sketchfab.com/Amapsis) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (here: shotgun)
 - M32 MGL (old version) by ardickasaretas (https://sketchfab.com/ardickasaretas), Sketchfab Standard licence (here: launcher; its files are kept out of this repository)
 - Helicopter rotor: "UH-60 Black Hawk helicopter hover loop 1" by qubodup, https://freesound.org/s/854493/ (CC0 on its page, read 2026-11-28)
+
+INVASION machine sounds: steel struck (m_hit to m_hit_6), metal footsteps (m_step to m_step_5), a creak (m_creak) and steel coming down (m_break) were copied from Zona's `public/assets/sounds` and keep the credits above (Impact Sounds by Kenney, CC0; 100 CC0 metal and wood SFX by rubberduck, CC0; "Big falling debris crash" by xkeril, https://freesound.org/s/703247/, CC0). Lasers, servos, power-downs, scanner chirps and the Uplink's broadcast are synthesised in `Assets/Scripts/MachineSfx.cs`.
