@@ -24,11 +24,13 @@ Post: the word the game already uses ("Hold the cordon"). Their guns are ordinar
 
 **The robots** (internal ids keep SWARMED's names, see `ZombieHorde.cs`):
 
+The [Drone close-up](img/drone.png) and [lineup](img/robots.png) are Unity renders. The Drone uses 9,904 triangles up close, 1,332 at midrange and 376 at distance.
+
 | Kind (id) | Name in game | Body | Role |
 |---|---|---|---|
-| Plain | **Drone** | factory-white shell, a helmet with one amber visor slit and a stub antenna, dark chest bands | the mass of every wave: walks or runs in and tears at men, walls and doors |
+| Plain | **Drone** | polished silver chassis, paired red optics, segmented spine and exposed shoulder links | the mass of every wave: walks or runs in and tears at men, walls and doors |
 | Plain, fast | **Sprinter** | the Drone, run cycle | the SWARMED runner share, unchanged |
-| Gunner (new, 6) | **Zapper** | gunmetal Drone with a red visor, a plasma rifle on its right forearm, a backpack cell | laser infantry: stops at 18 m and fires red bolts at men, the post and nests |
+| Gunner (new, 6) | **Zapper** | cool steel Drone with paired red optics, a plasma rifle on its right forearm, a backpack cell | laser infantry: stops at 18 m and fires red bolts at men, the post and nests |
 | Thrower | **Mooner** | hunched heavy frame with a shoulder cannon (it shoots "to the moon": the beam arcs up at roofs and aircraft) | heavy laser: stops at 26 m, slow heavy beam; reaches men on roofs and helicopters, smashes nests |
 | Armoured | **Ironclad** | armour plates over chest, thighs and shins | shrugs off small arms (x0.35, as SWARMED's armoured) |
 | Screamer | **Uplink** | thin frame with a dish on its back | broadcasts an overclock: every machine nearby comes on faster (SWARMED's scream) |

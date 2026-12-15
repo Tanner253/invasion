@@ -108,8 +108,10 @@ Shader "Horde/Crowd"
                 // INVASION: a machine's texture marks what glows (eyes, cores, muzzles) with alpha under a half.
                 half4 rawTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
                 half glow = _CrowdGlow * step(rawTex.a, 0.5);
-                surfaceData.metallic = _CrowdGlow * 0.55;
-                surfaceData.smoothness = lerp(surfaceData.smoothness, 0.5, _CrowdGlow);
+                // Atlas alpha .75 marks polished panels. Leave joints and human uniforms alone.
+                half chrome = _CrowdGlow * step(0.6, rawTex.a) * step(rawTex.a, 0.9);
+                surfaceData.metallic = lerp(surfaceData.metallic, 0.82, chrome);
+                surfaceData.smoothness = lerp(surfaceData.smoothness, 0.78, chrome);
 
                 float4 tint = UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdTint);
                 float gore = UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdAnim).w;
@@ -129,7 +131,7 @@ Shader "Horde/Crowd"
                 float ember = CrowdNoise(input.uv * 37.0 + float2(0.0, _Time.y * 0.9));
                 surfaceData.emission += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, ember);
                 surfaceData.emission += hit * half3(1.0, 0.9, 0.78) * 0.9;
-                surfaceData.emission += glow * rawTex.rgb * 3.0 * saturate(1.0 - abs(tint.a) * 1.5);
+                surfaceData.emission += glow * rawTex.rgb * 5.0 * saturate(1.0 - abs(tint.a) * 1.5);
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
@@ -140,6 +142,14 @@ Shader "Horde/Crowd"
                 InitializeBakedGIData(input, inputData);
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                if (chrome > 0.0)
+                {
+                    float3 reflected = reflect(-inputData.viewDirectionWS, inputData.normalWS);
+                    half skyline = saturate(1.0 - abs(reflected.y - 0.12) * 6.0);
+                    half strip = saturate(1.0 - abs(reflected.x + 0.52) * 9.0);
+                    half3 sky = half3(.19,.27,.39) * smoothstep(-.04,.22,reflected.y);
+                    color.rgb += (sky + .54 * skyline * skyline + half3(.94,.84,.72)*strip*strip) * (1-burn)*(1-blood)*saturate(1+tint.a);
+                }
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
                 if (_HordeThermal > 0.5)
                 {
@@ -361,6 +371,8 @@ Shader "Horde/Crowd"
                 }
                 half4 rawTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
                 half glow = _CrowdGlow * step(rawTex.a, 0.5);
+                // Atlas alpha .75 marks polished panels. Leave joints and human uniforms alone.
+                half chrome = _CrowdGlow * step(0.6, rawTex.a) * step(rawTex.a, 0.9);
                 half3 albedo = rawTex.rgb * _BaseColor.rgb;
                 albedo = CrowdDress(albedo, i.tint.rgb, _CrowdDull);
                 float gore = i.extra.a, blood = 0;
@@ -380,8 +392,17 @@ Shader "Horde/Crowd"
                 // A little sheen, more where it is wet.
                 half spec = pow(saturate(dot(n, normalize(sun.direction + view))), lerp(18.0, 40.0, _CrowdGlow)) * (0.05 + 0.3 * blood + 0.55 * _CrowdGlow);
                 half3 c = albedo * (lit + HordeAmbient(n) + i.extra.rgb) + lit * spec;
+                if (chrome > 0.0)
+                {
+                    float3 reflected = reflect(-view, n);
+                    half edgeLight = 1.0 - saturate(dot(n, view));
+                    half band = saturate(1.0 - abs(reflected.y - 0.12) * 6.0);
+                    half3 sky = HordeAmbient(reflected) + half3(0.24, 0.32, 0.44) * smoothstep(-0.04, 0.22, reflected.y);
+                    half polish = (1.0 - burn) * (1.0 - blood) * saturate(1.0 + i.tint.a);
+                    c += polish * (sky * (0.45 + edgeLight * edgeLight) + 0.44 * band * band + lit * spec - 0.28 * c);
+                }
                 if (burn > 0.01) c += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, CrowdNoise(i.uv * 37.0 + float2(0.0, _Time.y * 0.9)));
-                c += glow * rawTex.rgb * 3.0 * saturate(1.0 - abs(i.tint.a) * 1.5);
+                c += glow * rawTex.rgb * 5.0 * saturate(1.0 - abs(i.tint.a) * 1.5);
                 c = lerp(c, half3(1.0, 0.92, 0.8), hit * 0.7);
                 return half4(HordeFog(c, length(_WorldSpaceCameraPos - i.ws)), 1);
             }
