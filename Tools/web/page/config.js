@@ -9,4 +9,4 @@
 //          'wss://relay.example.com/relay'   another host
 //   build  The id of this build. The server issues tickets only for builds it lists (HORDE_BUILDS),
 //          and co-op players must all have the same one.
-window.HORDE = { api: '', relay: '', build: 'inv2' };
+window.HORDE = { api: '', relay: '', build: 'inv3' };
