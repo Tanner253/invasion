@@ -146,8 +146,9 @@ namespace Horde
             if (Application.platform == RuntimePlatform.WebGLPlayer) Tier = tier;
             splats = new[] { MeshGen.Splat(1), MeshGen.Splat(2), MeshGen.Splat(3) };
             for (int i = 0; i < 6; i++) blood[i] = new Matrix4x4[MaxBlood / 3];
-            bloodMat = Mats.Lit(Palette.Blood, 0.75f);
-            var parkBlood = new Color(0.36f, 0.015f, 0.02f);
+            // INVASION: what a machine leaves on the ground is oil and scorch, not blood.
+            bloodMat = Mats.Lit(new Color(0.045f, 0.045f, 0.05f), 0.75f);
+            var parkBlood = new Color(0.04f, 0.04f, 0.042f);
             bloodParkMat = Mats.Lit(parkBlood, 0.8f);
             if (Mats.HasDecal)
             {
@@ -155,8 +156,8 @@ namespace Horde
                 // instancing was stripped, see Mats.Flat), and at full strength they laid a bright red carpet.
                 decalQuad = MeshGen.GroundQuad(1.8f);
                 bloodMats = new Material[6];
-                for (int i = 0; i < 3; i++) bloodMats[i] = Mats.Decal(TexGen.Splatter(40 + i), Palette.A(new Color(0.16f, 0.03f, 0.026f), 0.7f));
-                for (int i = 0; i < 3; i++) bloodMats[BloodPark + i] = Mats.Decal(TexGen.Splatter(40 + i), Palette.A(new Color(0.14f, 0.025f, 0.02f), 0.72f));
+                for (int i = 0; i < 3; i++) bloodMats[i] = Mats.Decal(TexGen.Splatter(40 + i), Palette.A(new Color(0.03f, 0.03f, 0.034f), 0.7f));
+                for (int i = 0; i < 3; i++) bloodMats[BloodPark + i] = Mats.Decal(TexGen.Splatter(40 + i), Palette.A(new Color(0.025f, 0.025f, 0.028f), 0.72f));
             }
             for (int i = 0; i < head.Length; i++) head[i] = -1;
 
@@ -586,7 +587,7 @@ namespace Horde
             if (gore) AddBlood(x + Random.Range(-0.5f, 0.5f), z + Random.Range(-0.5f, 0.5f), Random.Range(0.6f, 1.7f));
             // Most of the dead leave a dark pool where they lie (drawn with the rest of the blood, instanced).
             else if (Random.value < 0.3f) AddBlood(x + offX[i] + Random.Range(-0.3f, 0.3f), z + offZ[i] + Random.Range(-0.3f, 0.3f), Random.Range(0.45f, 0.8f));
-            if (gore) game.fx.Blood(new Vector3(x, 1.1f, z));
+            if (gore) game.fx.Wreck(new Vector3(x, 1.1f, z));
             game.sfx.ZombieDie(new Vector3(x, 0, z));
             if (!uncounted)
             {
@@ -1748,14 +1749,16 @@ namespace Horde
         // of one pale mass. From the body's own view-only seed, so its corpse keeps the same clothes.
         static readonly Vector3[] dyes =
         {
-            new Vector3(1.00f, 0.91f, 0.74f),   // old khaki
-            new Vector3(0.68f, 0.79f, 0.98f),   // washed denim
-            new Vector3(0.80f, 0.87f, 0.58f),   // olive drab
-            new Vector3(1.00f, 0.66f, 0.54f),   // rust, or old blood
-            new Vector3(0.88f, 0.72f, 0.56f),   // mud
-            new Vector3(0.78f, 0.81f, 0.88f),   // slate
-            new Vector3(0.97f, 0.87f, 0.58f),   // mustard
-            new Vector3(0.64f, 0.62f, 0.60f),   // soot
+            // INVASION: the same seed picks a finish of the metal instead of a grimy dye: bright chrome, cool steel,
+            // warm brass-tinted steel, gunmetal, blued steel, dusty, scorched and pale titanium.
+            new Vector3(1.00f, 1.00f, 1.00f),
+            new Vector3(0.86f, 0.92f, 1.02f),
+            new Vector3(1.04f, 0.95f, 0.82f),
+            new Vector3(0.70f, 0.72f, 0.76f),
+            new Vector3(0.78f, 0.86f, 1.06f),
+            new Vector3(0.95f, 0.90f, 0.82f),
+            new Vector3(0.62f, 0.60f, 0.58f),
+            new Vector3(1.06f, 1.05f, 1.00f),
         };
 
         // plain: false for the specials, whose coats (Coat) are their colour: only the brightness varies on them.

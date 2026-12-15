@@ -23,6 +23,8 @@ namespace Horde.EditorTools
         {
             Import("crowd", "Assets/Crowd/Gen", "Assets/Crowd/Tex", "Assets/Resources/Crowd/Library.asset");
             Import("soldiers", "Assets/Crowd/GenSoldiers", "Assets/Crowd/TexSoldiers", "Assets/Resources/Crowd/Soldiers.asset");
+            // INVASION: the crowd's bodies become machines (RobotBodies.cs).
+            RobotBodies.Build();
         }
 
         static void Import(string folder, string gen, string texDir, string libPath)

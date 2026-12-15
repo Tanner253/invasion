@@ -309,15 +309,18 @@ namespace Horde
             }
         }
 
-        // A round in a body: a dark red puff thrown out of its back, and a drop or two falling.
+        // A round in a machine (INVASION): sparks off the metal and a wisp of grey smoke, never blood.
         void Hit(Vector3 p, Vector3 dir, float k)
         {
-            var red = new Vector3(0.16f, 0.008f, 0.006f);
-            Puff(p + dir * 0.15f, dir * R(1.2f, 2.2f) + Vector3.up * R(0.2f, 0.8f), 0.08f * k, R(0.32f, 0.5f) * k, R(0.3f, 0.45f), red * 1.4f, red * 0.8f, 0.8f, 4f, 0.6f);
-            var c = New(p, R(0.3f, 0.5f), Tile(Clod + Random.Range(0, 3)));
-            c.v = dir * R(1f, 2.5f) + new Vector3(R(-0.6f, 0.6f), R(0.8f, 2f), R(-0.6f, 0.6f)); c.fall = 9.8f; c.drag = 0.5f; c.r0 = 0.06f * k; c.r1 = 0.22f * k;
-            c.c0 = c.c1 = red; c.thick = 3f; c.floor = 0; c.soft = 0.15f; c.fadeOut = 0.5f; c.fadeIn = 0.01f;
-            Add(c);
+            var grey = new Vector3(0.2f, 0.2f, 0.21f);
+            Puff(p + dir * 0.15f, dir * R(0.8f, 1.6f) + Vector3.up * R(0.3f, 0.9f), 0.06f * k, R(0.25f, 0.4f) * k, R(0.3f, 0.45f), grey, grey * 0.8f, 0.5f, 4f, 0.2f);
+            for (int i = 0; i < 3; i++)
+            {
+                var c = New(p, R(0.08f, 0.2f), Tile(Streak));
+                Vector3 v = (-dir * R(1.5f, 4f) + new Vector3(R(-3f, 3f), R(1f, 4f), R(-3f, 3f)));
+                c.kind = 3; c.lies = 1; c.v = v; c.along = 0.02f; c.fall = 9.8f; c.r0 = 0.04f * k; c.r1 = 0.018f * k; c.glow = 1; c.c0 = new Vector3(8f, 5f, 2f); c.c1 = new Vector3(3f, 1.2f, 0.3f); c.thick = 2.5f; c.fadeIn = 0;
+                Add(c);
+            }
         }
 
         // A round into the street: a flick of dust, now and then a spark off the stone.
@@ -550,17 +553,35 @@ namespace Horde
         }
 
         // A bloater going: a burst of filth and a bank of gas that hangs.
+        // INVASION: a machine coming apart where it falls: a shower of sparks, a few dark plates and bolts thrown
+        // out, and a puff of black smoke. Drawn only.
+        public void Wreck(Vector3 p)
+        {
+            if (Bench.Blind) return;
+            MetalSparks(p, 5, new Vector3(8f, 4.5f, 1.6f));
+            var metal = new Vector3(0.16f, 0.165f, 0.18f);
+            for (int i = 0; i < 3; i++)
+            {
+                var c = New(p, R(0.45f, 0.8f), Tile(Clod + Random.Range(0, 3)));
+                c.v = new Vector3(R(-2.2f, 2.2f), R(2f, 4f), R(-2.2f, 2.2f)); c.fall = 9.8f; c.drag = 0.6f; c.r0 = 0.07f; c.r1 = R(0.16f, 0.26f); c.c0 = c.c1 = metal; c.thick = 3f; c.floor = 0; c.soft = 0.05f; c.fadeOut = 0.6f; c.fadeIn = 0.02f; c.spin = R(-8f, 8f);
+                Add(c);
+            }
+            Puff(p, new Vector3(R(-0.5f, 0.5f), R(0.6f, 1.2f), R(-0.5f, 0.5f)), 0.15f, R(0.6f, 1.0f), R(0.6f, 1.1f), new Vector3(0.05f, 0.05f, 0.055f), new Vector3(0.09f, 0.09f, 0.1f), 0.5f, 2f, -0.2f);
+        }
+
+        // INVASION: a Rugger's reactor going up: sparks, hot plates and black smoke (was a bloater's filth).
         public void Filth(Vector3 p)
         {
-            var dark = new Vector3(0.10f, 0.11f, 0.02f);
+            MetalSparks(p + Vector3.up, 14, new Vector3(9f, 5f, 1.8f));
+            var dark = new Vector3(0.07f, 0.07f, 0.075f);
             for (int i = 0; i < 7; i++)
             {
                 var c = New(p + Vector3.up, R(0.6f, 1f), Tile(Clod + Random.Range(0, 3)));
-                c.v = new Vector3(R(-4f, 4f), R(3f, 6f), R(-4f, 4f)); c.fall = 9.8f; c.r0 = 0.3f; c.r1 = R(0.9f, 1.6f); c.c0 = c.c1 = i % 2 == 0 ? dark : new Vector3(0.13f, 0.02f, 0.01f); c.thick = 3f; c.floor = 0; c.soft = 0.15f;
+                c.v = new Vector3(R(-4f, 4f), R(3f, 6f), R(-4f, 4f)); c.fall = 9.8f; c.r0 = 0.3f; c.r1 = R(0.9f, 1.6f); c.c0 = c.c1 = i % 2 == 0 ? dark : new Vector3(0.9f, 0.35f, 0.06f); c.thick = 3f; c.floor = 0; c.soft = 0.15f;
                 Add(c);
             }
             for (int i = 0; i < 9; i++)
-                Puff(p + Random.insideUnitSphere + Vector3.up * 0.8f, new Vector3(R(-2f, 2f), R(0.3f, 1.4f), R(-2f, 2f)), 0.6f, R(1.8f, 2.8f), R(2.4f, 4f), new Vector3(0.16f, 0.20f, 0.04f), new Vector3(0.22f, 0.24f, 0.10f), 0.5f, 1.8f, 0.02f);
+                Puff(p + Random.insideUnitSphere + Vector3.up * 0.8f, new Vector3(R(-2f, 2f), R(0.3f, 1.4f), R(-2f, 2f)), 0.6f, R(1.8f, 2.8f), R(2.4f, 4f), new Vector3(0.07f, 0.07f, 0.075f), new Vector3(0.14f, 0.14f, 0.15f), 0.5f, 1.8f, 0.02f);
         }
 
         // Smoke left behind by something flying.

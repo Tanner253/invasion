@@ -12,7 +12,7 @@
 
 TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
 float4 _BaseColor;
-float _CrowdDull, _HordeThermal;
+float _CrowdDull, _CrowdGlow, _HordeThermal;
 float4 _HordeSky, _HordeEquator, _HordeGround;
 float4 _HordeFlashAt[4], _HordeFlash[4];   // xyz place, w 1 / range^2; rgb light
 

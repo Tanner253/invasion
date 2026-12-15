@@ -228,126 +228,154 @@ MonoBehaviour:
   - name: office
     kind: zombie
     lods:
-    - {fileID: 4300000, guid: fec3a28e0cc018a4c85003638813a7f9, type: 2}
-    - {fileID: 4300000, guid: 3f995a7632e78c842b33c629d480ad50, type: 2}
-    - {fileID: 4300000, guid: d67cd1b298c251547a662878f710fe86, type: 2}
+    - {fileID: 4300000, guid: 11466865e6a4a164689b694541cbfb98, type: 2}
+    - {fileID: 4300000, guid: b62406f557651714bbb53d307691ecb0, type: 2}
+    - {fileID: 4300000, guid: baecc18e55c68234299d5554565081f0, type: 2}
     mats:
-    - {fileID: 2100000, guid: 16b49a66be4a8824aaf2e79052590e9d, type: 2}
-    - {fileID: 2100000, guid: 9ab882420ff95a1478b716849f470ad7, type: 2}
-    - {fileID: 2100000, guid: 4753b09f7a763f64d998da4bf895d1b8, type: 2}
+    - {fileID: 2100000, guid: b2af4712fde43aa4bb801f8efc958f07, type: 2}
+    - {fileID: 2100000, guid: 0a9ccab08b1ddc0439fc31db20622010, type: 2}
+    - {fileID: 2100000, guid: 40792055e6e75394ea941059b5d33df6, type: 2}
     anim: {fileID: 2800000, guid: 1121519a25460df4b9cffde278b55a26, type: 2}
-    albedo: {fileID: 2800000, guid: bf2edc8ced54894438bab525eec108f3, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.78
     hands: []
   - name: woman
     kind: zombie
     lods:
-    - {fileID: 4300000, guid: 62beff5984faabe41909feb2a84e442e, type: 2}
-    - {fileID: 4300000, guid: 170bb4eceaa27e4468e479c15f09f5b4, type: 2}
-    - {fileID: 4300000, guid: 974f597be153ee4499ad57ce75371213, type: 2}
+    - {fileID: 4300000, guid: 212632166d584b74fb9379dfdeb4dfb2, type: 2}
+    - {fileID: 4300000, guid: 1e411cdf83d5aff4c94b7dd37216c85e, type: 2}
+    - {fileID: 4300000, guid: 36f5e244ad4bcd246a2934f7e07e8e83, type: 2}
     mats:
-    - {fileID: 2100000, guid: b89274c70db60a14eb93d697cf7d49b2, type: 2}
-    - {fileID: 2100000, guid: bfe2015acd67fc442ab3e68a4be10c86, type: 2}
-    - {fileID: 2100000, guid: fc4fb937db3b7fa45971609922217df0, type: 2}
+    - {fileID: 2100000, guid: 4bbe5df809560d849b53132a906ae432, type: 2}
+    - {fileID: 2100000, guid: 36d53af2ead3f314087f34e633bc90e3, type: 2}
+    - {fileID: 2100000, guid: ed21303213dbb6148bbc90b6b71d58dc, type: 2}
     anim: {fileID: 2800000, guid: 420d322991739c345946626e428c4983, type: 2}
-    albedo: {fileID: 2800000, guid: 42e068a1074a4a04f93a5ede646adc5a, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.66
     hands: []
   - name: worker
-    kind: zombie
+    kind: special
     lods:
-    - {fileID: 4300000, guid: a962431398544c94e9b6c5b1b869069b, type: 2}
-    - {fileID: 4300000, guid: bbcfb306b90a5c3429ffefe710ed901f, type: 2}
-    - {fileID: 4300000, guid: d5e622d9a3182e241b7438b5a853cef9, type: 2}
+    - {fileID: 4300000, guid: 147c2b2dab29fef4389142a643ea6811, type: 2}
+    - {fileID: 4300000, guid: e7f0253359b211e45822b75fcf9ab712, type: 2}
+    - {fileID: 4300000, guid: e147b3a94a8bdf04cb44b2523d8de853, type: 2}
     mats:
-    - {fileID: 2100000, guid: e7202213e8c297f429839222ffd01a9d, type: 2}
-    - {fileID: 2100000, guid: 0bc2ed7eca9c3dd4088a060b2ff2fff5, type: 2}
-    - {fileID: 2100000, guid: 31dec3c458c6dac4d8e8a8b434ea0180, type: 2}
+    - {fileID: 2100000, guid: 18a6d610eeedc6742872d5b41e597cc3, type: 2}
+    - {fileID: 2100000, guid: 83f755232d674cf49af1864ddb28355d, type: 2}
+    - {fileID: 2100000, guid: 38b97a1908aae8b428d2ea5a0eecf4f2, type: 2}
     anim: {fileID: 2800000, guid: aa0f89199f77be24eb3171a40c597258, type: 2}
-    albedo: {fileID: 2800000, guid: 5f5bece52e8d57c4089a0edb75fe4955, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.8
     hands: []
   - name: nurse
     kind: zombie
     lods:
-    - {fileID: 4300000, guid: 40ad274ef74d9cd408b31c5d3149379f, type: 2}
-    - {fileID: 4300000, guid: 7cd2760b6a405d3479a95c060c9df4b1, type: 2}
-    - {fileID: 4300000, guid: a1026d2fe24b5e4439abfc9b1ca92153, type: 2}
+    - {fileID: 4300000, guid: d1fb947fc8155e345a65b5bf77320a0d, type: 2}
+    - {fileID: 4300000, guid: c8dfb2dfb13453f4fa3e812961849ce2, type: 2}
+    - {fileID: 4300000, guid: 67a95acbe937b314ab876c3afc7fc037, type: 2}
     mats:
-    - {fileID: 2100000, guid: 6d7162856708d8a4588e00353dab8552, type: 2}
-    - {fileID: 2100000, guid: 0c1fc094cf25a8c48a58747f11bbbc28, type: 2}
-    - {fileID: 2100000, guid: a92058cc9a4fc1745b0ca01459ee95f6, type: 2}
+    - {fileID: 2100000, guid: e5c54d5c77a70be4b90cf32acd68eee2, type: 2}
+    - {fileID: 2100000, guid: 07546e9f8db3d3746a7e98f08b350162, type: 2}
+    - {fileID: 2100000, guid: 6260bc09835fe844cac0f19b429db853, type: 2}
     anim: {fileID: 2800000, guid: 33d8217dac11082459a3c31e8bb5cdcc, type: 2}
-    albedo: {fileID: 2800000, guid: d54eabf3eba4c1a4bbe6a58155546b6c, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.65
     hands: []
   - name: big
-    kind: zombie
+    kind: special
     lods:
-    - {fileID: 4300000, guid: 9a12fd7e3a06c51418759174a52361d9, type: 2}
-    - {fileID: 4300000, guid: 5a932ca209c730c469856bbabe92065c, type: 2}
-    - {fileID: 4300000, guid: 1c5c65b06f62d614a9152e8d0e0e1e88, type: 2}
+    - {fileID: 4300000, guid: a47c1e1c0d9253348b74a499321f5aa5, type: 2}
+    - {fileID: 4300000, guid: 695316042bce8c44781627d58718ffe0, type: 2}
+    - {fileID: 4300000, guid: 9b4d745eec760e34c898e5271b84fc75, type: 2}
     mats:
-    - {fileID: 2100000, guid: b0e3063355433da4f81f8d69d1bc46bf, type: 2}
-    - {fileID: 2100000, guid: 9a98cae7a0178244684d14afe0183830, type: 2}
-    - {fileID: 2100000, guid: 6aa1deea115348e4db5bfbbf82ce3a9c, type: 2}
+    - {fileID: 2100000, guid: cd525270f1423114c9a6c2a506fc00d8, type: 2}
+    - {fileID: 2100000, guid: 4e72f97e130827e4ba78bf04f98d1e91, type: 2}
+    - {fileID: 2100000, guid: 950a58735a9161a47b48caec79cd4766, type: 2}
     anim: {fileID: 2800000, guid: 33e4e983549b9be449a0c6b183b1f219, type: 2}
-    albedo: {fileID: 2800000, guid: ab0f2e7f03808cc4db3e9da4a0ac013d, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.86
     hands: []
   - name: teen
     kind: zombie
     lods:
-    - {fileID: 4300000, guid: dbe3b5db25f2a5b4882ec4a545941a76, type: 2}
-    - {fileID: 4300000, guid: eb80987fea9aa834bbe5a7a5e71e44d8, type: 2}
-    - {fileID: 4300000, guid: 41dee7a2864df3d4baf1e1b61a9e198a, type: 2}
+    - {fileID: 4300000, guid: 00dcbd80c475d824e9cb0e79ae313a1b, type: 2}
+    - {fileID: 4300000, guid: 819f37bb0b341f04bbe26bd611342f1a, type: 2}
+    - {fileID: 4300000, guid: 402558d9d4bd1204fb9b81ee82b513f0, type: 2}
     mats:
-    - {fileID: 2100000, guid: 51dcd8755a814c74b85fa5294eeb7935, type: 2}
-    - {fileID: 2100000, guid: e78d8bb9ced3263459a3d9625e1fa85b, type: 2}
-    - {fileID: 2100000, guid: a78b3060391dc204d95a7eeee84ae1b4, type: 2}
+    - {fileID: 2100000, guid: 6ec6d90d38919a640b65aa3ce060f3a5, type: 2}
+    - {fileID: 2100000, guid: 8a7e1e3f19f9087499065f3da0377834, type: 2}
+    - {fileID: 2100000, guid: 277b67001ef9efd468d4cbf9fd535279, type: 2}
     anim: {fileID: 2800000, guid: 23dbc4eccc2c3b44f8c20811967723aa, type: 2}
-    albedo: {fileID: 2800000, guid: 7aaec855b591ea64fb8b38c15d746702, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.72
     hands: []
   - name: police
-    kind: zombie
+    kind: special
     lods:
-    - {fileID: 4300000, guid: eb0b5371816fe8b45a622bf6406d1e36, type: 2}
-    - {fileID: 4300000, guid: 21dba5e9460a0864ab3b583d209ac3f8, type: 2}
-    - {fileID: 4300000, guid: 5b880907ad0ab444cb07a6015ecddeeb, type: 2}
+    - {fileID: 4300000, guid: 59bcf98093511d6449ca8e82f00fc3e3, type: 2}
+    - {fileID: 4300000, guid: 3d597bc1a6c76f1418ab936be4644f7f, type: 2}
+    - {fileID: 4300000, guid: a7f29c103839cfa44a1947e488f75dca, type: 2}
     mats:
-    - {fileID: 2100000, guid: 7cf515cd65b9fb54c95f208624b3bdfb, type: 2}
-    - {fileID: 2100000, guid: c8ba159277455154395b960770296c99, type: 2}
-    - {fileID: 2100000, guid: 7c0e593db1a9c5840a09be6e8dd24e2b, type: 2}
+    - {fileID: 2100000, guid: 525ce63cbf30fc9438dbec2af2d9cbc0, type: 2}
+    - {fileID: 2100000, guid: 1e82e00a7868df840b99d76044880e3c, type: 2}
+    - {fileID: 2100000, guid: 6e45ae752a2e8544bb94df9761ad9ce2, type: 2}
     anim: {fileID: 2800000, guid: 215373625c7eadb4aa94d17f0dfa0d59, type: 2}
-    albedo: {fileID: 2800000, guid: 771fc2d9a30b7f04dbfd22789a8a3aae, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.8
     hands: []
   - name: patient
-    kind: zombie
+    kind: special
     lods:
-    - {fileID: 4300000, guid: 14819ce47d0acdb4cad062d9bbc4d7f7, type: 2}
-    - {fileID: 4300000, guid: 33908faacb3e966498508c50e0067bbc, type: 2}
-    - {fileID: 4300000, guid: ac9bc6090a624ed4090e029accf1c388, type: 2}
+    - {fileID: 4300000, guid: 26345742b43d2a74d885e2787af31495, type: 2}
+    - {fileID: 4300000, guid: ea35c6a72a57279468ec63bc3a2d6ff7, type: 2}
+    - {fileID: 4300000, guid: 37c2ccfc059927e4186c18945b6d8558, type: 2}
     mats:
-    - {fileID: 2100000, guid: 9142b822470c0d8488d93de865baab7a, type: 2}
-    - {fileID: 2100000, guid: 40e3461909853a046a9f3798049cb707, type: 2}
-    - {fileID: 2100000, guid: e038f29b007518a42b5d952583057189, type: 2}
+    - {fileID: 2100000, guid: 52818fa8297d8a44ba29257372995f64, type: 2}
+    - {fileID: 2100000, guid: f6b795c73c87336429727a1136e0a6e3, type: 2}
+    - {fileID: 2100000, guid: 8f7af3bd71f47e448ac86eb00a913458, type: 2}
     anim: {fileID: 2800000, guid: 4ea7403d7d6a12e4793967f17284e615, type: 2}
-    albedo: {fileID: 2800000, guid: a14eede5be69cf04c9b8af025b8b9690, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.68
     hands: []
   - name: hoodie
     kind: zombie
     lods:
-    - {fileID: 4300000, guid: 4d8fa94314de6694d876b738197d6496, type: 2}
-    - {fileID: 4300000, guid: b829664054d449e4c81515b1c4d5fc02, type: 2}
-    - {fileID: 4300000, guid: aeeafbd9ec436fd43b8d8cfacd6408bf, type: 2}
+    - {fileID: 4300000, guid: 425380bb3bef855448097eb10eed3eaa, type: 2}
+    - {fileID: 4300000, guid: 30559bf51d6e4a74b8bc49735f62ac5f, type: 2}
+    - {fileID: 4300000, guid: 81feadbbf2194f84f99b8396005cd7c4, type: 2}
     mats:
-    - {fileID: 2100000, guid: 4a250a4cc55af524d9fc42f9f5ccd10c, type: 2}
-    - {fileID: 2100000, guid: ccd876d74896e544c83db27b7bcda794, type: 2}
-    - {fileID: 2100000, guid: f13ac7eceaf07c941ae1f05d9c51d3e3, type: 2}
+    - {fileID: 2100000, guid: 38720f56acccea44fa0c548cf1abf002, type: 2}
+    - {fileID: 2100000, guid: a24d54a79309e384b960e8b4750745c1, type: 2}
+    - {fileID: 2100000, guid: f009fb9a197fc3a429fe287e72b1ba7a, type: 2}
     anim: {fileID: 2800000, guid: ff9f1b2e95625f042abf63bd9b1f1c46, type: 2}
-    albedo: {fileID: 2800000, guid: a86f7048a4ed249478ea682cb3a5332d, type: 3}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
     height: 1.78
+    hands: []
+  - name: rifle
+    kind: gunner
+    lods:
+    - {fileID: 4300000, guid: 73467cdc459898b449eb31f159ead8b8, type: 2}
+    - {fileID: 4300000, guid: e1bd0eb52f2e02449a622778df9b63ef, type: 2}
+    - {fileID: 4300000, guid: 28017478c717c61439115244781cd989, type: 2}
+    mats:
+    - {fileID: 2100000, guid: 99527c6e316359d448dfb1957064fa69, type: 2}
+    - {fileID: 2100000, guid: 019492bbee5e1ef40a0b8bbd289e879b, type: 2}
+    - {fileID: 2100000, guid: c0e0d3bf1813274419945739264011b5, type: 2}
+    anim: {fileID: 2800000, guid: 1121519a25460df4b9cffde278b55a26, type: 2}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
+    height: 1.78
+    hands: []
+  - name: rugger
+    kind: special
+    lods:
+    - {fileID: 4300000, guid: 83c1ca3f5dfbbd94e9ed2fcbf3bb68f7, type: 2}
+    - {fileID: 4300000, guid: e9f85593b7fe31a458b68597994c4cd5, type: 2}
+    - {fileID: 4300000, guid: 8f6f65544b974684d8af6a8be7700604, type: 2}
+    mats:
+    - {fileID: 2100000, guid: ea4d8a155aba78f4082ca0574826254f, type: 2}
+    - {fileID: 2100000, guid: 06f126e1935d98648bf454a5263aee65, type: 2}
+    - {fileID: 2100000, guid: ad1dacce5619b154fa4a601433a575b5, type: 2}
+    anim: {fileID: 2800000, guid: 33e4e983549b9be449a0c6b183b1f219, type: 2}
+    albedo: {fileID: 2800000, guid: 1f4192ee2e07f8f41939ca4b1a84138d, type: 2}
+    height: 1.86
     hands: []

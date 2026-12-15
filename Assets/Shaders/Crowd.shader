@@ -18,6 +18,7 @@ Shader "Horde/Crowd"
         _CrowdAnim("Frame rows", Vector) = (0, 0, 0, 0)
         _CrowdTint("Tint", Color) = (1, 1, 1, 0)
         _CrowdDull("Dulling", Range(0, 1)) = 0
+        _CrowdGlow("Machine glow", Range(0, 1)) = 0
         [HideInInspector] _Surface("__surface", Float) = 0.0
         [HideInInspector] _Cull("__cull", Float) = 2.0
     }
@@ -63,7 +64,7 @@ Shader "Horde/Crowd"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             #include "CrowdSkin.hlsl"
 
-            float _CrowdDull;
+            float _CrowdDull, _CrowdGlow;
             float _HordeThermal;
 
             struct CrowdAttributes
@@ -104,16 +105,21 @@ Shader "Horde/Crowd"
 
                 SurfaceData surfaceData;
                 InitializeStandardLitSurfaceData(input.uv, surfaceData);
+                // INVASION: a machine's texture marks what glows (eyes, cores, muzzles) with alpha under a half.
+                half4 rawTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                half glow = _CrowdGlow * step(rawTex.a, 0.5);
+                surfaceData.metallic = _CrowdGlow * 0.55;
+                surfaceData.smoothness = lerp(surfaceData.smoothness, 0.5, _CrowdGlow);
 
                 float4 tint = UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdTint);
                 float gore = UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdAnim).w;
                 // Weeks of dirt, then each body's own clothes (CrowdSkin.hlsl).
                 surfaceData.albedo = CrowdDress(surfaceData.albedo, tint.rgb, _CrowdDull);
-                // Blood spreads over a body as it takes damage.
+                // Oil and scorch spread over a body as it takes damage (INVASION: no blood).
                 float blotch = CrowdNoise(input.uv * 34.0) * 0.55 + CrowdNoise(input.uv * 91.0) * 0.45;
                 float edge = 1.0 - gore * 0.62;
                 float blood = smoothstep(edge, edge + 0.22, blotch) * step(0.02, gore);
-                surfaceData.albedo = lerp(surfaceData.albedo, half3(0.06, 0.007, 0.006), blood * 0.85);
+                surfaceData.albedo = lerp(surfaceData.albedo, half3(0.035, 0.033, 0.03), blood * 0.85);
                 surfaceData.smoothness = lerp(surfaceData.smoothness, 0.6, blood);
                 // Burning: the body chars and embers crawl over it.
                 // An alpha over 2 is a body just hit (ZombieHorde HitFlash): a white flash instead of the burn.
@@ -123,6 +129,7 @@ Shader "Horde/Crowd"
                 float ember = CrowdNoise(input.uv * 37.0 + float2(0.0, _Time.y * 0.9));
                 surfaceData.emission += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, ember);
                 surfaceData.emission += hit * half3(1.0, 0.9, 0.78) * 0.9;
+                surfaceData.emission += glow * rawTex.rgb * 3.0 * saturate(1.0 - abs(tint.a) * 1.5);
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
@@ -138,7 +145,7 @@ Shader "Horde/Crowd"
                 {
                     // White hot: the infected glow, a little unevenly; our own men carry strobes.
                     half rim = 0.75 + 0.25 * saturate(dot(inputData.normalWS, inputData.viewDirectionWS));
-                    half heat = _CrowdDull > 0.5 ? lerp(1.35, 0.10, saturate(-tint.a)) * rim : (frac(_Time.y * 1.6) < 0.35 ? 5.0 : 0.9);
+                    half heat = _CrowdDull > 0.5 || _CrowdGlow > 0.5 ? lerp(1.35, 0.10, saturate(-tint.a)) * rim : (frac(_Time.y * 1.6) < 0.35 ? 5.0 : 0.9);
                     color.rgb = heat.xxx * lerp(0.8, 1.0, saturate(tint.r));
                 }
                 color.a = 1.0;
@@ -349,17 +356,19 @@ Shader "Horde/Crowd"
                 if (_HordeThermal > 0.5)
                 {
                     half rim = 0.75 + 0.25 * saturate(dot(n, view));
-                    half heat = _CrowdDull > 0.5 ? lerp(1.35, 0.10, saturate(-i.tint.a)) * rim : (frac(_Time.y * 1.6) < 0.35 ? 5.0 : 0.9);
+                    half heat = _CrowdDull > 0.5 || _CrowdGlow > 0.5 ? lerp(1.35, 0.10, saturate(-i.tint.a)) * rim : (frac(_Time.y * 1.6) < 0.35 ? 5.0 : 0.9);
                     return half4(heat.xxx * lerp(0.8, 1.0, saturate(i.tint.r)), 1);
                 }
-                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
+                half4 rawTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
+                half glow = _CrowdGlow * step(rawTex.a, 0.5);
+                half3 albedo = rawTex.rgb * _BaseColor.rgb;
                 albedo = CrowdDress(albedo, i.tint.rgb, _CrowdDull);
                 float gore = i.extra.a, blood = 0;
                 if (gore > 0.02)
                 {
                     float blotch = CrowdNoise(i.uv * 34.0) * 0.55 + CrowdNoise(i.uv * 91.0) * 0.45, edge = 1.0 - gore * 0.62;
                     blood = smoothstep(edge, edge + 0.22, blotch);
-                    albedo = lerp(albedo, half3(0.06, 0.007, 0.006), blood * 0.85);
+                    albedo = lerp(albedo, half3(0.035, 0.033, 0.03), blood * 0.85);
                 }
                 // An alpha over 2 is a body just hit (ZombieHorde HitFlash): a white flash instead of the burn.
                 half hit = saturate(i.tint.a - 2.0);
@@ -369,9 +378,10 @@ Shader "Horde/Crowd"
                 half ndl = saturate(dot(n, sun.direction));
                 half3 lit = sun.color * (ndl * sun.shadowAttenuation);
                 // A little sheen, more where it is wet.
-                half spec = pow(saturate(dot(n, normalize(sun.direction + view))), 18.0) * (0.05 + 0.3 * blood);
+                half spec = pow(saturate(dot(n, normalize(sun.direction + view))), lerp(18.0, 40.0, _CrowdGlow)) * (0.05 + 0.3 * blood + 0.55 * _CrowdGlow);
                 half3 c = albedo * (lit + HordeAmbient(n) + i.extra.rgb) + lit * spec;
                 if (burn > 0.01) c += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, CrowdNoise(i.uv * 37.0 + float2(0.0, _Time.y * 0.9)));
+                c += glow * rawTex.rgb * 3.0 * saturate(1.0 - abs(i.tint.a) * 1.5);
                 c = lerp(c, half3(1.0, 0.92, 0.8), hit * 0.7);
                 return half4(HordeFog(c, length(_WorldSpaceCameraPos - i.ws)), 1);
             }
