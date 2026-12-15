@@ -169,7 +169,12 @@ namespace Horde
             hq.RegisterCallback<PointerDownEvent>(e => { game.rig.Home(); ctrl.Pick(game.hq); e.StopPropagation(); });
             var hqRow = Ui.Box(hq, "hq-row");
             hqText = Ui.Text(hqRow, "", "hq-text dim sh");
-            hqFill = Ui.Box(Ui.Box(hq, "hq-bar"), "hq-fill");
+            var track = Ui.Box(Ui.Box(hq, "hq-bar"), "hq-track");
+            hqTrail = Ui.Box(track, "hq-trail");
+            hqFill = Ui.Box(track, "hq-fill");
+            postWarning = Ui.Box(null, "post-warning");
+            play.Insert(0, postWarning);
+            Ui.Show(postWarning, false);
             speedBtn = Ui.Button(right, "1x", "tool", () => game.CycleSpeed());
             speedBtn.hold = on => { if (on) ShowInfo(L.T("GAME SPEED"), game.speed.ToString("0.#") + "x", (game.SlowAllowed ? L.T("How fast the fight runs: 0.5x, 1x, 2x or 3x. Each press goes to the next.") : L.T("How fast the fight runs: 1x, 2x or 3x. Each press goes to the next.")) + (Ui.Touch ? "" : L.T(" Key: L.")), null); else HideInfo(); };
             fullBtn = Ui.Button(right, "", "tool desk-only", Ui.Fullscreen);
@@ -963,9 +968,7 @@ namespace Horde
             shownSupply = Mathf.MoveTowards(shownSupply, game.supply, Mathf.Max(60f, Mathf.Abs(game.supply - shownSupply) * 6f) * dt);
             Ui.Set(supplyText, Mathf.RoundToInt(shownSupply).ToString());
             float hq = Mathf.Clamp01(game.hq.hp / game.hq.maxHp);
-            shownHq = Mathf.Lerp(shownHq, hq, 1f - Mathf.Exp(-8f * dt));
-            hqFill.style.width = Length.Percent(100f * shownHq);
-            hqFill.style.backgroundColor = Color.Lerp(Red, Green, shownHq);
+            UpdatePost(hq, dt);
             shownMeter = Mathf.MoveTowards(shownMeter, game.MeterFill, 2f * dt);
             meterFill.style.width = Length.Percent(100f * shownMeter);
             if (multFlash > 0)

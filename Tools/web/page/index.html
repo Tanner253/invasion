@@ -11,31 +11,42 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<meta property="og:title" content="INVASION">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.skynetinvasion.fun/">
+<meta property="og:image" content="https://www.skynetinvasion.fun/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.skynetinvasion.fun/og-image.jpg">
 <style>
 html,body{margin:0;height:100%;background:#030202;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:"Arial Narrow",Arial,Helvetica,sans-serif;color:#EEE5E5}
 #unity-canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;background:#030202;outline:none;touch-action:none}
 #load,#turn{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#030202;text-align:center;padding:0 24px;box-sizing:border-box}
-#name{font-size:clamp(36px,9vh,64px);font-weight:bold;letter-spacing:.06em}
-#bar{width:min(420px,80vw);height:6px;background:#3A211E;margin:26px 0 14px}
-#fill{height:100%;width:0;background:#E60016;transition:width .2s}
-#note{font-size:16px;color:#8C7C7A;max-width:46ch;line-height:1.5}
 #turn{display:none;z-index:3;font-size:18px;line-height:1.5}
 #load,#turn{padding: max(10px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 #turn i{display:block;width:84px;height:48px;border:3px solid #E60016;border-radius:8px;margin-bottom:36px}
 #turn i:after{content:"";display:block;width:30%;height:3px;border-radius:3px;background:#E60016;margin:40px auto 0}
 @media(prefers-reduced-motion:no-preference){#turn i{animation:rotate-hint 2.8s ease-in-out infinite}@keyframes rotate-hint{0%,15%{transform:rotate(-90deg)}50%,90%{transform:rotate(0)}100%{opacity:0}}}
-#progress{font-size:15px;font-weight:bold;letter-spacing:.1em;color:#FF4A4A;font-variant-numeric:tabular-nums;margin-bottom:12px}
-#note{color:#B9A8A6;overflow-wrap:anywhere}
-#retry{margin-top:12px;background:#E60016;color:#FFFFFF;border:0;border-radius:5px;font:bold 24px Arial;min-width:72px;min-height:44px}
-@media(max-height:340px){#bar{margin:12px 0 8px}#note{font-size:14px}#progress{margin-bottom:6px}}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
 </style>
 <link rel="stylesheet" href="overlay.css">
+<link rel="stylesheet" href="launch.css">
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<div id="load"><div id="name">INVASION</div><div id="bar"><div id="fill"></div></div><div id="progress" aria-hidden="true">0%</div><div id="note" role="status" data-t="Loading. The first visit downloads the game; after that it is kept by your browser.">Loading. The first visit downloads the game; after that it is kept by your browser.</div><button id="retry" hidden aria-labelledby="note">↻</button></div>
+<div id="load">
+  <div id="sky" aria-hidden="true"></div>
+  <div id="launch-panel">
+    <div id="name">INVASION</div>
+    <div id="telemetry">
+      <span aria-hidden="true" id="signal"></span>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="progress" aria-hidden="true">0%</div>
+    </div>
+    <div id="note" role="status" data-t="Loading. The first visit downloads the game; after that it is kept by your browser.">Loading. The first visit downloads the game; after that it is kept by your browser.</div>
+    <button id="retry" hidden aria-labelledby="note">↻</button>
+  </div>
+</div>
 <div id="turn"><i></i><span data-t="Turn your phone on its side to play.">Turn your phone on its side to play.</span></div>
 <div id="safe"></div>
 <script src="lang-data.js"></script>
@@ -73,7 +84,13 @@ window.addEventListener('beforeunload', function (e) { if (running && location.s
 window.hordeProgress = function (p) { if (retry.hidden) { advance(70 + p * 30); noteText(HX_L.T('Preparing the graphics. This is slow only the first time.')); } };
 window.hordeReady = function () {
   running = true;
-  load.style.display = 'none';
+  advance(100);
+  // Release the poster texture after the title has taken over.
+  if (load.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    load.style.pointerEvents = 'none';
+    var fade = load.animate([{opacity:1}, {opacity:0}], {duration:360, easing:'ease-out'});
+    fade.onfinish = fade.oncancel = function () { load.style.display = 'none'; };
+  } else load.style.display = 'none';
   canvas.focus({preventScroll:true});
   away();
   // The replay worker (?replay) waits for this hook; the game answers through its window.hordeReplayResult.

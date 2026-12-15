@@ -1,0 +1,78 @@
+/* INVASION: the cover is a wave-100 frame from its own trailer (og-image.jpg); the top of it is the street. */
+#load {
+  isolation: isolate;
+  overflow: hidden;
+  align-items: flex-start;
+  text-align: left;
+  background: radial-gradient(ellipse at 78% 65%, #3a0608 0, #0c0505 37%, #030202 75%);
+}
+#sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 40vw);
+  z-index: -2;
+  background: linear-gradient(90deg, #030202 0%, rgba(3,2,2,.89) 26%, rgba(3,2,2,.18) 68%),
+              linear-gradient(0deg, #070303, transparent 31%),
+              url(og-image.jpg) center top / 100% auto no-repeat;
+  mask-image: linear-gradient(black 76%, transparent);
+  -webkit-mask-image: linear-gradient(black 76%, transparent);
+}
+#load::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px),
+              radial-gradient(ellipse at 60% 46%, transparent 44%, #0009 100%);
+  z-index: -1;
+}
+#launch-panel {
+  margin-left: min(5vw, 8vh);
+  width: min(76vw, 66vh, 630px);
+  max-width: 88%;
+}
+#name {
+  font: 400 min(11vw, 11vh, 104px)/1.12 "Inv Display", Impact, sans-serif;
+  color: #f2e9e9;
+  letter-spacing: .025em;
+  text-shadow: 0 0 14px rgba(230,0,22,.75), 0 3px 18px #000a;
+  width: fit-content;
+}
+#name::after {
+  content: "";
+  display: block;
+  height: clamp(4px, .85vh, 10px);
+  margin: .045em .035em 0;
+  background: repeating-linear-gradient(45deg, #E60016 0 8px, transparent 8px 13px);
+}
+#telemetry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(16px, 5vh, 48px) 0 9px;
+}
+#signal {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4a4a;
+  box-shadow: 0 0 10px #e60016;
+}
+#bar { flex: 1; height: 5px; background: #e6001630; }
+#fill { height: 100%; width: 0; background: linear-gradient(90deg,#8a0010,#ff3b3b); }
+#progress { font: 700 clamp(16px,2.4vh,24px)/1 "Inv Mono",monospace; color: #ff4a4a; font-variant-numeric: tabular-nums; }
+#note { color: #e6d8d8; font: 400 clamp(14px,1.9vh,18px)/1.4 "Inv Mono","Horde Text",Arial,sans-serif; min-height: 2.8em; overflow-wrap: anywhere; }
+#retry { margin-top: 10px; background: #E60016; color: #ffffff; border: 0; cursor: pointer; font: bold 24px Arial; min-width: 72px; min-height: 44px; }
+@media (max-aspect-ratio: 4/3) {
+  #launch-panel { margin-top: 20vh; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #launch-panel { width: 51vw; }
+  #name { font-size: min(8vw, 14vh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sky { animation: approach 18s ease-out both; transform-origin: 72% 15%; }
+  #fill { transition: width .25s ease-out; }
+  #signal { animation: carrier 1.8s ease-in-out infinite alternate; }
+  @keyframes approach { from { transform: scale(1.07); } to { transform: scale(1); } }
+  @keyframes carrier { from { opacity: .42; } to { opacity: 1; } }
+}

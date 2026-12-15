@@ -65,3 +65,9 @@ Ranked by how much each one hurts a new player's first 15 minutes, then by the o
 - Simulated a keyboard by shrinking the viewport to 844 × 170 with the address input focused. Tapping the check mark dismissed input and kept the screen open without starting a run.
 - Two local WebGL verifier passes with seed 3, rules 1 and no orders both ended on wave 3, tick 9865, score 3509, hash 40b7c4a57013a801. Opening pace results are in BALANCE_HARD section 6.
 - Run the page startup tests with `node --test Tools/web/launch.test.mjs`. Physical iPhone and iPad Safari performance, keyboard behaviour and background recovery remain unverified.
+
+## 2026-12-15 First impressions and Command Post damage
+
+- Local WebGL build passed. Chrome captured the loading screen, title, ranked screen and post alarm at 844 × 390 with touch emulation, plus the desktop title at 1440 × 900. Ranked buttons were 44–46 CSS pixels high. The post alarm was triggered using Probe.Lose after Probe.Begin had raised the maximum health for testing.
+- Editor Play mode at 812 × 375 with simulated safe insets. At 46% health, the bar measured 30.5 of 66 units and the damage trail fell from 66 to 30.5. At 20.5% with reduced motion, both bars were 13.5 units. The warning remained visible.
+- Two fresh WebGL replays of the previous seed 3 no-order check matched wave 3, tick 9865, score 3509 and hash 40b7c4a57013a801. All six page startup tests passed.

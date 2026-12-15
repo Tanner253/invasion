@@ -7,6 +7,27 @@ namespace Horde
     // top bar, and what the supply counter gained or spent. Only drawn: it reads the game and never writes it.
     public partial class Hud
     {
+        VisualElement postWarning, hqTrail;
+        float lastHp = 1f, damageHold;
+
+        // The solid bar is exact. Leave a pale trace of a recent hit, then let it catch up.
+        void UpdatePost(float hp, float dt)
+        {
+            if (hp < lastHp && shownHq <= lastHp) damageHold = 0.32f;
+            if (hp > lastHp || Ui.Calm) { shownHq = hp; damageHold = 0f; }
+            else if (damageHold > 0f) damageHold -= dt;
+            else shownHq = Mathf.MoveTowards(shownHq, hp, dt * 0.55f);
+            lastHp = hp;
+            hqTrail.style.width = Length.Percent(100f * shownHq);
+            hqFill.style.width = Length.Percent(100f * hp);
+            hqFill.style.backgroundColor = hp <= 0.25f ? Red : hp <= 0.55f ? Amber : Green;
+            bool alarm = game.PostHit && hp < 1f;
+            hqText.EnableInClassList("hit", alarm);
+            Ui.Show(postWarning, alarm && !game.Held);
+            if (alarm)
+                postWarning.style.opacity = Ui.Calm ? 0.65f : 0.72f + 0.22f * Mathf.Cos(Time.unscaledTime * 4f);
+        }
+
         // ---- the callout -----------------------------------------------------------------------
 
         VisualElement callout;

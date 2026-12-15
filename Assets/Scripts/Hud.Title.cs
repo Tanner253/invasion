@@ -128,16 +128,17 @@ namespace Horde
             UpdateFront(dt);
 
             // Grain: the noise jumps a few times a second; the sweep rolls down the picture every nine seconds.
-            if ((tJitterT -= dt) <= 0f)
+            if (!Ui.Calm && (tJitterT -= dt) <= 0f)
             {
                 tJitterT = 0.07f;
                 tGrain.style.translate = new Translate(-tDice.Next(0, 128), -tDice.Next(0, 128));
             }
             float h = tFx.layout.height;
-            if (!float.IsNaN(h)) tSweep.style.translate = new Translate(0, Mathf.Repeat(t / 9f, 1f) * (h + 240f) - 240f);
+            Ui.Show(tSweep, !Ui.Calm);
+            if (!Ui.Calm && !float.IsNaN(h)) tSweep.style.translate = new Translate(0, Mathf.Repeat(t / 9f, 1f) * (h + 240f) - 240f);
 
             // LIVE blinks; the timecode runs (hours, minutes, seconds, frames).
-            tDot.style.opacity = Mathf.Repeat(t, 1.2f) < 0.75f ? 1f : 0.15f;
+            tDot.style.opacity = Ui.Calm || Mathf.Repeat(t, 1.2f) < 0.75f ? 1f : 0.15f;
             if ((tCodeT -= dt) <= 0f)
             {
                 tCodeT = 1f / 12f;
@@ -149,7 +150,7 @@ namespace Horde
                 Ui.Set(tCount, ((long)tInfected).ToString("N0"));
             }
             // The threat breathes, red.
-            float p = 0.5f + 0.5f * Mathf.Sin(t * 2.4f);
+            float p = Ui.Calm ? 1f : 0.5f + 0.5f * Mathf.Sin(t * 2.4f);
             tThreatV.style.color = Color.Lerp(new Color(0.55f, 0.12f, 0.1f), Red, p);
 
             // The radio: a line typed out, held, cleared, the next.
@@ -163,10 +164,10 @@ namespace Horde
             string line = Tx(RadioLines[tLine]);
             if (tTyped < line.Length && tRadioT <= 0f)
             {
-                tTyped++;
+                tTyped = Ui.Calm ? line.Length : tTyped + 1;
                 tRadioT = tTyped >= line.Length ? 4.5f : 0.035f;
             }
-            bool caret = tTyped < line.Length || Mathf.Repeat(t, 0.9f) < 0.5f;
+            bool caret = !Ui.Calm && (tTyped < line.Length || Mathf.Repeat(t, 0.9f) < 0.5f);
             Ui.Set(tRadio, line.Substring(0, tTyped) + (caret ? "_" : "<alpha=#00>_"));
 
             // Now and then the name misbehaves for a moment: offset copies in red and amber, a jolt, a flicker.
@@ -216,7 +217,10 @@ namespace Horde
                 {
                     float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
                     float d = Mathf.Sqrt(dx * dx * 0.8f + dy * dy * 1.1f);
-                    t.SetPixel(x, y, new Color(0.01f, 0.01f, 0.01f, Mathf.SmoothStep(0f, 0.78f, Mathf.InverseLerp(0.55f, 1.35f, d))));
+                    // Let the centre of the street stay bright while the menu sits in shade.
+                    float edge = Mathf.SmoothStep(0f, 0.78f, Mathf.InverseLerp(0.55f, 1.35f, d));
+                    float shade = Mathf.SmoothStep(0.76f, 0f, Mathf.InverseLerp(-0.92f, 0.08f, dx));
+                    t.SetPixel(x, y, new Color(0.018f, 0.025f, 0.024f, 1f - (1f - edge) * (1f - shade)));
                 }
             t.Apply();
             return t;

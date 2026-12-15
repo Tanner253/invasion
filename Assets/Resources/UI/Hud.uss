@@ -61,6 +61,10 @@ Plate { --fill: rgba(10, 6, 6, 0.80); --edge: rgba(238, 229, 229, 0.20); --cut: 
 .hq-row { flex-direction: row; justify-content: space-between; margin-bottom: 3px; }
 .hq-text { white-space: nowrap; font-size: 13px; letter-spacing: 2px; }
 .hq-bar { height: 8px; background-color: rgba(0, 0, 0, 0.65); padding: 1px; }
+.hq-track { flex-grow: 1; }
+.hq-trail { position: absolute; left: 0; top: 0; bottom: 0; background-color: rgb(255, 234, 188); }
+.hq-text.hit { color: rgb(255, 143, 110); }
+.post-warning { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-width: 3px; border-color: rgba(242, 75, 42, 0.85); }
 .hq-fill { height: 6px; width: 100%; background-color: rgb(146, 190, 106); }
 .kills { font-size: 22px; margin-right: 16px; white-space: nowrap; }
 .kills-l { font-size: 12px; margin-right: 6px; letter-spacing: 2px; }

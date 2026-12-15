@@ -69,14 +69,16 @@
 }
 
 .hx-plate {
-  --fill: rgba(12, 6, 6, 0.94); --edge: rgba(238, 229, 229, 0.24); --cut: 1.1em;
+  --fill: linear-gradient(132deg,rgba(42,8,9,.97),rgba(14,6,6,.97) 34%,rgba(8,4,4,.96) 76%,rgba(30,7,8,.97));
+  --edge: rgba(238, 229, 229, 0.28); --cut: 1.1em;
   display: flex; flex-direction: column; width: 100%; max-width: 60em; max-height: 100%;
   padding: 1.4em 1.8em 1.6em;
 }
 .hx-plate.narrow { max-width: 46em; }
 .hx-plate.tall { height: 46em; }
 .hx-head { display: flex; align-items: center; gap: 1.2em; flex: none; margin-bottom: 1em; min-height: var(--ch); }
-.hx-title { font: 400 1.45em/1.15 var(--display); letter-spacing: 0.02em; text-shadow: 0 0 10px rgba(230, 0, 22, 0.8), 0 0 40px rgba(230, 0, 22, 0.4); text-transform: uppercase; white-space: nowrap; }
+.hx-title { font: 400 1.6em/1.12 var(--display); letter-spacing: 0.02em; text-shadow: 0 0 10px rgba(230, 0, 22, 0.8), 0 0 40px rgba(230, 0, 22, 0.4); text-transform: uppercase; overflow-wrap: anywhere; min-width: 0; }
+.hx-title::after { content: ""; display: block; margin-top: .2em; height: 3px; background: repeating-linear-gradient(45deg,var(--amber) 0 5px,transparent 5px 8px); }
 .hx-side { flex: 1 1 auto; min-width: 0; text-align: right; font: 700 1.3em/1.15 var(--cond); color: var(--amber); text-transform: uppercase; }
 .hx-side small { display: block; font: 700 0.68em/1.3 var(--text); color: var(--dim); text-transform: none; letter-spacing: 0; }
 .hx-body { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(238, 229, 229, 0.3) transparent; }
@@ -124,6 +126,12 @@
 .hx-btn:focus { outline: none; }
 .hx-btn:focus-visible { --edge: rgb(255, 77, 70); box-shadow: inset 0 0 0 1px rgb(255, 77, 70); }
 .hx-btn.go:focus-visible { --edge: rgb(255, 220, 215); box-shadow: inset 0 0 0 2px rgb(255, 220, 215); }
+@media (prefers-reduced-motion: no-preference) {
+  .hx-plate { animation: panel-in .18s cubic-bezier(.2,.8,.25,1); }
+  .hx-btn { transition: transform .12s ease-out, border-color .12s ease-out; }
+  .hx-btn:active:not(:disabled) { transform: scale(.975); transition-duration: .04s; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+}
 
 /* ---- text fields ---- */
 .hx-field { --fill: rgba(0, 0, 0, 0.55); --edge: rgba(238, 229, 229, 0.32); --cut: 0.5em; display: flex; align-items: stretch; flex: 1 1 auto; min-width: 0; min-height: var(--ch); }

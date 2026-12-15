@@ -69,3 +69,22 @@ test('fullscreen is optional and a denied request leaves the game usable', async
   page.hordeReady();
   assert.equal(page.document.querySelector('#load').style.display, 'none');
 });
+
+test('the title receives taps immediately, even if the reveal is cancelled', () => {
+  const {page, nodes, orientation} = launch();
+  page.matchMedia = query => query.includes('no-preference') ? {matches: true} : orientation;
+  const fade = {};
+  nodes['#load'].animate = () => fade;
+  page.hordeReady();
+  assert.equal(nodes['#progress'].textContent, '100%');
+  assert.equal(nodes['#load'].style.pointerEvents, 'none');
+  fade.oncancel();
+  assert.equal(nodes['#load'].style.display, 'none');
+});
+
+test('reduced motion skips the reveal', () => {
+  const {page, nodes} = launch();
+  nodes['#load'].animate = () => assert.fail('unexpected animation');
+  page.hordeReady();
+  assert.equal(nodes['#load'].style.display, 'none');
+});
