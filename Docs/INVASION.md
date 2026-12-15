@@ -24,7 +24,7 @@ Post: the word the game already uses ("Hold the cordon"). Their guns are ordinar
 
 **The robots** (internal ids keep SWARMED's names, see `ZombieHorde.cs`):
 
-The [Drone close-up](img/drone.png) and [lineup](img/robots.png) are Unity renders. The Drone uses 9,904 triangles up close, 1,332 at midrange and 376 at distance.
+The [Drone close-up](img/drone.png) and [lineup](img/robots.png) are Unity renders. The Drone uses 19,844 triangles up close, 1,260 at midrange and 376 at distance.
 
 | Kind (id) | Name in game | Body | Role |
 |---|---|---|---|

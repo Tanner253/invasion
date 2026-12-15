@@ -26,13 +26,13 @@ namespace Horde.EditorTools
         static readonly int[] Parent = { -1, 0, 1, 2, 3, 4, 5, 5, 3, 8, 9, 10, 3, 12, 13, 14, 0, 16, 17, 18, 0, 20, 21, 22 };
 
         // The swatches of the atlas (8 x 8 cells of 8 px). Alpha 0 marks a part that glows (Crowd.shader _CrowdGlow).
-        const int Chrome = 0, Gun = 1, Dark = 2, Red = 3, Orange = 4, Armor = 5, Hazard = 6, Blue = 7, Rust = 8, White = 9, Steel = 10;
+        const int Chrome = 0, Gun = 1, Dark = 2, Red = 3, Orange = 4, Armor = 5, Hazard = 6, Blue = 7, Rust = 8, White = 9, Steel = 10, Core = 11;
         static readonly Color[] Swatch =
         {
             new Color(0.84f, 0.89f, 0.95f, 0.75f), new Color(0.25f, 0.26f, 0.29f, 1), new Color(0.085f, 0.085f, 0.095f, 1),
-            new Color(1f, 0.09f, 0.05f, 0), new Color(1f, 0.55f, 0.12f, 0), new Color(0.43f, 0.49f, 0.57f, 0.75f),
+            new Color(.82f, .012f, .006f, 0), new Color(1f, 0.55f, 0.12f, 0), new Color(0.43f, 0.49f, 0.57f, 0.75f),
             new Color(0.82f, 0.62f, 0.10f, 1), new Color(0.25f, 0.6f, 1f, 0), new Color(0.40f, 0.25f, 0.16f, 1),
-            new Color(0.84f, 0.84f, 0.82f, 1), new Color(0.62f, 0.68f, 0.75f, 0.75f),
+            new Color(0.84f, 0.84f, 0.82f, 1), new Color(0.62f, 0.68f, 0.75f, 0.75f), new Color(1f,.48f,.345f,0),
         };
 
         enum Design { Drone, Rifle, Plated, Uplink, Mooner, Rugger, Whale }
@@ -226,7 +226,11 @@ namespace Horde.EditorTools
 
             void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 d, int bone, int sw)
             {
-                Vector3 nn = Vector3.Cross(b - a, c - a).normalized;
+                // Tiny bevels fall below Unity's normalisation cutoff. A zero normal
+                // becomes NaN during skinning and contaminates the bloom chain.
+                Vector3 cross = Vector3.Cross(b - a, c - a);
+                if (cross.sqrMagnitude < 1e-20f) return;
+                Vector3 nn = cross / cross.magnitude;
                 int o = v.Count;
                 v.Add(a); v.Add(b); v.Add(c); v.Add(d);
                 for (int i = 0; i < 4; i++) { n.Add(nn); uv.Add(UvOf(sw)); bw.Add(new Vector4(bone, bone, bone, bone)); ww.Add(new Vector4(1, 0, 0, 0)); }
@@ -235,7 +239,11 @@ namespace Horde.EditorTools
 
             void Tri(Vector3 a, Vector3 b, Vector3 c, int bone, int sw)
             {
-                Vector3 nn = Vector3.Cross(b - a, c - a).normalized;
+                // Tiny bevels fall below Unity's normalisation cutoff. A zero normal
+                // becomes NaN during skinning and contaminates the bloom chain.
+                Vector3 cross = Vector3.Cross(b - a, c - a);
+                if (cross.sqrMagnitude < 1e-20f) return;
+                Vector3 nn = cross / cross.magnitude;
                 int o = v.Count;
                 v.Add(a); v.Add(b); v.Add(c);
                 for (int i = 0; i < 3; i++) { n.Add(nn); uv.Add(UvOf(sw)); bw.Add(new Vector4(bone, bone, bone, bone)); ww.Add(new Vector4(1, 0, 0, 0)); }
@@ -296,10 +304,82 @@ namespace Horde.EditorTools
                 }
             }
 
+            void RingVertex(int bone, int sw, Vector3 p, Vector3 normal, int start, int i, int sides, bool first)
+            {
+                v.Add(p); n.Add(normal); uv.Add(UvOf(sw));
+                bw.Add(new Vector4(bone,bone,bone,bone)); ww.Add(new Vector4(1,0,0,0));
+                if (first) return;
+                int l = start+i, r = start+(i+1)%sides;
+                t.Add(l-sides); t.Add(r-sides); t.Add(r);
+                t.Add(l-sides); t.Add(r); t.Add(l);
+            }
+
+            // Smooth rings on a local frame. Rows specify height, radii and forward offset.
+            public void Loft(int bone, int sw, Vector3 origin, Vector3 right, Vector3 up, Vector3 forward,
+                             int sides, params (float h, float w, float d, float z)[] rows)
+            {
+                int start = v.Count;
+                for (int j = 0; j < rows.Length; j++)
+                {
+                    var row = rows[j];
+                    var prev = rows[Mathf.Max(j-1, 0)];
+                    var next = rows[Mathf.Min(j+1, rows.Length-1)];
+                    for (int i = 0; i < sides; i++)
+                    {
+                        float a = 2f * Mathf.PI * i / sides, x = Mathf.Sin(a), z = Mathf.Cos(a);
+                        Vector3 along = up * (next.h-prev.h) + right * ((next.w-prev.w)*x)
+                            + forward * ((next.d-prev.d)*z + next.z-prev.z);
+                        Vector3 across = right * (row.w*z) - forward * (row.d*x);
+                        Vector3 nn = Vector3.Cross(across, along);
+                        Vector3 p = origin + right*(row.w*x) + forward*(row.z+row.d*z) + up*row.h;
+                        RingVertex(bone,sw,p,nn/nn.magnitude,start+j*sides,i,sides,j==0);
+                    }
+                }
+                for (int i = 1; i < sides-1; i++)
+                {
+                    int end = v.Count-sides;
+                    t.Add(start); t.Add(start+i+1); t.Add(start+i);
+                    t.Add(end); t.Add(end+i); t.Add(end+i+1);
+                }
+            }
+
+            // Transport the frame along the bend so the surface doesn't twist.
+            public void Cable(int bone, int sw, Vector3 a, Vector3 bend, Vector3 b, float radius)
+            {
+                Vector3 x = Vector3.Cross((bend-a).normalized, rig.F);
+                if (x.sqrMagnitude < .01f) x = rig.S;
+                const int sides = 6;
+                for (int i = 0; i <= 7; i++)
+                {
+                    float f = i / 7f;
+                    Vector3 p = Vector3.Lerp(a,bend,f), q = Vector3.Lerp(bend,b,f);
+                    Vector3 at = Vector3.Lerp(p,q,f), axis = (q-p).normalized;
+                    Vector3 y = Vector3.Cross(axis,x).normalized;
+                    x = Vector3.Cross(y,axis);
+                    int start = v.Count;
+                    for (int j = 0; j < sides; j++)
+                    {
+                        float ang = j*2f*Mathf.PI/sides;
+                        Vector3 nn = x*Mathf.Cos(ang) + y*Mathf.Sin(ang);
+                        RingVertex(bone,sw,at+nn*radius,nn,start,j,sides,i==0);
+                    }
+                }
+            }
+
             // A box with axes x, y, z (full lengths) about c.
             public void Box(int bone, Vector3 c, Vector3 x, Vector3 y, Vector3 z, int sw, int det = 0)
             {
                 if (det > detail) return;
+                if (detail == 2 && Mathf.Abs(Vector3.Dot(x.normalized, y.normalized)) < .01f &&
+                    Mathf.Min(x.magnitude, y.magnitude, z.magnitude) > .008f)
+                {
+                    float w = x.magnitude*.5f, h = y.magnitude*.5f, d = z.magnitude*.5f;
+                    float lip = Mathf.Min(w,d,h)*.29f;
+                    if (Vector3.Dot(Vector3.Cross(x,y),z) < 0) x = -x;
+                    Loft(bone, sw, c, x.normalized,y.normalized,z.normalized, 10,
+                         (-h,w-lip,d-lip,0), (-h+lip,w,d,0), (h-lip,w,d,0), (h,w-lip,d-lip,0));
+                    return;
+                }
                 x *= 0.5f; y *= 0.5f; z *= 0.5f;
                 Vector3 p000 = c - x - y - z, p100 = c + x - y - z, p010 = c - x + y - z, p110 = c + x + y - z;
                 Vector3 p001 = c - x - y + z, p101 = c + x - y + z, p011 = c - x + y + z, p111 = c + x + y + z;
@@ -348,10 +428,16 @@ namespace Horde.EditorTools
                 for (int i = 1; i < sides - 1; i++) { Tri(rb[0], rb[i], rb[i + 1], bone, sw); Tri(ra[0], ra[i + 1], ra[i], bone, sw); }
             }
 
-            // A ball (octahedron) of radius r.
+            // Curved joint up close, octahedron at distance.
             public void Ball(int bone, Vector3 c, float r, int sw, int det = 0)
             {
                 if (det > detail) return;
+                if (detail == 2)
+                {
+                    Loft(bone,sw,c,rig.S*r,rig.U*r,rig.F*r,12,(-1,.1f,.1f,0),(-.83f,.56f,.56f,0),
+                        (-.5f,.866f,.866f,0),(0,1,1,0),(.5f,.866f,.866f,0),(.83f,.56f,.56f,0),(1,.1f,.1f,0));
+                    return;
+                }
                 Vector3 X = Vector3.right * r, Y = Vector3.up * r, Z = Vector3.forward * r;
                 Vector3[] e = { X, Z, -X, -Z };
                 for (int i = 0; i < 4; i++)
@@ -390,6 +476,9 @@ namespace Horde.EditorTools
 
             public Mesh ToMesh(string name)
             {
+                for (int i = 0; i < n.Count; i++)
+                    if (!(Mathf.Abs(n[i].sqrMagnitude - 1f) < .002f))
+                        throw new System.InvalidOperationException(name + " invalid normal at " + i);
                 var m = new Mesh { name = name };
                 if (v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
                 m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetUVs(1, bw); m.SetUVs(2, ww);
@@ -441,7 +530,21 @@ namespace Horde.EditorTools
             {
                 // A reactor drum: hazard yellow, a hot window in front, a cage of bars.
                 Vector3 lo = J[Spine02] - U * 0.02f * k, hi = J[Neck] - U * 0.04f * k;
-                g.Prism(Spine01, lo, hi, 0.24f * tw, 8, Hazard);
+                g.Prism(Spine01, lo, hi, .24f*tw, g.detail==2 ? 20 : 8, Hazard);
+                if (g.detail==2)
+                {
+                    for (int i=0; i<=3; i++)
+                    {
+                        Vector3 rim = Vector3.Lerp(lo,hi,.03f+i*.30f);
+                        g.Prism(Spine01,rim,rim+U*.019f*k,.246f*tw,20,Steel);
+                    }
+                    for (int i=1; i<12; i++)
+                    {
+                        float a=i*Mathf.PI/6;
+                        Vector3 offset=(S*Mathf.Sin(a)+F*Mathf.Cos(a))*.241f*tw;
+                        g.Prism(Spine01,lo+offset,hi+offset,.014f*tw,10,Gun);
+                    }
+                }
                 g.Box(Spine01, (lo + hi) * 0.5f + F * 0.23f * tw, S * 0.16f * tw, (hi - lo) * 0.6f, F * 0.04f * k, Orange);
                 for (int i = 0; i < 4; i++) g.Box(Spine01, (lo + hi) * 0.5f + F * 0.255f * tw + S * (-0.06f + 0.04f * i) * tw, S * 0.012f * k, (hi - lo) * 0.65f, F * 0.02f * k, Dark, 1);
                 g.Prism(Spine, hi, hi + U * 0.05f * k, 0.18f * tw, 8, Dark, 1);
@@ -464,13 +567,48 @@ namespace Horde.EditorTools
                     g.Prism(Spine, socket-F*.068f*tw, socket+F*.072f*tw, .064f*tw, 10, Chrome, 1);
                     g.Prism(Spine, socket+F*.071f*tw, socket+F*.079f*tw, .041f*tw, 8, Dark, 1);
                     g.Prism(Spine, socket+F*.078f*tw, socket+F*.082f*tw, .021f*tw, 8, Steel, 2);
+                    if (g.detail == 2)
+                    {
+                        g.Turn(Spine,socket+F*.073f*tw,socket+F*.080f*tw,.057f*tw,.045f*tw,Steel,20);
+                        g.Prism(Spine,socket+F*.082f*tw,socket+F*.084f*tw,.012f*tw,8,Dark);
+                        for (int j=0; j<6; j++)
+                        {
+                            float a=j*Mathf.PI/3f;
+                            Vector3 stud=socket+(outer*Mathf.Cos(a)+U*Mathf.Sin(a))*.05f*tw;
+                            g.Prism(Spine,stud+F*.076f*tw,stud+F*.08f*tw,.0042f*tw,8,Gun);
+                        }
+                    }
                     Vector3 anchor = chest + F*.104f*tw + outer*.038f*tw;
                     g.Prism(Spine, anchor-U*.041f*k, socket+F*.079f*tw, .014f*k, 6, Chrome, 1);
                     g.Prism(Spine, anchor+U*.02f*k, socket+F*.05f*tw+U*.06f*k, .009f*k, 6, Gun, 2);
                     g.Prism(Spine01, J[Spine01]+outer*.075f*tw+F*.05f*tw, J[Spine]+outer*.14f*tw+F*.066f*tw, .018f*k, 6, Chrome, 1);
                 }
-                g.Box(Spine, chest+F*.103f*tw, S*.094f*tw, U*.147f*k, F*.037f*tw, Chrome);
-                g.Box(Spine, chest+F*.126f*tw, S*.013f*k, U*.09f*k, F*.006f*k, Dark, 1);
+                if (g.detail == 2 && !heavy && d != Design.Plated)
+                {
+                    // Tapered sternum, overlapping ribs, clavicle bundles and return hoses.
+                    g.Loft(Spine,Chrome,chest,S*tw,U*k,F*tw,18,
+                        (-.103f,.018f,.016f,.116f),(-.085f,.050f,.025f,.115f),
+                        (-.041f,.069f,.034f,.103f),(.051f,.057f,.031f,.098f),
+                        (.070f,.049f,.019f,.090f),(.074f,.040f,.013f,.085f));
+                    for (int sign = -1; sign <= 1; sign += 2)
+                    {
+                        Vector3 side = S*sign*tw;
+                        Vector3 socket = chest + side*.19f;
+                        Vector3 collar = J[Neck]+side*.038f+F*.06f*tw;
+                        g.Cable(Spine,Chrome,collar,collar+side*.096f+U*.021f*k,socket+U*.047f*k,.011f*k);
+                        g.Cable(Spine,Gun,collar-F*.032f*k,collar+side*.109f+U*.064f*k,socket-F*.046f*k,.009f*k);
+                        g.Cable(Spine,Dark,socket+F*.053f*k,socket+U*.093f*k+side*.068f,chest+side*.224f-U*.078f*k,.007f*k);
+                        g.Cable(Spine01,Steel,J[Spine]+side*.106f,J[Spine01]+side*.13f+F*.033f*k,J[Spine02]+side*.068f,.011f*k);
+                        for (int i=0; i<3; i++)
+                        {
+                            Vector3 root = chest - U*(.05f+i*.03f)*k;
+                            g.Cable(Spine,i==0 ? Chrome : Steel,root+side*.024f+F*.115f*tw,
+                                root+side*.146f+F*.146f*tw,root+side*(.181f-i*.014f)+U*.052f*k,.012f*k);
+                        }
+                    }
+                }
+                else g.Box(Spine, chest+F*.103f*tw, S*.094f*tw, U*.147f*k, F*.037f*tw, Chrome);
+                g.Box(Spine, chest+F*(g.detail==2 ? .133f : .126f)*tw, S*.013f*k, U*.09f*k, F*.006f*k, Dark, 1);
                 for (int i = 0; i < 3; i++)
                 {
                     Vector3 at = Vector3.Lerp(J[Spine01], J[Spine], .15f + i*.31f);
@@ -497,69 +635,87 @@ namespace Horde.EditorTools
             float h = Mathf.Clamp(r.headTop.y-J[Head].y, .205f*k, .26f*k);
             Vector3 brow = J[Head]+U*h*.57f+F*.014f*k;
             Vector3 chin = brow-U*h*.55f+F*.023f*k;
-            g.Shell(Head, chin, brow, w*.58f, w*.62f, w, w*1.04f, Steel);
-            g.Shell(Head, brow, brow+U*h*.31f, w, w*1.04f, w*.89f, w*.97f, Chrome);
-            g.Shell(Head, brow+U*h*.31f, brow+U*h*.43f, w*.89f, w*.97f, w*.52f, w*.58f, Chrome);
-            Vector3 face = brow + F*w;
-            foreach (int sign in new[] {-1,1})
+            if (g.detail < 2)
             {
-                Vector3 outwards = S*sign;
-                Vector3 lens = face + outwards*w*.435f - U*.013f*k;
-                g.Prism(Head, lens-F*.035f*k, lens+F*.01f*k, .039f*k, 10, Dark, 1);
-                g.Prism(Head, lens, lens+F*.018f*k, (g.detail == 0 ? .032f : .024f)*k, 10, Red);
-                if (g.detail == 2)
+                g.Shell(Head, chin, brow, w*.58f, w*.62f, w, w*1.04f, Steel);
+                g.Shell(Head, brow, brow+U*h*.31f, w, w*1.04f, w*.89f, w*.97f, Chrome);
+                g.Shell(Head, brow+U*h*.31f, brow+U*h*.43f, w*.89f, w*.97f, w*.52f, w*.58f, Chrome);
+            }
+            else
+            {
+                // A domed cranium with inset temporal fossae, undercut behind the eye sockets.
+                g.Loft(Head,Chrome,brow,S*w,U*h,F*w,28,
+                    (-.34f,.48f,.57f,-.09f),(-.27f,.72f,.74f,-.13f),(-.16f,.85f,.88f,-.17f),
+                    (-.05f,.95f,.99f,-.16f),(.025f,.995f,1.10f,-.10f),(.09f,1,1.145f,-.085f),
+                    (.18f,.962f,1.103f,-.095f),(.26f,.875f,1.02f,-.11f),(.32f,.747f,.875f,-.125f),
+                    (.373f,.57f,.68f,-.14f),(.402f,.38f,.45f,-.15f),(.42f,.067f,.08f,-.155f));
+                g.Loft(Head,Gun,brow,S*w,U*h,F*w,18,(-.49f,.37f,.31f,.51f),
+                    (-.34f,.54f,.49f,.44f),(-.21f,.67f,.47f,.38f),(-.12f,.8f,.50f,.22f));
+                // Mandible and upper dental arch.
+                g.Loft(Head,Chrome,brow,S*w,U*h,F*w,18,(-.565f,.25f,.22f,.66f),(-.539f,.45f,.31f,.675f),
+                    (-.486f,.535f,.342f,.695f),(-.453f,.51f,.30f,.705f));
+                g.Loft(Head,Steel,brow,S*w,U*h,F*w,16,(-.351f,.50f,.32f,.684f),(-.303f,.544f,.387f,.676f),
+                    (-.232f,.45f,.375f,.594f),(-.183f,.24f,.24f,.68f));
+                // Small overlapping keys in two curved rows, each with a rolled front.
+                for (int i=-4; i<=4; i++)
                 {
-                    Vector3 optical = lens+F*.017f*k;
-                    g.Turn(Head, optical-F*.007f*k, optical, .036f*k, .029f*k, Chrome, 20);
-                    g.Turn(Head, optical, optical+F*.005f*k, .029f*k, .022f*k, Gun, 20);
-                    g.Turn(Head, optical, optical+F*.01f*k, .023f*k, .013f*k, Red, 20);
-                    g.Prism(Head, optical+F*.009f*k, optical+F*.012f*k, .013f*k, 16, Red);
-                    g.Prism(Head, optical+F*.012f*k, optical+F*.014f*k, .005f*k, 12, White);
-                    for (int j=0; j<3; j++)
-                    {
-                        Vector3 node = brow+outwards*w*.99f+U*(.016f+j*.014f)*k;
-                        g.Prism(Head, node-F*.026f*k, node+F*.026f*k, .005f*k, 6, Gun);
-                    }
-                    Vector3 temple = brow+outwards*w*1.08f;
-                    g.Prism(Head, temple, temple+outwards*.006f*k, .029f*k, 12, Chrome);
-                    g.Prism(Head, temple+outwards*.006f*k, temple+outwards*.009f*k, .017f*k, 10, Dark);
+                    float a = i*.255f;
+                    Vector3 ray = F*Mathf.Cos(a)+S*Mathf.Sin(a);
+                    Vector3 at = brow+F*.536f*w+ray*.48f*w-U*.401f*h;
+                    g.Prism(Head,at+U*.001f*k,at+U*.014f*k,.0054f*k,8,Chrome);
+                    g.Prism(Head,at-U*.014f*k,at-U*.0003f*k,.0051f*k,8,Steel);
                 }
-                g.Box(Head, lens+U*.028f*k+F*.009f*k, outwards*w*.91f+U*.028f*k, U*.023f*k, F*.048f*k, Chrome, 1);
-                g.Seg(Head, lens+outwards*w*.31f-U*.032f*k, chin+F*w*.61f+outwards*w*.34f, .025f*k, .024f*k, Chrome, 1);
-                g.Prism(Head, brow+outwards*w*.8f, brow+outwards*w*1.08f, .036f*k, 8, Gun, 2);
-                g.Prism(Neck, J[Neck]+outwards*.058f*k, J[Head]+outwards*.036f*k, .012f*k, 6, Chrome, 1);
+                // Nasal bridge over a split black intake.
+                g.Loft(Head,Chrome,brow,S*w,U*h,F*w,14,(-.25f,.23f,.14f,1.02f),(-.209f,.182f,.17f,1.023f),
+                    (-.124f,.115f,.166f,.995f),(.012f,.16f,.143f,.92f),(.08f,.22f,.08f,.932f));
+            }
+            for (int sign = -1; sign <= 1; sign+=2)
+            {
+                Vector3 o = S*sign;
+                Vector3 lens = brow + o*w*.409f - U*.060f*h + F*w*.94f;
+                g.Prism(Neck,J[Neck]+o*.058f*k,J[Head]+o*.036f*k,.012f*k,6,Chrome,1);
+                if (g.detail < 2)
+                {
+                    g.Prism(Head,lens-F*.035f*k,lens+F*.01f*k,.039f*k,10,Dark,1);
+                    g.Prism(Head,lens,lens+F*.023f*k,(g.detail==0 ? .032f : .024f)*k,10,Red);
+                    continue;
+                }
+                // Recessed optical stack, deep red outer lens, hot centre.
+                g.Prism(Head,lens-F*.045f*k,lens+F*.007f*k,.034f*k,16,Dark);
+                g.Turn(Head,lens+F*.006f*k,lens+F*.012f*k,.032f*k,.024f*k,Steel,20);
+                g.Turn(Head,lens+F*.012f*k,lens+F*.014f*k,.024f*k,.016f*k,Dark,20);
+                g.Turn(Head,lens+F*.014f*k,lens+F*.020f*k,.016f*k,.011f*k,Red,20);
+                g.Prism(Head,lens+F*.018f*k,lens+F*.022f*k,.011f*k,14,Red);
+                g.Prism(Head,lens+F*.022f*k,lens+F*.023f*k,.0055f*k,12,Core);
+                Vector3 bridge = brow+F*w*1.025f;
+                g.Cable(Head,Chrome,bridge+o*.055f*w-U*.003f*k+F*.006f*k,bridge+o*.545f*w+U*.028f*k+F*.024f*k,
+                    brow+o*.914f*w+F*.535f*w+U*.008f*k,.0135f*k);
+                Vector3 intake = bridge+o*.083f*w-U*.23f*h;
+                g.Turn(Head,intake+F*.015f*k,intake+U*.021f*k+F*.014f*k-o*.004f*k,.0075f*k,.0028f*k,Dark,10);
+                Vector3 cheekAnchor = lens+o*.30f*w-U*.033f*k+F*.004f*k;
+                g.Prism(Head,cheekAnchor,cheekAnchor+F*.009f*k,.0045f*k,8,Dark);
+                Vector3 temple = brow+o*w*.926f;
+                g.Prism(Head,temple-o*.018f*k,temple+o*.008f*k,.037f*k,14,Gun);
+                g.Prism(Head,temple+o*.008f*k,temple+o*.014f*k,.029f*k,12,Chrome);
+                g.Prism(Head,temple+o*.014f*k,temple+o*.016f*k,.017f*k,10,Dark);
+                Vector3 hinge = temple-U*.039f*k+F*.016f*k;
+                Vector3 jaw = brow+o*.37f*w+F*.78f*w-U*.51f*h;
+                g.Cable(Head,Chrome,hinge,hinge-U*.064f*k+F*.028f*k,jaw,.0135f*k);
+                g.Prism(Head,hinge-o*.019f*k,hinge+o*.012f*k,.018f*k,12,Steel);
+                g.Prism(Head,hinge+o*.012f*k,hinge+o*.015f*k,.01f*k,8,Dark);
+                Vector3 cheek = lens+o*.26f*w-U*.033f*k;
+                g.Cable(Head,Chrome,hinge,cheek+o*.026f*k+F*.018f*k,bridge+o*.25f*w-U*.275f*h,.013f*k);
+                g.Prism(Head,cheek,jaw,.0085f*k,10,Steel);
+                g.Cable(Head,Gun,hinge,cheek-U*.038f*k+o*.012f*k,jaw,.005f*k);
+                g.Cable(Neck,Dark,J[Neck]+o*.092f*k,J[Head]+o*.063f*k-F*.052f*k,J[Head]+o*.037f*k,.008f*k);
+                g.Cable(Spine,Gun,J[Neck]+o*.128f*tw,J[Neck]+o*.123f*tw+F*.134f*tw,J[Spine]+o*.037f*tw+F*.124f*tw,.008f*k);
             }
             if (g.detail == 2)
-            {
-                Vector3 ridge = brow+U*.084f*k+F*.063f*k;
-                for (int sign = -1; sign <= 1; sign+=2)
-                {
-                    Vector3 o = S*sign;
-                    g.Seg(Head, face+o*.019f*k+U*.019f*k, ridge+o*.038f*k, .012f*k, .012f*k, Steel);
-                    Vector3 hinge = brow+o*w*.91f-U*.037f*k;
-                    g.Prism(Head, hinge, chin+o*w*.45f+F*.046f*k, .013f*k, 8, Gun);
-                    g.Prism(Head, hinge, hinge+o*.012f*k, .019f*k, 10, Chrome);
-                    g.Prism(Head, hinge+o*.012f*k, hinge+o*.015f*k, .01f*k, 8, Dark);
-                    Vector3 cheek = face+o*.059f*k-U*.044f*k;
-                    g.Seg(Head, cheek, face+o*.031f*k-U*.061f*k, .024f*k, .026f*k, Steel);
-                    g.Seg(Head, face+o*.04f*k-U*.102f*k, chin+F*.051f*k, .018f*k, .017f*k, Chrome);
-                    Vector3 socket = J[Neck]+o*.128f*tw;
-                    Vector3 elbow = socket+F*.083f*tw+U*.008f*k;
-                    Vector3 end = J[Spine]+o*.037f*tw+F*.124f*tw;
-                    g.Prism(Spine, socket, elbow, .009f*k, 8, Gun);
-                    g.Prism(Spine, elbow, end, .008f*k, 8, Dark);
-                    g.Prism(Spine, end, Vector3.Lerp(end,elbow,.21f), .011f*k, 8, Steel);
-                }
                 for (int j = 1; j <= 4; j++)
                 {
-                    Vector3 at = Vector3.Lerp(J[Neck],J[Head], j*.19f);
-                    g.Prism(Neck, at, at+U*.009f*k, .046f*th, 14, Steel);
+                    Vector3 at = Vector3.Lerp(J[Neck],J[Head],j*.19f);
+                    g.Prism(Neck,at,at+U*.009f*k,.046f*th,14,Steel);
                 }
-            }
-            g.Box(Head, face-U*.032f*k, S*.021f*k, U*.069f*k, F*.029f*k, Chrome, 1);
-            g.Box(Head, face-U*.083f*k, S*.084f*k, U*.033f*k, F*.034f*k, Gun, 1);
-            for (int i = -2; i <= 2; i++)
-                g.Box(Head, face-U*.083f*k+F*.018f*k+S*i*.015f*k, S*.009f*k, U*.021f*k, F*.006f*k, Chrome, 2);
 
             // Arms.
             Arm(g, r, LShoulder, LArm, LFore, LHand, r.handL, th, skin, d);
@@ -623,6 +779,12 @@ namespace Horde.EditorTools
 
                     Vector3 pod = J[Neck] + U * 0.18f * k + S * s * 0.32f * k;
                     g.Box(Spine, pod, S * 0.22f * k, U * 0.18f * k, F * 0.3f * k, Hazard);
+                    if (g.detail==2)
+                    {
+                        g.Prism(Spine,pod-F*.115f*k,pod+F*.11f*k,.114f*k,16,Steel);
+                        g.Prism(Spine,pod+F*.11f*k,pod+F*.132f*k,.119f*k,16,Gun);
+                        g.Prism(Spine,pod+F*.132f*k,pod+F*.15f*k,.108f*k,16,Hazard);
+                    }
                     for (int a = 0; a < 2; a++)
                         for (int b = 0; b < 2; b++)
                             g.Box(Spine, pod + F * 0.151f * k + S * (-0.05f + 0.1f * a) * k + U * (-0.04f + 0.08f * b) * k, S * 0.05f * k, U * 0.05f * k, F * 0.01f * k, Dark, 2);
@@ -642,6 +804,16 @@ namespace Horde.EditorTools
             g.Ball(up, J[up], 0.075f * th, Dark);
             float w = heavy ? 0.11f : 0.075f;
             g.Prism(up, J[up], J[fore], w*.57f*th, 8, skin);
+            if (g.detail == 2)
+            {
+                Vector3 shoulder = J[up], run = J[fore]-shoulder;
+                g.Turn(up,shoulder+run*.08f,shoulder+run*.29f,.064f*th,.049f*th,Steel);
+                g.Prism(up,shoulder+run*.29f,shoulder+run*.34f,.052f*th,16,Chrome);
+                g.Prism(up,shoulder+run*.72f,shoulder+run*.79f,.046f*th,16,Steel);
+                Vector3 outside = Vector3.Cross(run,r.F).normalized*th;
+                g.Cable(up,Dark,shoulder-r.F*.041f*th,shoulder+run*.43f-r.F*.087f*th,J[fore]-r.F*.037f*th,.011f*th);
+                g.Prism(up,shoulder+run*.24f+outside*.05f,shoulder+run*.76f+outside*.042f,.012f*th,10,Chrome);
+            }
             Vector3 rod = r.F * .052f*th;
             Vector3 mid = Vector3.Lerp(J[up], J[fore], .51f);
             g.Prism(up, J[up]+rod, mid+rod, .022f*th, 6, Gun, 1);
@@ -697,6 +869,18 @@ namespace Horde.EditorTools
             float w = heavy ? 0.13f : 0.09f;
             g.Ball(hip, J[hip], 0.085f * th, Dark, 1);
             g.Prism(hip, J[hip], J[knee], w*.55f*th, 8, skin);
+            if (g.detail == 2)
+            {
+                Vector3 a = J[hip], span = J[knee]-a;
+                g.Turn(hip,a+span*.09f,a+span*.29f,.080f*th,.065f*th,Steel);
+                g.Turn(hip,a+span*.29f,a+span*.38f,.065f*th,.051f*th,Chrome);
+                g.Prism(hip,a+span*.38f,a+span*.42f,.055f*th,12,Gun);
+                g.Prism(hip,a+span*.76f,a+span*.86f,.057f*th,12,Chrome);
+                g.Prism(knee,J[knee]-r.S*.078f*th,J[knee]+r.S*.078f*th,.046f*th,14,Steel);
+                Vector3 span2=J[foot]-J[knee];
+                for (int j=0; j<3; j++)
+                    g.Prism(knee,J[knee]+span2*(.69f+j*.07f),J[knee]+span2*(.72f+j*.07f),.049f*th,12,Steel);
+            }
             Vector3 joint = J[knee]+r.F*.047f*th;
             g.Prism(knee, joint, joint+r.F*.026f*th, .054f*th, 8, Steel, 1);
             g.Prism(knee, joint+r.F*.026f*th, joint+r.F*.03f*th, .028f*th, 8, Dark, 2);

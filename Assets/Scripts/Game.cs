@@ -288,7 +288,14 @@ namespace Horde
                     ca.saturation.Override(2f);
                 }
                 if (prof.TryGet<WhiteBalance>(out var wb)) wb.temperature.Override(3f);
-                if (prof.TryGet<Bloom>(out var bloom)) { bloom.intensity.Override(0.32f); bloom.threshold.Override(1.05f); }
+                if (prof.TryGet<Bloom>(out var bloom))
+                {
+                    // Limit the bloom input before downsampling. Stacked sparks should stay local.
+                    bloom.clamp.Override(3.5f);
+                    bloom.scatter.Override(.39f);
+                    bloom.intensity.Override(.16f);
+                    bloom.threshold.Override(1.15f);
+                }
                 if (prof.TryGet<Vignette>(out var vig)) vig.intensity.Override(0.14f);
                 if (prof.TryGet<FilmGrain>(out var grain)) grain.intensity.Override(0.03f);
                 if (prof.TryGet<ChromaticAberration>(out var chroma)) chroma.intensity.Override(0f);

@@ -49,7 +49,26 @@ void CrowdSkin(float4 bones, float4 weights, inout float3 positionOS, inout floa
     }
 #endif
     positionOS = mul(m, float4(positionOS, 1.0));
-    normalOS = normalize(mul((float3x3)m, normalOS));
+    normalOS = SafeNormalize(mul((float3x3)m, normalOS));
+}
+
+// A distant city reflected in the chrome. Two window banks, blue sky and warm
+// pavement move across the curved surfaces without a reflection probe per instance.
+half3 MachineFinish(float3 view, float3 normal, half3 baseLit, half3 tint)
+{
+    float3 r = reflect(-view, normal);
+    half rim = 1.0 - saturate(dot(normal, view));
+    half skyline = .08 + .11*r.x + .07*r.z;
+    half sky = smoothstep(skyline-.014, skyline+.024, r.y);
+    half window = saturate(1.0 - abs(r.x + .42*r.z - .24)*7.0) * smoothstep(-.52,-.24,r.y) * (1-smoothstep(.22,.42,r.y));
+    half key = saturate(1.0 - abs(r.z - .28*r.y + .55)*6.0) * smoothstep(-.05,.18,r.y);
+    half road = saturate(1.0 - abs(r.y + .48)*4.5);
+    half3 env = lerp(half3(.009,.014,.022),half3(.52,.66,.78) * (1.0-.84*saturate(r.y)),sky);
+    env += half3(.26,.20,.145) * road * road;
+    env += half3(1.1,1.28,1.4) * window*window + half3(1.35,1.12,.91) * key*key;
+    env += half3(.48,.61,.71) * rim*rim*rim;
+    half3 bounce = baseLit / (1.0 + 4.0 * baseLit);
+    return bounce * .34 + env * tint;
 }
 
 // A body's colour from its texture, its dirt and its tint. dull 1 (the infected): weeks of dirt take most of the colour

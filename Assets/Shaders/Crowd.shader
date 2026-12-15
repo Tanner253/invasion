@@ -131,7 +131,7 @@ Shader "Horde/Crowd"
                 float ember = CrowdNoise(input.uv * 37.0 + float2(0.0, _Time.y * 0.9));
                 surfaceData.emission += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, ember);
                 surfaceData.emission += hit * half3(1.0, 0.9, 0.78) * 0.9;
-                surfaceData.emission += glow * rawTex.rgb * 5.0 * saturate(1.0 - abs(tint.a) * 1.5);
+                surfaceData.emission += glow * rawTex.rgb * 3.4 * saturate(1.0 - abs(tint.a) * 1.5);
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
@@ -144,11 +144,9 @@ Shader "Horde/Crowd"
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
                 if (chrome > 0.0)
                 {
-                    float3 reflected = reflect(-inputData.viewDirectionWS, inputData.normalWS);
-                    half skyline = saturate(1.0 - abs(reflected.y - 0.12) * 6.0);
-                    half strip = saturate(1.0 - abs(reflected.x + 0.52) * 9.0);
-                    half3 sky = half3(.19,.27,.39) * smoothstep(-.04,.22,reflected.y);
-                    color.rgb += (sky + .54 * skyline * skyline + half3(.94,.84,.72)*strip*strip) * (1-burn)*(1-blood)*saturate(1+tint.a);
+                    half clean = (1-burn)*(1-blood)*saturate(1+tint.a);
+                    half3 steel = MachineFinish(inputData.viewDirectionWS, inputData.normalWS, color.rgb, rawTex.rgb*tint.rgb);
+                    color.rgb = lerp(color.rgb, steel, clean);
                 }
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
                 if (_HordeThermal > 0.5)
@@ -352,7 +350,7 @@ Shader "Horde/Crowd"
                 V o;
                 o.ws = TransformObjectToWorld(p);
                 o.cs = TransformWorldToHClip(o.ws);
-                o.n = normalize(mul((float3x3)GetObjectToWorldMatrix(), n));
+                o.n = SafeNormalize(mul((float3x3)GetObjectToWorldMatrix(), n));
                 o.uv = v.texcoord;
                 o.tint = UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdTint);
                 o.extra = half4(HordeFlashes(o.ws, o.n), UNITY_ACCESS_INSTANCED_PROP(CrowdProps, _CrowdAnim).w);
@@ -361,7 +359,7 @@ Shader "Horde/Crowd"
 
             half4 frag(V i) : SV_Target
             {
-                float3 n = normalize(i.n);
+                float3 n = SafeNormalize(i.n);
                 float3 view = normalize(_WorldSpaceCameraPos - i.ws);
                 if (_HordeThermal > 0.5)
                 {
@@ -394,18 +392,13 @@ Shader "Horde/Crowd"
                 half3 c = albedo * (lit + HordeAmbient(n) + i.extra.rgb) + lit * spec;
                 if (chrome > 0.0)
                 {
-                    float3 reflected = reflect(-view, n);
-                    half edgeLight = 1.0 - saturate(dot(n, view));
-                    half band = saturate(1.0 - abs(reflected.y - 0.12) * 6.0);
-                    half3 sky = half3(.024,.036,.058) + half3(0.16, 0.23, 0.34) * smoothstep(-0.04, 0.22, reflected.y);
-                    half polish = (1.0 - burn) * (1.0 - blood) * saturate(1.0 + i.tint.a);
-                    // Compress bright daylight before adding the reflected horizon.
-                    half3 steel = c / (1.0 + 2.6 * c) + sky * (0.55 + edgeLight * edgeLight)
-                        + 0.32 * band * band + min(lit * spec, 0.4);
-                    c = lerp(c, steel, polish);
+                    half clean = (1.0-burn)*(1.0-blood)*saturate(1.0+i.tint.a);
+                    half3 steel = MachineFinish(view, n, c, rawTex.rgb*i.tint.rgb);
+                    half daylight = saturate(.24 + dot(_HordeSky.rgb, half3(.5,.9,.4)) + sun.color.g*.36);
+                    c = lerp(c, steel * daylight + min(lit * spec, .32), clean);
                 }
                 if (burn > 0.01) c += burn * burn * half3(0.7, 0.14, 0.015) * smoothstep(0.55, 1.0, CrowdNoise(i.uv * 37.0 + float2(0.0, _Time.y * 0.9)));
-                c += glow * rawTex.rgb * 5.0 * saturate(1.0 - abs(i.tint.a) * 1.5);
+                c += glow * rawTex.rgb * 3.4 * saturate(1.0 - abs(i.tint.a) * 1.5);
                 c = lerp(c, half3(1.0, 0.92, 0.8), hit * lerp(0.7, 0.22, _CrowdGlow));
                 return half4(HordeFog(c, length(_WorldSpaceCameraPos - i.ws)), 1);
             }
